@@ -1,0 +1,179 @@
+LINELOOM   /   1.1                     ENGLISH   •   日本語
+Offline team review for Ren’Py translation files
+
+01  Try a disagreement
+Unzip the download. Open the included HTML in current desktop Chrome on
+Windows. Both editions start with a practice story. The conductor has two
+possible lines. Click Use to pick a proposal. Edit the wording or Reset line.
+Use clear matches applies the agreed changes to untouched lines across all
+pages of the current filter. It leaves conflicting or locally changed rows
+for personal review. Edited shows what will change. Export changes saves
+a ZIP. No files on your disk are overwritten by the app.
+
+02  Open your own work in Pro
+Back up the game. In Ren’Py, generate translations in a copy of the project.
+Open .rpy in LineLoom. Pick one language directory under game/tl, or a group
+of trusted UTF-8 translation .rpy files in that language. Directory mode keeps
+the paths below the chosen root. File mode uses base names only. Relative paths
+must be portable. Never load a directory mixing languages or games.
+The browser may label folder access as upload. Processing happens locally.
+Check Details for skipped lines. Do not assume that every block is supported.
+
+03  A sheet for each assignment
+Search by file name, text, speaker ID or translation ID. Use the filter for
+empty translations or selected review states. Click Review sheet. Check the
+line count. The sheet includes all matching pages, including current edits.
+It includes file names, IDs, speakers and original and translated text. It
+does not include your full project or a history of corrections. Always check
+the generated file before sharing. Deliver privately to a trusted reviewer
+authorized to access the project. To compare two reviewers, send the same sheet to both.
+Use one sheet per batch. Keep an unchanged copy. No autosave or online sync.
+
+04  Reviewer
+New in 1.1 · Choose How it works and restore %02d in the sample. The example
+never touches your project. Generate new sheets for the latest checks. Older
+JSON replies are checked again when loaded into the editor.
+• In Python-style text, keep %s, %02d and %.2f in order and preserve doubled
+  percent signs (%%). Keep the exact field names, formatting and counts in
+  named fields like %(name)s. Named fields may change order.
+• The format hint compares source and translation. A missing field blocks
+  edited replies and exports. A mismatched proposal cannot be applied in bulk.
+  Review also flags an existing mismatch before editing. Existing lines are
+  never silently repaired. Notes alone may still be sent.
+• Ordinary percentages like 70% off need no matching token. The checker
+  compares common format spellings only. It cannot infer Python calls or
+  check date formats, encoded URLs, custom syntax or runtime argument types.
+  Test the result in your game. Edit ambiguous text outside LineLoom if needed.
+
+Open the sheet HTML in desktop Chrome. Read each line, edit its translation
+or just leave a note. Keep [slots], {tags}, [[ and {{ in their original order.
+Copy source replaces the current wording. Reset line discards that line's edit
+and note. Ctrl+Enter in a translation advances in the current list. Quotes
+and real newlines can be typed directly. A line cannot be cleared by a reply.
+Click Save reply, enter a short pen name and download JSON. Keep the file.
+Only changed or annotated lines are included with their original context.
+Resume reply restores that JSON in the same unchanged sheet. Send only the
+JSON to your editor. Never run HTML from an unknown source.
+
+05  Review replies
+Return to LineLoom and open the current translation files. Select all replies
+together with Load replies. This replaces the proposal list, keeping your own
+edits. A matching dialogue ID, speaker and source are required. String rows
+use the exact old string. Nothing is matched by line number alone.
+• Clear means proposals agree on a new value and the distributed wording is
+  still current. Check the selected filter before applying clear matches.
+• Different proposals or Edited locally needs a decision. Use picks one
+  candidate. You can also type your own wording. Check all notes.
+• A changed source or missing key appears in Details. Check tokens flags bad
+  proposals. These do not enter a bulk change. Details previews up to 120
+  locations. Review handles textual differences, not translation quality.
+• Open one project at a time. A return JSON is not proof of the reviewer's
+  identity. Only use replies from the intended project and people you trust.
+• Filter membership refreshes on search, filter change or a new sheet.
+  Search is also useful for limiting a bulk action to one scene.
+
+06  Check your changes
+Export after editing. Only changed .rpy copies appear under changed/.
+review.json contains private text, choices, proposals, notes, skipped locations
+and unmatched returns. Keep it out of your game. Compare each edited copy
+against the original in a backup project and replace only the intended file.
+Do not put two copies of a translation block in one game. Run Ren’Py lint,
+switch languages and play each affected scene before releasing. Review ZIPs
+and edits are not autosaved. Confirm every download before closing a window.
+
+Scope
+• Generated tl templates, one language. Simple dialogue and narration with
+  one commented original and one matching translated line, and old/new pairs.
+  Four-space indentation, double quotes, simple ASCII character names and
+  attributes. Literal quote, backslash and newline escapes are supported.
+  LF and CRLF are retained, as is a UTF-8 BOM if present.
+• No compiled scripts, merging branches of code, machine translation, guessed
+  IDs or preview of line wrapping. Complex blocks can be skipped. Triple
+  quotes, mixed languages and duplicate recognized IDs or strings can reject
+  the input. One-to-many speeches and nested interpolation are unsupported.
+  Only simple token order and spelling are compared. No check of Python,
+  markup semantics or runtime variable values. Existing text can have errors.
+• Up to 256 files, 4 MiB each, 12 MiB total, 20,000 recognized rows. Up to
+  200,000 lines per file, 8,192 UTF-16 units per field, 480 per note. Sheets
+  up to 3,000 rows and 4 MiB of content. Replies up to 8 MiB each and 12
+  files / 16 MiB per load. The result must fit the input limits when reread.
+  Large batches may take time. Split work by file if a limit is reached.
+• Tested with Windows desktop Chrome, generated Ren’Py 8.6.2 templates,
+  independent byte checks, lint and dialogue export on two small examples.
+  No playthrough, production project, other OS, mobile or packaged game tests.
+
+──────────────────────────────────────────────────────────────
+LINELOOM 1.1   /   日本語
+
+01   まずは無料の練習原稿で
+ZIP を展開し、HTML を Windows のデスクトップ版 Chrome で開きます。
+両版とも「月行きの列車」で始まります。最初の台詞に 2 件の提案があります。
+「採用」で一案を選ぶか、自分で書き直します。「行を戻す」で元に戻せます。
+「一致分を反映」は絞り込んだ全ページの未編集の行から、提案が一致したものを
+反映します。競合や手元で変更された行は個別に判断します。「編集済」で確認し、
+「変更を書出」から ZIP を保存します。元ファイルは直接変更しません。
+
+02   自作の翻訳を Pro で開く
+ゲームをバックアップし、コピーで翻訳テンプレートを生成します。「翻訳を開く」で
+game/tl 内の 1 言語のフォルダー、または同じ言語の翻訳用 .rpy を選びます。
+フォルダー選択なら下位階層を保持し、個別選択ならファイル名だけを保持します。
+他のゲームや言語を混ぜないでください。フォルダー選択で「アップロード」と表示
+される場合も、原稿の処理は端末内で行います。「詳細」で対象外の位置を確認します。
+
+03   校正シートを作る
+ファイル名、原文、訳文、話者や ID で検索できます。未訳などで絞り込み、
+「校正シート作成」を押して行数を確認します。全ページの該当行が対象です。
+現在の編集内容、ファイル名、ID、話者、原文と訳文が含まれます。保存した HTML を
+確認し、信頼できる同じチームの校正者だけに渡します。複数案を比較するときは
+全員に同じコピーを渡し、自分でも原本を保管します。自動保存や同期はありません。
+
+04   校正する方へ
+1.1 の変更点　「使い方」の練習欄で、抜けている %02d を戻してみてください。作業中の原稿は
+変わりません。最新の判定を使うには校正シートを作り直してください。旧版の返信 JSON は
+編集側で読み込むときに再確認します。
+・%s、%02d、%.2f は順序を保ち、%% はそのまま残します。%(name)s のような名前付きの
+  書式は、名前、書式と個数を保てば順序を入れ替えられます。
+・書式が異なる場合は原文と訳文の書式を表示します。不一致のある修正は返信・出力できず、
+  一括反映の対象からも外れます。既存の訳文の不一致も「要確認」で確認できます。
+  自動修正は行いません。メモだけを送ることもできます。
+・「70% 割引」など通常の割合はそのまま扱えます。一般的な書式の文字列を比較する機能です。
+  Python の呼び出し、日時書式、URL エンコード、独自書式、実行時の引数型は判別できません。
+  必ずゲーム内で確認し、判別しにくい表現は必要に応じて別のエディタで編集してください。
+
+シート HTML をデスクトップ版 Chrome で開きます。訳文の修正やメモの記入ができます。
+[変数]、{タグ}、[[、{{ は種類と順序を維持します。「原文を複写」は訳文を置き換え、
+「行を戻す」はその行の編集とメモを破棄します。訳文欄で Ctrl+Enter を押すと次の行へ
+進みます。改行や二重引用符はそのまま入力します。返信で訳文を空にすることはできません。
+「返信を保存」でペンネームを入力し、JSON を保存してください。編集やメモのある行だけが
+元の文脈と一緒に保存されます。続きは同じシートの「返信から再開」で読み込みます。
+編集者には返信 JSON だけを渡します。出所不明の HTML は開かないでください。
+
+05   返信をまとめる
+現在の原稿を開き、「返信を読込」で全員分をまとめて選択します。提案一覧は入れ替わり、
+手元で編集中の訳文は残ります。台詞は翻訳 ID・話者・原文、文字列は old の内容で照合。
+行番号だけで推測しません。原文・話者変更や ID 不一致は「詳細」で確認します。
+表示は先頭 120 件までです。変数などが一致しない案は一括反映しません。
+複数案、手元での変更、メモは個別に確認してください。検索・絞り込み操作やシート作成時に
+抽出対象を再計算します。返信には本人確認機能がありません。同じゲーム用の信頼できる
+返信のみ読み込みます。訳の正しさは人が判断してください。
+
+06   変更を確認する
+ZIP の changed/ に変更したファイルだけが入ります。review.json には原稿・提案・メモ・
+対象外の位置・照合不可の返信が含まれるためゲームに同梱せず非公開で保管してください。
+バックアップ先で原稿と差分を確認し、該当ファイルだけを置き換えます。同じ翻訳ブロックの
+二重配置は避けてください。配布前に lint・言語切替・実機テストを実施してください。
+画面を閉じる前に必ずダウンロードの完了を確認してください。
+
+対象と制限
+・UTF-8 の生成済み tl 翻訳原稿。コメントの原文と同じ話者の訳文が各 1 行の台詞・地の文、
+  old/new の組。空白 4 個の字下げ、二重引用符、単純な英数字・下線の話者名と属性に対応。
+  引用符、バックスラッシュ、改行のエスケープに対応し、BOM と LF・CRLF を維持します。
+・コンパイル済み台本、独自コードの統合、機械翻訳、ID の推測、画面プレビューは非対応。
+  複雑なブロックは対象外になることがあります。三重引用符、言語の混在、ID や文字列の
+  重複があると読み込めない場合があります。台詞の分割、入れ子の変数は非対応。
+  単純な記号の一致のみ確認します。Python、文法、実行時の値、既存の訳文の正しさは未検証です。
+・最大 256 ファイル、各 4 MiB・20 万行、合計 12 MiB・認識 2 万件まで。1 欄は UTF-16 で
+  8,192 単位、メモは 480 単位。1 シート 3,000 件・内容 4 MiB まで。返信は 1 件 8 MiB、
+  一度に 12 件・合計 16 MiB まで。出力の再読込にも入力上限を適用します。超過時は分けてください。
+・Windows 版 Chrome と Ren’Py 8.6.2 の生成テンプレートで確認。小規模な 2 例で lint と
+  台詞出力を確認しました。実プレイ、商用原稿、他 OS、モバイル、配布ビルドは未検証です。

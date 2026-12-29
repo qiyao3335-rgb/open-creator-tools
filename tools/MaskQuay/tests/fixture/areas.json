@@ -1,0 +1,65 @@
+{
+  "format": "MaskQuay-1",
+  "scene": "lookout",
+  "width": 960,
+  "height": 540,
+  "covered": 149318,
+  "cropped": 300016,
+  "zones": [
+    {
+      "id": "porthole",
+      "color": "#43d4c0",
+      "x": 282,
+      "y": 0,
+      "area": 36849,
+      "islands": 1,
+      "tiny": 0,
+      "width": 392,
+      "height": 343
+    },
+    {
+      "id": "beacon",
+      "color": "#ffdb50",
+      "x": 522,
+      "y": 116,
+      "area": 2595,
+      "islands": 1,
+      "tiny": 0,
+      "width": 41,
+      "height": 94
+    },
+    {
+      "id": "lantern",
+      "color": "#ff774d",
+      "x": 87,
+      "y": 93,
+      "area": 43509,
+      "islands": 1,
+      "tiny": 0,
+      "width": 182,
+      "height": 353
+    },
+    {
+      "id": "logbook",
+      "color": "#8791ff",
+      "x": 269,
+      "y": 349,
+      "area": 44932,
+      "islands": 1,
+      "tiny": 0,
+      "width": 415,
+      "height": 164
+    },
+    {
+      "id": "coffee",
+      "color": "#ef72a1",
+      "x": 681,
+      "y": 312,
+      "area": 21433,
+      "islands": 1,
+      "tiny": 0,
+      "width": 210,
+      "height": 140
+    }
+  ]
+}

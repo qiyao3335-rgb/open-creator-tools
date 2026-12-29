@@ -1,0 +1,63 @@
+CelTether 1.1  /  luojin  /  日本語
+
+Aseprite で描いたアニメのポーズを、WAV の打撃音や足音に合わせるための非公式ツールです。Windows のデスクトップ版 Chrome で ZIP を展開したフォルダの HTML を開きます。インストール、アカウント、プラグインは不要です。処理はタブ内で完結します。
+
+練習
+1. 付属のプレス機には 16 コマ、2 回の打撃音があります。音量を下げて「変更前」「再生」を押し、「調整後」でも再生します。変更前の打撃ポーズは 400 と 1200 ms。調整後は F005 が 300、F013 が 1260 ms から始まります。F005 の長さは元の 100 ms のままです。
+2. 下の F005 を選び、波形をクリックするか時刻欄に 350 と入力して「固定」を押します。長さの固定と開始位置の固定は独立しています。「元に戻す」で前の状態に戻れます。「初期化」は選択区間のピンと長さの固定を外し、最短時間を 1 ms に戻します。全長の固定は維持します。「練習に戻る」は現在の編集を破棄します。
+3. 保存した ZIP には練習用の .aseprite と数値表も入ります。Demo で扱えるのはこの練習だけです。練習用の素材は再配布できません。
+
+タグを 1 つだけ調整する
+「タグ・区間を選ぶ」で Press B を選び、適用してください。F009〜F016 だけが並びます。開始を 900、終了を 1600 に設定し、F013 を 1260 で固定。F013 の「元の長さを固定」を押します。前半 8 コマの表示時間を保ち、後半は 700 ms になります。全体は 1600 から 1500 ms に短縮。F013 はこの WAV 区間では 1260 ms、ファイル全体の先頭から数えると 1160 ms の位置にあります。
+・編集は一度に連続した 1 区間です。番号はファイル順に 1 から数えます。タグを選ぶとその再生方向を使います。手入力では最初の番号を大きくすると逆順になります。往復は最初の片道のみで、繰り返しと入れ子の再生は省略します。ループは同じ片道の試聴を繰り返します。逆順でも元の並びやタグの向きは書き換えません。
+・区間を適用すると元のデータから調整し直します。前の区間の編集は引き継ぎません。直前の状態は「元に戻す」で復元できます。複数区間を順に仕上げるには、コピーごとに別名で保存し、次の作業の入力にそのコピーを使います。区間をまたいで同じコマを使うタグは影響を受けます。区間選択時は重複するタグを、適用後は実際に長さが変わるコマを含む他のタグを表示します。名前は最大 4 件までです。
+・「ファイル全体の長さを固定」を選ぶと後続コマの開始時刻を保てます。元の区間と同じ長さの音声が必要です。開始に合わせて終了も動きます。中間のピンは WAV 上の時刻を保つので、開始を動かすときは先に範囲を決めてください。全長を固定しない場合、区間外のコマの長さは変わらなくても、後続コマの開始時刻は動きます。
+・音声が短く全コマを 1 ms ずつ並べられない場合、読み込み時に区間を選びます。選択できるコマ数は音声の整数ミリ秒数までです。
+
+Pro
+・編集権限のある .ase / .aseprite と WAV を 1 点ずつ選びます。名前で照合しないため、組み合わせを自分で確認してください。読み込み成功で前の作業が置き換わります。再読み込み、終了、別ファイルを開く前に保存してください。通信や自動保存はありません。
+・初期設定は全コマの順再生です。開始・終了は WAV 先頭からの整数ミリ秒です。最初のコマは開始、最後のコマの直後が終了です。初期値は全音声（小数 ms の末尾は除外）または区間のコマ数 × 65,535 ms の短い方です。
+・「変更前」と「調整後」は同じ音声区間を再生します。変更前が長いと終了で切れ、短いと範囲外が空白になります。静止時は選択したコマか、波形のカーソル位置の絵を表示します。左上の番号が表示中の絵、下の選択枠が固定対象です。再生中にカーソルが移動しても選択枠は変わりません。
+・コマを選び、波形で時刻を調整します。「開始へ」で選択コマの表示モードに応じた時刻へ移動します。◆ と下部のボタンはどちらのモードでも調整後の目標時刻を示します。「近い音へ」は全チャンネルの急な音量上昇を探した目安です。無音では無効になります。自動で位置を固定しません。試聴はカーソルの 85 ms 前から 165 ms 後まで、端では短くなります。＋と－は表示倍率、±1 は 1 ms 単位の調整です。
+・固定した開始位置は動きません。「元の長さを固定」したコマは調整前の表示時間を保ちます。それ以外は区間ごとに元の長さの比率で配分します。最短時間は可変コマのみに適用します。上限は 65,535 ms。累積時間を丸め、区間の終端を整数で合わせます。順番が逆転する、固定長が収まらない等の場合は直前の有効な設定が残ります。
+・ZIP の retimed.aseprite は選択したコマの表示時間欄だけを差し替えたコピーです。音声・目印・無音の前置きは追加しません。編集ソフト側で区間の先頭を WAV の開始欄に合わせてください。音声と動画の合成は行いません。
+・frames.csv は選択範囲の再生順に、ファイルの 1 始まりのコマ番号、元と調整後の長さ、WAV 上の元の開始位置、調整後の開始と終了、位置・長さの固定状態です。終了は次のコマの開始です。timeline.csv には元のファイル順で全コマの時刻と表示時間の変更前・変更後、変更有無、区間内での再生順（範囲外は空欄）を記録します。session.json の range は元のファイルでの最初と最後、tag はタグの番号、pins と locks の番号は区間内の再生順です。いずれも 0 始まりで、入力の SHA-256 も含みます。1.0 のセッションは 1.1 で読み込めます。新形式は 1.0 では開けません。再開は変更前の元ファイル一式と同じ PNG（使用時）とセッションを選びます。新しい .aseprite は元ファイルと一致しません。
+・原本は別に保管し、出力は別の場所に展開してください。コピーには非表示レイヤーや元のメタデータが残ります。ZIP の公開に注意してください。必ずエディタで見直してください。
+
+対応範囲
+標準形式、2〜600 コマ、48 MiB、各辺 4096 px、全キャンバス合計 16,777,216 画素、格納セル合計 33,554,432 画素、チャンク合計 60,000 件まで。フレームの長さは 1〜65,535 ms。RGBA / グレースケールの通常レイヤーで簡易プレビュー。通常の圧縮セル、非圧縮セル、前のコマへのリンクに対応します。色管理、グループ、丸めなどによる違いがあります。完全な描画エンジンやファイル修復ツールではありません。
+インデックスカラー、特殊な合成・参照レイヤー、タイルマップ、Z 順の変更などでは別途 PNG が必要です。プレビュー用に全コマを原寸で左上から右へ順に並べ、次の行へ進むグリッドを用意してください。前後の余白、枠間隔、切り抜き、回転、重複除去を無効にし、未使用枠は最終行の末尾だけにします。32 MiB、各辺 16,384 px、25,165,824 画素まで。APNG と EXIF は不可。寸法が合っても内容と順序の一致は保証できません。PNG はコピーの画像データに使いません。
+WAV は 10 ms〜180 秒、64 MiB、全チャンネル合計 1,800 万サンプル以内。RIFF 形式、モノラルまたはステレオ、8〜96 kHz、整数 PCM 16/24 bit または浮動小数 32 bit（±1 以内）。拡張形式、圧縮 WAV、MP3 は対象外です。ブラウザの描画更新、音声機器の遅延、再生ソフトの最小表示時間によって実際の見え方は異なります。サンプル単位の同期保証はありません。
+
+English
+
+CelTether fits holds in a saved Aseprite animation to sounds in one WAV. Extract the ZIP. Open the HTML file in desktop Chrome on Windows. Keep backups and save before switching files or closing the tab. There is no upload, autosave or plugin.
+
+Try it
+Play Original and Retimed at a low volume. In the 16-frame press, F005 and F013 originally start at 400 and 1200 ms. Their new starts are 300 and 1260 ms. F005 still lasts 100 ms. Select F005, type 350 into the cursor time field, pin it, then undo. Clear edits resets only the current range. It keeps the file length option. Practice discards current work. Demo uses only this example and exports the practice copy.
+
+Fit one action
+Choose tag or range → Press B → Use this range. Set In to 900 and Out to 1600. Pin F013 to 1260 and lock its original hold. Only F009 through F016 are fitted. The first eight holds remain untouched. The file now lasts 1500 ms. F013 lands at 1260 ms on the chosen WAV and at 1160 ms in the full file.
+• Work with one continuous range. Frame numbers stay one-based in file order. A tag supplies the direction. For a custom reverse pass enter the higher number first. A ping-pong tag uses only the first leg. Repeat counts and nested playback are skipped. Loop auditions that same pass repeatedly. Neither the frame order nor tag directions are rewritten.
+• Applying a range starts again from the original. It discards the previous fit, including pins and locks. Undo can bring it back. To work on several actions, save each copy separately and load the last copy as the next input. A shared frame has the same duration in every tag using it. The picker lists possible overlaps. After applying a tag the strip warns about other tags sharing changed holds. At most four names are shown.
+• Keep file length protects later frames’ absolute start times. The WAV must fit the original duration of the chosen range. Out follows In and cannot be edited separately. Middle pins stay at their WAV times. Set the window before pinning. Without this option, holds outside the range are preserved but later start times can move.
+• If the WAV is too short to allow 1 ms per frame, the picker asks for an action at import. Its frame count must fit within the WAV length in whole milliseconds.
+
+Pro
+1. Load one editable .ase or .aseprite file and one WAV you are entitled to use. Check the pairing. A successful import replaces the current session. The default view uses the full forward timeline.
+2. Set In and Out in whole milliseconds from the start of the WAV. The first frame in the pass begins at In. Out is the instant after the last frame. The initial span is the shorter of the whole WAV (rounded down to ms) or selected frame count × 65,535 ms.
+3. Pick a frame on the strip. Click the waveform and pin its start. The selected frame below is the pin target. The upper monitor shows the selected pose or the pose at the cursor. Its number may differ during playback or seeking. Go to start follows the displayed mode. The diamonds and pin buttons always refer to the target times. The ±1 buttons move the audio cursor by one millisecond. Zoom with + and −. Nearest hit uses rough level rises across channels. It never places pins. The quarter-second audition covers 85 ms before and 165 ms after the cursor, clipped at the file edges.
+4. Lock original hold fixes a frame's original length independently of start pins. The remaining holds scale proportionally within each span, bounded by the free minimum and 65,535 ms. Rounding cumulative times preserves exact integer endpoints. Conflicting pins, excessive holds and impossible spans keep the previous valid plan. Undo and redo track up to 96 edits.
+5. Compare the same WAV interval in both modes. The original can run past Out or finish early and leave a blank tail. Browser refresh, device latency and playback software can affect what you hear or see. This is a timing preview with millisecond positions. It cannot guarantee sample-accurate playback.
+
+ZIP handoff
+Keep the original. Extract retimed.aseprite elsewhere. Only duration fields in the chosen range can change. Hidden layers and metadata remain private project material. Neither a WAV nor a lead-in, pins or new art are embedded. Align the beginning of the pass to the WAV In position in your production software. No video rendering. Check the copy in your editor.
+frames.csv lists the selected frames in playback order with one-based file numbers. Columns give old and new holds, original onset, new onset, exclusive end in WAV milliseconds and the two lock states. timeline.csv lists all frames in file order with old and new file times and holds, a change flag and a one-based pass index (blank outside the pass). session.json stores SHA-256 fingerprints and zero-based indices. The range gives inclusive file indices in playback order. The tag index follows file order. Pins and locks use local playback indices. Version 1.1 reads 1.0 sessions. New sessions require 1.1. Reload with the exact original sprite, WAV and optional PNG. Do not substitute the retimed file.
+
+Scope
+Standard .ase or .aseprite up to 48 MiB, 2–600 frames, 4096 px per side, 16,777,216 canvas pixels across frames, 33,554,432 stored cel pixels and 60,000 chunks. Frame durations 1–65,535 ms. Approximate previews for normal RGBA and grayscale layers with raw, zlib and backward-linked cels. Color management and rounding may differ. No general repair, full rendering or verification of all chunk semantics.
+For indexed color, special blending, reference layers, tilemaps, Z offsets and certain complex documents, also provide a flattened PNG grid of all frames. Use full frame dimensions in row order, starting top left. Disable trim, rotation, padding, margins and merging duplicates. Empty cells only at the end of the last row. Up to 32 MiB, 16,384 px per side and 25,165,824 pixels. No APNG or EXIF. Verify contents and order yourself. The PNG is only for display.
+RIFF WAV, mono or stereo, 8–96 kHz, 16/24-bit integer PCM or 32-bit float within ±1. No extensible format, compressed WAV or MP3. 10 ms to 180 seconds, 64 MiB and 18 million individual channel samples maximum.
+
+Tested with generated files. No full Aseprite editor playtest or hardware latency measurement. Independent utility. AI assisted with implementation, tests, exercise, interface, artwork, writing and translation.
+自作データで検証。Aseprite 本体の再生試験と音声機器の遅延測定は未実施です。非公式ツールです。開発、検証、練習データ、デザイン、文章、翻訳に生成 AI を利用しました。

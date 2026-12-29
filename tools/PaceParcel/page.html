@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data: blob:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>PaceParcel / __EDITION__</title><style>__CSS__</style>
+</head><body>
+<header><div class="bar"><div class="brand"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="#ff7447"/><g fill="none" stroke="#28252f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14H38V34H10ZM10 14L24 25L38 14M10 34L20 23M38 34L28 23" fill="#fff9ee"/><path d="M23 17l6 6-6 6" stroke="#ff7447" stroke-width="4"/></g></svg>
+<b>PaceParcel</b><span class="edition">__EDITION__</span></div>
+<span class="tag" data-en="Animated sticker desk" data-ja="動くスタンプの入稿準備"></span><div class="grow"></div><span class="local"><i></i><span data-en="Local only" data-ja="端末内のみ"></span></span>
+<button id="help" class="soft" data-en="Guide" data-ja="ガイド"></button><button id="lang" class="soft"></button></div></header>
+<main>
+<div class="headline"><div><div class="micro" id="kicker"></div><h1 id="title"></h1></div>
+<div class="ops"><button id="sample" data-en="Load practice set" data-ja="練習セット"></button>__IMPORT__</div></div>
+<div id="notice" role="status" aria-live="polite"></div>
+<div class="desk">
+<section class="panel stack"><div class="sectionhead"><h2 data-en="Outbox" data-ja="送付リスト"></h2><span class="counter" id="counter"></span><span class="grow"></span><button id="before" class="mini" aria-label="↑">↑</button><button id="after" class="mini" aria-label="↓">↓</button></div><div id="list"></div><div class="subbar" id="listTools"></div></section>
+<section class="panel bench"><div class="sectionhead"><span id="number"></span><h2 id="file"></h2><div class="grow"></div><div id="backdrops"><button class="sw grid current" data-bg="grid" aria-label="Checkerboard"></button><button class="sw white" data-bg="white" aria-label="White"></button><button class="sw night" data-bg="night" aria-label="Dark"></button></div></div>
+<div id="stage" class="grid"><small id="dimensions"></small><canvas id="preview"></canvas><div class="switch"><button id="original" data-en="Before" data-ja="元画像"></button><button id="output" class="on" data-en="After" data-ja="出力"></button></div></div>
+<div class="controls"><button id="play" aria-label="Play / Pause"></button><span id="position"></span><input type="range" min="0" max="1" id="seek" aria-label="Frame"><span id="elapsed"></span></div>
+<div class="striphead"><b data-en="First pose" data-ja="先頭にするコマ"></b><span data-en="Click to rotate the loop" data-ja="クリックで並びを回転"></span></div><div id="film"></div>
+<div class="capacity"><div class="row"><span id="fileSize"></span><span class="grow"></span><b id="saving"></b></div><div class="meter"><div id="meter"></div></div></div></section>
+<section class="panel inspector"><div class="sectionhead"><h2 data-en="Timing" data-ja="再生設定"></h2><div class="grow"></div><button id="reset" class="link" data-en="Reset" data-ja="初期設定"></button></div>
+<div class="pad"><div class="receipt"><span id="source"></span><strong id="target"></strong><div class="dash"></div><div class="row"><span id="fraction"></span><b id="total"></b></div></div>
+<div class="pair"><label><span data-en="Seconds per play" data-ja="1周の秒数"></span><select id="seconds"></select></label><label><span data-en="Plays" data-ja="ループ数"></span><select id="plays"></select></label></div>
+<label class="row"><span data-en="Rhythm" data-ja="コマ割り"></span><select id="rhythm"><option data-en="Keep ratios" data-ja="比率を保つ" value="ratio"></option><option data-en="Even holds" data-ja="等間隔" value="even"></option></select></label>
+<button id="apply" data-en="Copy timing to all" data-ja="全点に同じ再生設定を適用"></button>
+<div class="line"></div>
+<label class="row"><span data-en="Color budget" data-ja="色数"></span><select id="colors"><option value="0" data-en="Full · default" data-ja="原色を維持"></option><option value="256" data-en="256 · lossy" data-ja="256 色・減色"></option><option value="96" data-en="96 · lossy" data-ja="96 色・減色"></option></select></label>
+<label class="tick"><input id="trim" type="checkbox"><span data-en="Trim &amp; fit all poses together" data-ja="全コマの余白を一括調整"></span></label>
+<div id="checks"></div></div>
+<div class="subbar"><button id="single" class="wide" data-en="Save this APNG" data-ja="この APNG を保存"></button></div>
+</section></div>
+<section class="dispatch panel"><div id="extras"></div><div id="verdict"></div><div class="grow"></div><button id="proof" data-en="Proof ZIP" data-ja="確認用 ZIP"></button><button id="send" class="primary" data-en="↓  Image ZIP" data-ja="↓  画像 ZIP"></button></section>
+<footer><span data-en="For regular animated stickers on LINE Creators Market. Independent tool. Review margins, readability and rights before submission." data-ja="LINE Creators Market の通常のアニメーションスタンプ向け非公式ツール。申請前に余白・可読性・権利を確認してください。"></span><span>LUOJIN · 1.0</span></footer>
+</main>
+<dialog id="guide"><div class="sectionhead"><h2>PaceParcel · __EDITION__</h2><div class="grow"></div><button id="close" aria-label="Close">×</button></div><div id="manual"></div></dialog>
+<script>__SCRIPT__</script></body></html>

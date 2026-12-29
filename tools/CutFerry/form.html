@@ -1,0 +1,19 @@
+<dialog id="input">
+<div class="head"><h2 data-t="open"></h2><button data-t="back" id="close"></button></div>
+<p data-t="intro"></p>
+<div class="form">
+<label><span data-t="before"></span><input id="before" type="file" accept=".edl,.txt"></label>
+<label><span data-t="after"></span><input id="after" type="file" accept=".edl,.txt"></label>
+<label class="full"><span data-t="stems"></span><input id="files" type="file" multiple accept=".wav"></label>
+<label><span data-t="rate"></span><select id="rate"><option value="">—</option></select></label>
+<label><span data-t="mode"></span><select id="mode"><option value="name">FROM CLIP NAME</option><option value="reel" data-t="reels"></option></select></label>
+<label class="full syncLabel"><span data-t="sync"></span><select id="clock"><option value="check" data-t="checkStamp"></option><option value="bwf" data-t="useStamp"></option><option value="manual" data-t="ignoreStamp"></option></select><small id="syncTip"></small></label>
+<label><span data-t="origin"></span><input id="origin" autocomplete="off" placeholder="HH:MM:SS:FF"></label>
+<label><span data-t="start"></span><input id="start" autocomplete="off" placeholder="HH:MM:SS:FF"></label>
+</div>
+<p data-t="limits"></p>
+<label class="ack"><input type="checkbox" id="ack"><span data-t="ack"></span></label>
+<div id="diag" hidden></div>
+<div id="mistake" role="alert" hidden></div>
+<button id="apply" class="primary" data-t="apply"></button>
+</dialog>

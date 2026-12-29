@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>StrideLatch @@MODE@@</title><style>@@CSS@@</style></head><body>
+<header><div class="wrap row top">
+<div class="word"><svg width="42" height="36" viewBox="0 0 42 36" aria-hidden="true"><path fill="#18314e" d="M1 14L9 2H41L35 11H15L13 14H29L26 19H2Z"/><path fill="#04ae92" d="M1 34L7 25H26L28 22H33L38 14H42L32 34Z"/></svg>StrideLatch <small>@@MODE@@</small></div>
+<div class="row actions"><button id="lang"></button><button id="reset" data-t="demo"></button>@@OPEN@@</div></div></header>
+<main class="wrap">
+<section class="row intro"><div><div class="kicker" id="kind"></div><h1 data-t="title"></h1></div>
+<label class="file"><span data-t="clip"></span><select id="clip"></select></label></section>
+<div id="problem" role="alert" hidden><span id="reason"></span> <button id="ack" data-t="ack"></button></div>
+<section class="layout">
+<div class="column">
+<section class="card stagecard">
+<div class="row stagebar"><div class="row modes"><button id="base" data-t="base"></button><button id="fit" data-t="fit"></button></div>
+<div class="row optics"><button id="out">−</button><button id="camera" data-t="camera"></button><button id="in">+</button></div></div>
+<canvas id="stage" width="850" height="390" aria-label="3D node paths"></canvas>
+<div class="transport"><button id="play">▶</button><input id="seek" type="range" min="0" max="120" step="1" value="0" aria-label="Time"><output id="time"></output></div>
+</section>
+<section class="card plant"><div class="row"><h2 data-t="contact"></h2><div class="row tools"><button id="undo" data-t="undo"></button><button id="trim" data-t="trim"></button><button id="auto" data-t="auto"></button></div></div>
+<div class="row note"><span data-t="paint"></span><b id="tickLabel"></b></div>
+<canvas id="bands" width="850" height="117" aria-label="Contact intervals"></canvas>
+<div class="range"><select id="side" aria-label="Foot"><option value="0" data-t="left"></option><option value="1" data-t="right"></option></select>
+<label><span data-t="from"></span><input id="from" aria-label="Start tick" type="number" min="0" value="0"></label>
+<label><span data-t="to"></span><input id="to" aria-label="End tick" type="number" min="0" value="1"></label>
+<button id="add" data-t="add"></button><button id="erase" data-t="erase"></button></div>
+<div id="runs" class="runs"></div>
+</section></div>
+<aside class="column">
+<section class="card result">
+<div class="row"><h2 data-t="calibration"></h2><span class="badge" id="quality"></span></div>
+<div class="big"><strong id="speed">—</strong><b>m/s</b><div><strong id="rate">—</strong><small data-t="rate"></small></div></div>
+<div class="metrics"><label><span data-t="target"></span><input id="target" type="number" min=".01" max="100" step=".05" value="2.4"></label>
+<label><span data-t="scale"></span><input id="scale" type="number" min=".001" max="100" step=".01" value="1"></label></div>
+<div class="drifts"><div class="row"><b data-t="slip"></b><b>mm</b></div>
+<div class="track"><span>1.00×</span><i><b id="raw"></b></i><strong id="before"></strong></div>
+<div class="track"><span data-t="tuned"></span><i><b id="wet"></b></i><strong id="after"></strong></div></div>
+<div class="fine" id="summary"></div>
+<div id="warnings" hidden></div>
+</section>
+<section class="card measure"><div class="row"><h2 data-t="nodes"></h2><span id="count"></span></div>
+<div class="metrics"><label><span data-t="left"></span><select id="left"></select></label><label><span data-t="right"></span><select id="right"></select></label></div>
+<div class="row pickers"><button id="pick0" data-t="pickL"></button><button id="pick1" data-t="pickR"></button></div><div class="row threshold"><label for="pct" data-t="hint"></label><input id="pct" type="range" min="1" max="45"><output id="pctVal"></output></div>
+<div id="diagnose" class="fine"></div>
+</section>
+<section class="card handoff"><h2 data-t="bundle"></h2><p id="contents" data-t="contents"></p>
+<div class="row pickups"><button id="pin"></button><button id="export" class="action" data-t="save"></button></div>
+<div id="pinned"></div>@@RESTORE@@
+</section></aside>
+</section>
+<details class="card guide"><summary data-t="guide"></summary><div id="help"></div></details>
+<footer><span>LUOJIN &nbsp; / &nbsp; STRIDELATCH 1.0</span><span data-t="local"></span></footer>
+</main>
+<div role="status" id="toast" hidden></div>
+<script>@@SOURCE@@</script></body></html>

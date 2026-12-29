@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; connect-src 'none'; form-action 'none'">
+<title>ClashRaster · %%edition%%</title>
+<style>%%css%%</style></head>
+<body>
+<header><div class="bound bar"><div class="logo"><svg width="39" height="34" viewBox="0 0 39 34" aria-hidden="true"><path fill="#46e1c2" d="M1 2H19L9 17l7 10-5 6L0 17 6 9H1z"/><path fill="#ff8166" d="M38 32H20L30 17 23 7l5-6 11 16-6 8h5z"/><path fill="#ffd872" d="m20 10 5 7-5 7-6-7z"/></svg>ClashRaster <b>%%edition%%</b></div>
+<div class="boxrow"><button id="lang">日本語</button><button data-t="guide" id="guide"></button><button id="reset" data-t="example"></button>%%proNav%%<button data-t="kit" id="kit" class="bright"></button></div></div></header>
+<main class="bound">
+<div class="intro"><div><small id="origin"></small><h1 data-t="headline"></h1></div><div id="pitch"></div></div>
+<div class="overview">
+<section class="panel ring">
+ <div class="band"><h2 data-t="exchange"></h2><div class="boxrow"><button id="details" data-t="details"></button><button id="compare" data-t="compare"></button><button id="boxes" data-t="boxes" aria-pressed="true"></button></div></div>
+ <div class="stage"><canvas id="stage" width="1280" height="550" aria-label="Contact preview"></canvas></div>
+ <div class="play"><button id="play" aria-label="Play" class="key">▶</button><button id="prev" aria-label="Back one tick">−</button><input id="tick" type="range" min="-24" max="24" aria-label="Time"><button id="next" aria-label="Forward one tick">+</button><strong id="time"></strong><select id="speed" aria-label="Speed"><option value="1">1×</option><option value="0.5">½×</option><option value="0.25" selected>¼×</option></select><button id="jump" data-t="jump"></button></div>
+ <div class="readout"><div><small data-t="current"></small><strong id="live"></strong></div><div><small data-t="base"></small><strong id="prior"></strong></div><div id="why"></div></div>
+</section>
+<section class="panel board">
+ <div class="band"><h2 data-t="matrix"></h2><div class="boxrow"><button id="changes" data-t="changes" aria-pressed="false"></button><button id="seek" data-t="seek"></button></div></div>
+ <div id="controls"><label><span data-t="gap"></span><input type="number" id="gap" min="0" step="1"></label><label><span data-t="delay"></span><input type="number" id="delay" min="-24" max="24"></label><label><span data-t="max"></span><select id="edge"><option>96</option><option>160</option><option>320</option><option>640</option><option>1280</option></select></label></div>
+ <div class="graph"><div class="labels"><span>+24</span><span>0</span><span>−24</span></div><div class="graphBody"><div id="plot" tabindex="0" role="group" aria-label="Distance by B start, arrow keys to change cell"><canvas id="heat"></canvas><i id="vertical"></i><i id="horizontal"></i><i id="pin"></i></div><div id="ruler"></div></div></div>
+ <div id="legend"></div><div id="diff"></div><p class="tip" data-t="tip"></p>
+</section>
+</div>
+<section class="panel editor">
+ <div class="band"><div class="boxrow"><h2 data-t="editor"></h2><div class="seg"><button id="side0">A</button><button id="side1">B</button></div><small id="source"></small></div><div class="boxrow">%%sheet%%<button id="undo" data-t="undo"></button><button id="redo" data-t="redo"></button><button data-t="reference" id="reference" class="newref"></button></div></div>
+ <div class="rail" id="rail"></div>
+ <div class="desk">
+  <div><div class="rowtitle"><strong id="frameNo"></strong><span data-t="source"></span></div><div class="pad"><canvas id="edit" width="900" height="580" tabindex="0" aria-label="Rectangle editor"></canvas></div><p class="tip" data-t="draw"></p></div>
+  <div class="inspector"><div class="rowtitle"><strong data-t="boxes"></strong><button id="copy" data-t="copy"></button></div>
+   <div class="tools"><button id="select" data-t="adjust"></button><button id="hit" data-t="hit"></button><button id="hurt" data-t="hurt"></button></div>
+   <div id="shapes"></div><div id="rectfields" class="fields"></div>
+   <div class="boxrow"><button id="remove" data-t="delete"></button><button id="carry" data-t="carry"></button><button id="tight" data-t="tight"></button></div>
+   <p class="tip" data-t="tipbox"></p>
+  </div>
+  <div class="frameprops"><div class="rowtitle"><strong data-t="pose"></strong><small id="duration"></small></div>
+   <div id="framefields" class="fields"></div><div class="boxrow"><button id="alltime" data-t="alltime"></button><button data-t="allanchor" id="allanchor"></button></div>
+   <p class="tip" data-t="anchor"></p><div id="coverage"></div>
+  </div>
+ </div>
+</section>
+<div class="foot"><span data-t="scope"></span><span>luojin  /  1.0</span></div>
+</main>
+<dialog id="help"><div class="band"><h2 data-t="guide"></h2><button id="dismiss" aria-label="Close">×</button></div><div id="notes"></div></dialog>
+<dialog id="touch"><div class="band"><h2 data-t="touches"></h2><button id="closeTouch" aria-label="Close">×</button></div>
+<div class="inside"><div class="boxrow"><button id="touchPrev">−</button><strong id="touchTime"></strong><button id="touchNext">+</button><button id="touchStart" data-t="jump"></button></div>
+<canvas id="zoom" width="1280" height="550"></canvas><div id="contacts"></div><p id="touchHelp"></p></div></dialog>
+%%dialog%%
+<div id="message" role="status" hidden></div>
+<script>%%code%%</script>
+</body></html>

@@ -1,0 +1,76 @@
+MinusGrid 1.1    /    luojin                                    日本語は下へ
+
+Before you start
+Extract the ZIP. Open MinusGrid-Pro.html or MinusGrid-Demo.html in Windows desktop Chrome. The initial screen is a worked example. Local only, no account, external libraries, uploads or autosave. Reset example replaces your grid. Start at a low listening volume. Keep originals and use only audio you have permission to process.
+
+What it measures
+• Plan = reference mix + the signed sum of the supplied stems. Delivery = the actual alternate file you want to check. Difference = delivery minus plan. All arithmetic is per sample and channel at the original rate, in double precision before any WAV export.
+• A stem is a premixed part. If a reference has music, lead and backing vocals, you can test a TV mix with lead set to −1. For an instrumental set both lead and backing to −1. No separate music file is needed. To check a version with a new cue, set that cue to +1. Use 0 to leave the reference unchanged for that column.
+• Linear layers must share the exact start point, speed, gain, channel layout and processing. Include wet returns if they should also disappear. Export before a shared limiter. Changing one part can affect other sounds through a compressor, random effects, dither or analog processing. Even a one-sample delay may light up the whole plot. No matching of pan, loudness, timestamps or start offsets. This tool cannot infer lyrics, identify a speaker or separate an unknown mix.
+
+Try it
+1. Inspect Stage.wav. The plan is Anchor minus Page. The synthetic page noise remains at half amplitude during 5.250–6.000 seconds. Three 250 ms blocks exceed −72 dBFS. The monitor shows +0.5× Page.wav. The two other versions have zero residual. The exercise contains noise and clicks, no voice or music.
+2. Click Difference to hear the discrepancy. Compare Delivery and Plan. Drag the graph or focus it and use arrow keys. Previous and next jump between spans. A span groups adjacent flagged blocks with the same candidate identities and signs. Peak locates the largest absolute sample of the selected version.
+3. Select another row by file name. In Pro, after scanning your own files, Replace this version & recheck takes a fresh print, keeps the grid and recalculates all rows. A rejected replacement leaves the last completed scan in place. Use fresh file copies if the browser can no longer read a previously opened file.
+4. Save ZIP. Demo uses only the built-in sets. Pro opens your own files via Open WAVs. Choose the reference, stems and actual versions. Click cells to cycle through 0, −1, +1. Confirm the file and column names. Check versions runs the whole matrix. Changing a cell or threshold invalidates the results until the next scan.
+
+Check all the names together
+• Open Version coverage with two or more delivery WAVs. Each row represents an actual file and each column is a plan. Set each plan for what you intended the file with that name to contain. A single green row in the original routing grid only describes that file.
+• Each file can serve one plan. The grid checks the full length against every plan, then counts all complete one-to-one assignments. Up to six versions give up to 720 permutations. The best coverage can be less than the number of files even if every row and column has a candidate. A missing plan has no match at this limit. Competing plans need more distinct files than are available to them. Identical decoded samples can be intentional.
+• Try mixed labels. Stage contains the Bed plan, Bed contains Dry and Dry contains Stage. The only assignment has zero difference at every sample. Review new names shows the original file on the left and the proposed destination on the right. Check the plan for each name. Save review ZIP rechecks the set and places renamed copies under review/ alongside reports for the original labels. Your originals stay untouched. Mixed bit depths, timestamps and all tags are copied as-is, including outdated or private metadata. Extract into a fresh folder and verify the files before sharing.
+• Try duplicates. Stage and Bed have the same decoded sound. Dry has no eligible source for its plan. Changing names alone cannot complete this set. Look at the project and re-export the missing version. A repeated plan or loose limit may allow several assignments. Copies are disabled for these cases, any nonzero difference in the selected assignment, an already ordered set, and unsuitable Windows names. Use distinct short .wav names, at most 180 UTF-8 bytes, without reserved device names or special path characters. Keep enough free space for a second copy.
+
+Reading the monitor
+• Each bar shows the absolute sample peak across channels in 250 ms, with a shorter final block as needed. The dotted line is a peak limit in dBFS. A block is flagged if any sample exceeds it. Within limit need not mean digital silence. Use lower thresholds to catch quiet differences. The RMS readout averages all squared difference samples across the entire file, then takes the square root. It is not a perceptual loudness measure.
+• If a file fits a different row’s plan at every sample, check the labels. Identical plans, silent stems or near-identical material can also match.
+• In a flagged block the app projects the residual onto each stem, including the sign. It lists a candidate only if that stem times a constant explains at least 95% of the residual energy and overlaps the residual at nonzero samples on at least two distinct frames. Isolated single-frame differences still count toward peaks and flags. A positive multiplier means more of that signal than planned. A negative value means less or inverted polarity. Similar sounds, very short tails and combinations of stems can be ambiguous. Multiple candidates are all recorded. A single candidate is a clue to audition, not proof of a cause.
+• Monitor playback covers up to three seconds centered near the block peak, with short fades only where the listening excerpt cuts into the file. The actual first and last samples are preserved at the applied gain. Delivery and Plan share a gain based on the louder file peak. Difference has a separate sample ceiling of 0.2 and optional +24 dB boost before the ceiling. The dB next to the controls shows applied playback gain. Browser playback can resample for the device. None of these settings changes the analysis or WAV.
+
+Files in the ZIP
+• versions.csv lists the matrix, levels and alternate matches. timeline.csv covers every block. candidates.csv lists every qualifying stem, multiplier and energy fraction. assignments.csv gives every file and plan pair, peak location, limit test, membership in a complete assignment and the unique assignment if there is one. audit.json contains full names, peaks, settings, ranges and hints. Reports contain file names. Check sharing permissions. Potential formula-like CSV names get an apostrophe. JSON retains originals.
+• CSV versions, stems and channels are one-based. Frames and blocks start at zero and end frames are exclusive. JSON row index, otherMatches, loudest block and candidate stem index start at zero. The matching arrays use zero-based indices. The optional audio.version and reviewCopies source and target are one-based. A range key uses signed one-based stem numbers. Zero energy is −∞ dBFS, stored as -inf in CSV and null in JSON.
+• Audio is optional. Pick one full-length 32-bit float WAV for the active row, either the plan or the difference. Original metadata, cue points, timestamps and loop tags are omitted. There is no normalization or clipping protection on export. Levels can exceed 0 dBFS. Reduce monitor gain and open the result on a separate DAW track. Keep source files and review each delivery yourself.
+
+Compatibility
+1 reference, 1–8 stems, 1–6 actual versions. Use distinct short .wav names. Non-compressed RIFF/WAVE only, mono or stereo, 16/24/32-bit signed integer PCM or 32-bit IEEE float. Standard WAVEFORMATEXTENSIBLE with matching valid bits and standard mono/stereo or unspecified channel masks is supported. Rates 16, 24, 32, 44.1, 48, 88.2 and 96 kHz. Frame count, sample rate and channel count must match across all inputs. Mixed bit depths are fine. Single data chunk, up to 256 chunks. No RF64, RIFX, compressed data or split audio chunks. Float samples must be finite with magnitude at most 16.
+Up to 160 MiB and 32 million interleaved samples per file (about 5 min 33 s stereo at 48 kHz), up to 1.5 GiB in total. Analysis reads in chunks. WAV export needs extra memory. Try smaller sets if the browser is short on memory.
+Tested with synthetic fixtures in Chrome 159 on Windows, including 11 files of 180.125 seconds each. Eight rendered WAVs were checked with FFmpeg. Review ZIP tests include a six-file rotation, Unicode names, and mixed bit depths. No commercial session, live venue or maximum-size tests. See ../LICENSE.
+
+─────────────────────────────────────────────
+
+MinusGrid 1.1    /    日本語
+
+ZIP を展開し、Windows の PC 版 Chrome で同梱 HTML を開きます。右上の「日本語」で表示を切り替えます。通信、インストール、アカウントは不要です。自動保存はありません。練習に戻ると設定はリセットされます。音量を下げて試聴し、原本は必ず保管してください。利用権限のある音源だけをお使いください。
+
+仕組み
+・想定音は「基準音源 ＋ 符号を付けたステムの合計」です。納品候補は実際に書き出した別版。差分は「納品候補 − 想定音」です。出力前まで元のレートのままチャンネル・サンプルごとに倍精度で計算します。
+・例として、フルミックスから主声だけを抜いたライブ版なら主声を −1、ハモリも抜くインスト版なら主声とハモリを両方 −1 にします。伴奏だけのステムは不要です。合図を追加する場合は +1、変更しない場合は 0 です。
+・開始位置、速度、ゲイン、チャンネル、処理を揃えてください。残響も消すならその成分も必要です。マスターのリミッターを通す前の書き出しを推奨します。コンプ、ランダムな効果、ディザー、アナログ機材でも差が残ります。1 サンプルのずれで全体が超過する場合があります。パン・音量・時刻・位置の自動補正や、歌詞・話者の判別、未知の音源の分離は行いません。
+
+操作
+1. Stage.wav は Anchor から Page を引いた想定です。5.250〜6.000 秒だけ紙の音を模した合成ノイズが半分の振幅で残ります。−72 dBFS を超えた 250 ms の 3 区間で +0.5× Page.wav が候補になります。ほかの 2 版の差分はゼロです。練習データはノイズとクリックだけです。
+2. 「差分」で残った音を聴き、「納品候補」「想定音」と聴き比べます。グラフをドラッグするか矢印キーで移動します。連続して候補と符号が同じ超過区間はまとめて前後に移動できます。「最大へ」でその版の絶対値が最も大きい位置に移動します。
+3. ファイル名を押すと表示する版が変わります。Pro で自分の音源を検査した後は「この版を差し替えて再検査」で設定を残して 1 版を差し替え、全版を再計算できます。差し替えに失敗した場合は直前の結果が残ります。読み込み中に元のファイルを書き換えないでください。
+4. Demo は付属例で ZIP 保存まで試せます。Pro は「WAV を開く」で基準・ステム・納品候補を選択。セルは 0、−1、+1 の順に切り替わります。ファイル名を確認し「全版を検査」を押します。セルや閾値を変更したら再検査してください。
+
+全版の照合
+・納品候補が 2 点以上のときに「全版の照合」を開きます。行は実際のファイル、列はその名前で納品したい想定音です。上の設定表の各行には、その名前に本来入るべき内容を指定します。上の表の「閾値内」はその 1 点の判定です。
+・各ファイルを 1 回だけ使います。全長を照合し、全版に異なるファイルを割り当てられる組み合わせを数えます。6 版なら最大 720 通りです。各行・各列に候補があっても、複数の版が同じファイルを必要とすると全版は揃いません。候補のない版は、現在の閾値で合うファイルがないことを示します。同一音の書き出しが意図的な場合もあります。
+・「名前の入れ替わりを試す」では Stage に Bed、Bed に Dry、Dry に Stage の音が入っています。唯一の対応で全組の差分がゼロになります。「変更後の名前を確認」で左の元ファイルと右のコピー名を見比べてください。「確認用 ZIP を保存」で全版を再検査し、review/ に名前を変えたコピーを保存します。レポートは変更前の名前です。原本には書き込みません。ビット深度や時刻、古いタグ、個人情報を含むメタデータもそのまま残ります。新しいフォルダーに展開して共有前に確認してください。
+・「重複を試す」では Stage と Bed の音が同一で、Dry の想定音に合う候補がありません。名前の変更だけでは揃わないため設定と書き出しを確認します。全版が揃わない、複数の組み合わせが成立する、差分がゼロにならない、現在の順番で揃う、名前が不適切な場合はコピーできません。Windows で使用可能な重複のない短い .wav 名を使ってください。UTF-8 で 180 バイトまでです。保存には追加の空き容量が必要です。
+
+判定と試聴
+・グラフは 250 ms ごとの全チャンネル中の最大絶対値です。末尾は短い場合があります。破線の閾値を 1 サンプルでも超えると検出します。閾値内でも完全に無音とは限りません。小さな差を見るには閾値を下げてください。実効値は差分全体の二乗平均平方根です。聴感上のラウドネスとは異なります。
+・別の行の想定音で全長が閾値内なら、版名を確認してください。同じ設定や無音・類似ステムでも一致します。
+・超過区間ごとに、単一ステムを定数倍して差分エネルギーの 95% 以上を説明でき、差分とステムの両方がゼロでないサンプルが異なる 2 フレーム以上にある場合に候補を表示します。1 フレームだけの差も検出します。正なら想定より多く、負なら少ないか極性が反転しています。類似音、短い末尾、複数の音が混ざる場合は特定できません。候補が一つでも元のセッションで確認してください。
+・選択区間のピーク付近を最大 3 秒試聴します。試聴用に途中で切った箇所にだけ短いフェードをかけ、実ファイルの先頭・末尾は試聴音量のまま残します。納品候補と想定音は共通の音量係数です。差分には独立した試聴用ピーク上限 0.2 があり、上限処理前に +24 dB を指定できます。操作部の dB は試聴時の増減量です。ブラウザーが再生機器に合わせて変換する場合があります。検査・書き出しには影響しません。
+
+保存内容
+・versions.csv は設定と全体のレベル、別版との一致。timeline.csv は全区間。candidates.csv は候補ごとの倍率と比率。assignments.csv は全組のピークと位置、閾値内か、全版の対応に使えるか、唯一の対応かを記録します。audit.json は元の名前、ピーク、設定、区間、候補。ファイル名が含まれるため共有範囲に注意してください。数式に見える名前には CSV で引用符を追加する場合があります。
+・CSV の版、ステム、チャンネルは 1 始まりです。フレームと区間番号は 0 始まり、終了位置は含みません。JSON の index、otherMatches、loudest、stem は 0 始まりです。matching 内の番号は 0 始まり、reviewCopies の source と target、audio.version と区間 key の符号付きステム番号は 1 始まりです。ゼロの dBFS は CSV で -inf、JSON で null と表記します。
+・任意で選択中の 1 版の差分または想定音を全長の 32 bit float WAV にできます。元のメタ情報、キュー、時刻、ループ情報は引き継ぎません。正規化やクリップ対策は行わないため、0 dBFS を超える場合があります。試聴音量を下げ、DAW の別トラックで確認してください。
+
+対応範囲
+基準 1 点、ステム 1〜8 点、納品候補 1〜6 点。異なる短いファイル名の非圧縮 RIFF WAV が必要です。モノラルまたはステレオ、整数 PCM 16/24/32 bit または IEEE float32。標準の拡張形式は有効ビット数が一致し、通常のモノラル・ステレオまたは未指定のチャンネルマスクに対応します。レートは 16、24、32、44.1、48、88.2、96 kHz。全ファイルの長さ・レート・チャンネル数を揃えてください。ビット深度は混在可能です。データチャンク 1 個、全 256 チャンクまで。RF64、RIFX、圧縮、分割データには対応しません。浮動小数点は絶対値 16 以下の有限値に限ります。
+各 160 MiB かつ全チャンネル合計 3,200 万サンプルまで。48 kHz ステレオで各約 5 分 33 秒です。全体 1.5 GiB まで。検査は分割読み込みですが、WAV 保存には追加メモリが必要です。
+Windows の Chrome 159 で自作の合成データを検査しました。180.125 秒の 11 ファイルを使った検出試験と、別途 8 点の WAV の FFmpeg 読み戻し検証を実施しました。確認用コピーでは 6 版の入れ替わり、日本語ファイル名、異なるビット深度の組み合わせも確認しました。商用楽曲の実セッション、ライブ現場、容量上限は未検証です。利用条件は ../LICENSE をご確認ください。

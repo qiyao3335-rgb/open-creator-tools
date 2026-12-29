@@ -1,0 +1,12 @@
+# Keep byte-checked inputs and fixture media identical on every platform.
+* -text
+*.png binary
+*.wav binary
+*.mkv binary
+*.ogg binary
+*.aseprite binary
+*.vrm binary
+*.pck binary
+*.ttc binary
+*.unitypackage binary
+*.vmd binary

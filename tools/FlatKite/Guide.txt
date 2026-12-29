@@ -1,0 +1,78 @@
+Source checkout · Run python build.py FlatKite at the repository root.
+Open tools/FlatKite/release/FlatKite-Pro.html or the Demo HTML. Older ZIP labels refer to the standalone distribution.
+
+FlatKite 1.1    •    EN / 日本語
+まばたきの間に消えた瞳の光。目を開けたコマでは、どの色で塗ればいい？
+
+FlatKite は、アニメの線画 PNG に、彩色済みのコマからベタ塗りの色を渡すツールです。先頭だけで拾えない部分は、後ろのコマからも補えます。前後の色が違うところや、対応に迷うところは斜線で残します。
+
+■ 1.1 更新　すれ違う二つの凧
+練習「凧の交差」では、全コマが塗れていても赤い凧が途中で引き返します。005 で「コマの対応」を開き、004 → 005 の「対応を交換」を押すと、後半 4 コマの計 8 領域が変わります。「変更を適用」して再生すると、赤い凧は右へ抜けます。
+
+・前後のコマを並べて、同じ部位を手でつなげます。「ここで区切る」でカットをまたぐ色移りを止められます。
+・似た形を表示し、4 コマの動きから交差の候補を提示します。引き返す動きとの区別はご自身で確認してください。候補だけで色を変えることはありません。
+・補修時に元の線の色を保つようにしました。Pro では塗りかけの PNG から不透明な単色だけ反映できます。
+・1.0 の設定は 1.1 で開けます。新しい対応や区切り、手動の補修線を含む設定は 1.1 で再開してください。
+
+■ 無料 Demo で魚を泳がせる
+無料 Demo 1.1 には魚と凧の 2 組を収録。魚の練習は 8 コマです。最初の 1 枚だけでは、星とまばたき後の光が合わせて 7 領域未決定です。
+「8 コマ目の彩色を使う」を押すと、残りにも色が付きます。1 コマ目の尾を別の色に塗り替え、「次の未決定領域へ」で前後の色を比べてみてください。「戻す」で復元し、再生して ZIP に保存できます。
+
+■ Pro で自分の線画を使う
+・「線画を開く」で同じ大きさの PNG を 1〜32 枚選択。透明地に不透明な線、または白地に黒の二値線画を使います。
+・任意のコマに位置の合う彩色済み PNG を指定。手動で 1 領域ずつ色や透明を指定することもできます。指定は前後に伝わります。
+・同じ指定色を全コマで一括変更。色の候補が違う場合は前後を見比べて選びます。
+・「外側」で端につながる部分を確認。狭い切れ目の候補まで拡大し、必要な箇所だけつなぎます。手動で 1 px の線も引けます。補修線は出力の線画に残ります。
+・線画、ベタ塗り、合成の透過 PNG 連番、確認用 CSV 2 種、再開用 JSON を ZIP で書き出します。Pro で同じ元ファイルを同じ形式で開き、JSON を読み込むと指定と補修を復元できます。JSON には元のファイル名が入ります。
+
+■ ご使用前にご確認ください
+無料 Demo は付属データ専用。Pro 版もソースからビルドできます。ZIP を展開し、Windows の PC 版 Chrome で HTML を開きます。日本語・英語対応。インストール不要、オフライン処理です。
+
+静止 PNG、各チャンネル 8 bit 以下。各辺 3〜4096 px、1 枚 420 万画素まで、合計 1600 万画素まで。1 枚 16 MiB、線画合計 64 MiB、各コマ 384 領域まで。
+アンチエイリアスや半透明の線、グラデーション、レイヤー付きの制作ファイルには対応しません。線画の端につながる場所は塗りません。切れ目の検出は主に縦横 1〜3 px のすき間が対象で、見落としや誤検出があります。
+位置・形・線の特徴などから色を推定します。似た形が入れ替わる場面、大きな変形、線の途切れでは誤った結果も出ます。コマの生成や物体認識は行いません。未決定が 0 になっても、必ず全コマと外側を確認してください。
+
+■ 動作確認・利用条件
+Windows の Chrome 159 で、自作の魚、凧、ランプ、窓の線画を検証。1.1 の出力 ZIP 16 件、延べ 303 枚の PNG を別の処理で読み戻して照合しました。第三者の制作現場のカットでは未検証です。
+ソフトウェアのコードは MIT ライセンスです。ご自身の制作物の権利はご自身に残ります。第三者の権利と利用条件は引き続き適用されます。
+開発、練習用の図柄、画像、文面、検証に生成 AI を使用しました。実行時に外部 AI は使用しません。
+
+■ 対応の直し方
+「コマの対応」では現在のコマと直前のコマを左右に表示します。001 では 001 → 002 が開きます。左の領域を選び、右で同じ部位を選び「つなぐ」を押します。小さい領域は番号で選択できます。1 対 1 で結び、両端にあった別の対応は外れます。相手を失った部位は未決定になることがあります。固定した色が優先されます。
+実線と点線の枠で示す 2 組は形が似た候補です。枠を見比べて、今の対応でよければ「両方を固定」、逆なら「対応を交換」。手動で指定した対応は ⇄、区切りは Ⅱ で一覧に表示されます。区切りは保存した対応を消さずに停止します。再接続すると有効になります。「この区間を全解除」はその 2 コマ間の手動の対応をすべて消します。区切りは残ります。
+「変更を適用」までは試算です。複数の区間を直した場合も一度で戻せます。下部に全コマで変化する領域数と未決定数が出ます。元の領域の大きさや色が変わると、似た形の候補も変わります。各区間につき一度に 1 組を提示し、確定後に次の候補が出ることがあります。補修線が対応点を覆う場合は先に対応を外してください。
+4 コマの交差候補は連続した中心移動の変化を比較します。数値は 2 領域の移動ベクトルの差の長さの合計（px）です。値が小さくても正解とは限りません。急な動きや重なりは検出できないことがあります。
+CSV の manual_previous_region と manual_next_region は有効な手動接続先の領域番号、cut_before は直前の区切り、saved_links_from_previous は保存した接続数です。check_twins_before は似た形、possible_cross_before は交差候補を表します。
+
+■ 操作のヒント
+同じ接頭辞のファイルは数字順です。名前は 001、002 のように桁数を揃えると安全です。左右のコマ番号を確認してください。左で色を取得、右で色を指定。透明は空白を固定、解除は固定を外します。左の番号で参照表示だけを変更できます。前後の色が違う場合は候補を選ぶか手動で指定してください。「色だけ反映」は不透明な単色領域だけ更新し、透明・混色の領域の既存指定を残します。「全指定を置換」は透明も指定し、混色の指定を外します。白は不透明な色です。
+矢印で移動、J で次の未決定、Alt＋クリックで色を取得、Shift＋クリックで領域の状態を確認。＋と−で拡大縮小、Shift＋ドラッグで移動。線を補修するときは始点と終点を順に押します。1.1 の新しい補修は元の線を上書きしません。1.0 で保存した線は以前のままです。Esc で中止。1 コマの補修は 256 本まで。履歴は 40 操作まで。補修前の色指定が邪魔な場合は先に解除してください。設定は自動保存しません。再開用 JSON には画像本体は入っていません。
+上下左右につながる範囲が塗りの単位です。縁に触れる部分や未検出の切れ目は外側のまま残ります。色の決定数は見た目の正しさを保証しません。線画は flats の上に ink を重ねてください。composite は合成済みです。元の PNG のメタデータやプロファイルは保持しません。
+
+ENGLISH
+
+Extract the ZIP and open the HTML in Windows desktop Chrome with JavaScript enabled. No network connection needed. Toggle English / 日本語 at the top. Demo uses built-in practice frames. Pro opens your PNGs. No autosave.
+
+Practice
+Choose Fish and start on frame 4. The striped glint was missing on the first frame. Press Use painted frame 8 to assign the remaining seven regions. Play through the blink. On frame 1 choose the coral swatch and click the tail. Find next shows two different colors. Choose one to pin it here, or Undo the change. Editing can affect earlier and later frames. Only export after checking the whole loop.
+
+Crossing kites
+Both kites have the same outline. All sixteen regions have a decision, yet the coral kite turns back. Open Frame links at 005. Compare 004 → 005, choose Swap both and review the impact across the whole sequence. Apply edits, then play. The coral kite should finish on the right. Undo reverses all eight changed fills in one step. The exercises use only the included drawings.
+
+Frame links
+Open a frame to compare it with its predecessor. At the first frame the panel shows 001 → 002. Click a region on the left, then the corresponding region on the right and choose Link. The two lists let you pick small areas by number. A manual link works both ways. Each region can have one partner on the other side. A new link replaces previous links at those two ends. A displaced region can lose its color. Pinned colors still take precedence. Disagreements are held for review.
+Look for the solid and dashed outlines. If the two automatic matches are correct, Keep both records the pair. Swap both crosses the links. Select a manually linked region at left to unlink it, or use Clear links here to reset every manual link at this transition. Stop here blocks both directions across a shot boundary, including any saved links. Reconnect restores them. In the strip, ⇄ marks manual links and Ⅱ marks a cut. The preview covers every cel. Close with Cancel or Esc to discard. Apply edits commits all previewed transitions as one undo step.
+The look-alike check covers near-identical shapes and sizes of at least 16 pixels, distinct assigned colors and strong automatic links. It shows one pair per boundary at a time and can reveal another after an edit. It checks up to 256 candidate pairs per boundary for a smoother crossing. When both sides have reliable links, four consecutive cels give three steps per region. The motion hint compares the sum of distances between each pair of step vectors for the two tracks, in pixels. A lower sum favors smoother travel. Stops, reversals, hidden parts or uneven timing can make the cue wrong. It never swaps your colors automatically.
+
+Pro workflow
+1. Export clean ink-only PNGs with a clear border and matching dimensions. Transparent mode accepts solid strokes on fully transparent pixels. Paper mode accepts pure opaque black lines on pure opaque white. Do not feed a flattened color image as ink. Use Open inks and pick 1–32 files at once. Names with a common prefix sort numerically. Use zero padding and check the strip.
+2. Use painted PNG here takes a perfectly aligned flat reference of this frame, with or without the ink. When offered, Merge paint takes only solid opaque fills, keeping existing pins in clear or mixed regions. White counts as opaque. Replace all resets the frame's pins, treats uniform transparent areas as deliberate holes and releases mixed areas. Cancel if the preview counts look wrong. You can also paint by hand without a reference. Click a swatch or sample a filled pixel at left, then click a region at right. The left reference selector only changes the view. Recolor replaces the selected pinned color across the sequence. Clear pins transparency. Unpin removes a decision.
+3. Check striped regions with Find next or J. Click the proposed color if correct. Otherwise pin a new color. Click Outside to show all pixels connected to the border. Possible leaks focuses on narrow openings, mostly 1–3 pixels across along a row or column. Some are intentional. Bridge adds ink across the highlighted opening. Close gap draws a 1-pixel segment between two clicks with the active color. Repairs remain in the exported ink. Up to 256 strokes per cel. Release pins or frame links in the way before drawing. New strokes leave existing ink intact. Replayed 1.0 strokes keep their original overpainting. Undo and Redo keep up to 40 edits. The original files remain untouched.
+4. Left / right arrows step, Space plays, Shift-click checks a region and Alt-click samples. Zoom with + or − and Shift-drag to pan. Playback speed depends on your hardware. Inspect exterior, blanks, line repairs and inferred colors, even at zero pending regions. A crossing or a fast move can carry the wrong color. No object recognition.
+5. Export ZIP when every enclosed region has a decision. Use composite for ready-made RGBA PNGs, or stack ink over flats. Numbering starts at 001. The ink layer includes repairs. PNG metadata and color profiles are not preserved. The two CSVs give counts, coordinates from the upper left, chosen colors and the weakest geometric link per direction, not probabilities. FlatKite.json includes original names and hashes, pins and repairs, not the source images. Use Save edits before leaving. To resume, open identical sources in the same order and mode, then choose Resume and the JSON. For practice recipes open the matching exercise in Pro. Version 1.1 opens 1.0 edits. A recipe saved with frame links, cuts or a new manual repair needs 1.1. Keep your original JSON.
+6. In regions.csv, manual_previous_region and manual_next_region give the region numbers of active manual links. A manual step scores 1 by convention. In frames.csv, cut_before stops transfers from the preceding frame in both directions. saved_links_from_previous includes paused links. check_twins_before and possible_cross_before flag matching shapes and a possible crossing.
+
+Limits
+Static PNG, up to 8 bits per channel. Each side 3–4096 px. Up to 4.2 million pixels and 16 MiB per image. Up to 16 million pixels and 64 MiB of inks combined. Up to 384 four-connected closed regions per frame. No anti-aliased inputs, translucent pixels, gradients, animation files or layered project formats. Open edges and areas connected to the frame border are exterior. Gap detection can miss breaks or flag narrow passages. A report cannot prove that two similar moving objects were identified correctly. Use your editor to fix complex line work before importing.
+
+Tested in Windows Chrome 159 on original synthetic sequences, including a blink, a crossing, color disagreement and a broken outline. Independently decoded 303 PNGs from 16 version 1.1 ZIP exports. No outside production footage tested. AI assisted development, drawings, testing and documentation. No AI service or model runs in this tool. See ../LICENSE for terms.

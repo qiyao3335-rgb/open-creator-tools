@@ -1,0 +1,61 @@
+Source checkout · Run python build.py OtoRetrace at the repository root.
+Open tools/OtoRetrace/release/OtoRetrace-Pro.html or the Demo HTML. Older ZIP labels refer to the standalone distribution.
+
+OtoRetrace 1.1   /   luojin
+──────────────────────────────────────────────────────
+日本語
+
+1. ZIP を展開し、同梱の HTML を Windows のデスクトップ版 Chrome で開きます。インストール不要。オフラインで動作します。音量を下げてください。
+2. 練習 01 の「a ri」を選び、「元の音」「旧設定」「修正後」を順に聴きます。先頭の 120 ms と途中の 200 ms のカットで、左ブランクは 1200 → 880 ms に変わります。点線は編集後に旧設定を適用した場合の範囲です。ファイル外は表示しません。グラフは位置の目安で、音量は大きな波形で頭打ちになります。1 回の試聴は先頭から最大 8 秒です。
+3. 練習 02 は同じ音が 2 か所。候補を選び、「前後を試聴」で最大前後 250 ms も含めて確認してから「この位置を採用」を押します。編集前に同じ音が複数ある場合も、編集後の候補が 1 つでも確認が必要です。候補の変更で選択を解除します。練習 03 は 1 サンプルの変更とファイル不足があるためレポートのみです。練習は人工的なテスト信号で、実際の歌声ではありません。
+4. Pro は「自分のファイルを比較する」を開き、元の oto.ini、対応する編集前の全 WAV、編集後の全 WAV を順に選択します。各組は同じ名前を維持。文字コードを指定し、比較後に名前の表示を確認します。検索やフィルターは表示専用で、出力は常に全行です。入力変更時に解析結果をクリアします。練習の切り替え、再解析、再読み込みで手動選択はリセットされます。閉じる前に書き出してください。
+5. 保留がある場合はレポートを保存し、対応する行と WAV を確認してから再比較します。ファイル名、拡張子の大文字・小文字、文字コードを確認してください。必要なら元の WAV からコピーし直し、ディザ、ノーマライズ、リサンプリングを無効にして区間外のみをカットしてください。区間内の 1 サンプルの違いでも自動で合わせません。再録音、フェード、ノイズ除去、速度変更の補正には使えません。
+6. すべての行が確定したら「oto.ini とレポートを出力」。元の音源は必ず保管。別の場所で展開し、編集後の WAV のコピーと新しい oto.ini を合わせ、対応するエディタで全行を確認してください。古い周波数表やキャッシュは流用せず、複製側で再生成して試聴してください。アプリは WAV、周波数表、その他の音源設定を変更しません。原音設定の発音や歌唱結果は保証できません。
+
+1.1 の順序確認
+練習 02 で 2 番目の候補を試すと、1 行目が 2 行目よりも後ろへ移動します。黄色の枠は順序が合わない相手の区間です。「試聴 #2」でその音を確認し、「使える位置を表示」で先頭の候補に戻ります。「この位置を採用」で初めて決定します。「次の保留へ」を押すと絞り込みを解除して残りの行へ移動します。
+
+比較は WAV ごとに行い、行番号ではなく編集前のサンプル位置で並べます。離れた区間は順序を保ち、端が接するのは可。元のサンプルが重なる区間は同じ量だけ動かします。重なりが連鎖した行も対象です。チェック印はほかの採用済みの行を固定したまま、一致行全体を矛盾なく配置できる候補です。未確定行は自動採用しません。× の候補も試聴できます。直接矛盾する確定行がある場合は黄色で示します。複数の行が関係するときは特定の 1 行を示せない場合があります。
+
+採用をやり直すときは「採用を解除」を使います。意図的に音を並べ替えた場合や、複数の元区間で 1 つのコピーを使う場合に限り「並べ替えを許可」を押して確認します。この例外は選択中の WAV だけに適用されます。PCM 一致と時間の検査は維持されます。「例外を確認」で対象へ移動し「順序を再確認」で制約を戻せます。矛盾があれば該当 WAV の一致行が保留になります。設定は再読み込みや再比較で解除されます。
+
+ファイル端の端数や、時間を小数で読み直したときの誤差がある場合、サンプルの始点・終点がともに同一の範囲で補正候補を出します。小数の時間条件は 100 ns 単位の長さと倍精度値でも確認します。端数調整の表示がある場合は、試聴してから採用してください。サンプル位置を保てない候補は除外します。
+
+形式と上限
+・サブフォルダなし、同一ファイル名のペア、モノラル 16 bit PCM WAV（形式 1）、44.1 / 48 kHz、data チャンク 1 個、各 120 秒かつ 12 MiB 以内。各組 400 ファイル、WAV 合計 384 MiB まで。参照されない WAV は比較しません。
+・oto.ini は 1 個、Shift_JIS または UTF-8（BOM 対応）、2 MiB 以内、設定 4,000 行まで、1 行 4096 バイト未満。WAV 名=エイリアス,左ブランク,固定範囲,右ブランク,先行発声,オーバーラップ の 5 数値欄。空欄の数値は 0、小数は小数点以下 6 桁以内。コメント行や追加フィールドは非対応。
+・既存の設定から各区間の始点・終点を最寄りのサンプル境界に丸め、終点を含めず全 PCM 値を照合。ちょうど中間なら後方を採用。元の負の右ブランクは長さとして保持し、0 以上は末尾から再計算。エイリアス、他の数値、行順、改行は保持。コーラスや歌詞の判別はしません。波形が同一でも目的の位置か確認してください。
+・20 ms 未満、値の変化が 12 回未満、候補 13 か所以上、元の設定や出力の境界が不正な行などは保留。PCM が同じファイルでは、位置を動かさず重複検索を省略します。走査予算は 4.5 億単位です。原則は行ごとの前後のサンプル数の合計です。変更があり 6 行以上ある WAV は索引作成、区間長、候補照合を加算した値がより小さい場合にそちらを使います。同一 PCM では 1 回の走査と各区間長を使い、旧版の片側合計を超えません。大きすぎる場合はコピーを分割し、元の全行を維持してエディタで統合してください。
+・order は ordered（順序維持）、independent（並べ替え許可）、partial（一致行のみ判定）、unmatched（比較不可）、conflict（並べられない）のいずれか。order_choices は順序を維持できる候補番号を | で区切ったものです。例外を許可しても順序判定自体は記録されます。invalid_positions は時間を保てず除外した候補数です。
+・matches.json と matches.csv は照合結果です。start と stop はサンプル位置。shift_frames は正なら後ろに移動。CSV では一部の記号で始まる文字列にアポストロフィを付加します。正確な名前は JSON を参照してください。レポートにもファイル名とエイリアスが含まれます。共有範囲に注意。練習 ZIP は練習専用です。
+
+English
+
+Extract and open the included HTML in desktop Chrome on Windows. No installation or network required. Turn down your volume. Practice 01 starts on “a ri”. After a 120 ms head cut and a second 200 ms gap cut, this offset moves from 1200 to 880 ms. Compare Original, Old timing and Repaired. The dotted outline clips at file boundaries. Wave heights are illustrative and can saturate. Playback is limited to the first eight seconds of the selected range. Practice 02 repeats the sound. Preview the surrounding 250 ms on each side, choose a position and confirm. Practice 03 changes one sample and omits a file. Only a report is available. Practice sounds are generated test pulses.
+
+Order check in 1.1
+In practice 02, preview copy 2. It places the first sound after row 2. The yellow outline shows that other row. Use Hear #2 to listen, then Preview a fit to return to the first copy. Confirm with Use this copy. Next hold clears the filter and jumps to a pending row.
+
+Rows are compared by source sample position within each WAV, regardless of line order. Disjoint passages must stay in order. Their edges can touch. Shared samples must move by the same amount even across a chain of overlaps. A check mark means all matched rows can fit together with that choice and the other existing decisions. A cross still allows listening. A directly conflicting confirmed row appears in yellow when available. Some multi-row conflicts have no single witness.
+
+Use Release choice to reconsider a confirmed position. For deliberate reordering or reuse of the same audio, choose Allow reordering and confirm for this WAV only. Exact PCM and timing checks stay active. Use Check exceptions to find these files, then Recheck order to restore the constraint. A conflict holds all matched rows of the affected WAV. Reloading or scanning again clears the exception and manual choices.
+
+At a cut exactly on a file edge, a fractional remainder may leave a blank slightly outside the file. A candidate may also need a tiny timing correction to pass a binary64 comparison with file duration in 100 ns ticks. Review and confirm these adjustments. Both sample boundaries must stay identical and a negative cutoff must keep its original length. Positions that cannot satisfy these checks are excluded.
+
+Pro accepts a single original oto.ini and two sets of WAVs. In each picker select all referenced files together, originals first, then edits. Keep names, including case, unchanged. Select the actual text encoding and check displayed names. Filters affect the view only. Changing inputs invalidates prior results. Comparing again, changing lessons or reloading resets manual choices. Export before closing.
+
+Each active interval must match every original PCM sample. Offsets and nonnegative right blanks are adjusted separately per alias. Negative cutoffs retain their duration. Boundaries use the nearest frame, ties forward, exclusive end. Playback and rendering in other software may round differently. Repetition in either version of a changed recording requires confirmation. For identical PCM the existing position is kept. Even a unique match cannot establish the intended phoneme. No recognition or automatic tuning.
+
+If rows are on hold, export the report. Check file names, encoding and source timings. Cut only outside the used audio. Disable normalization, dithering and resampling. A single changed sample in the active span can prevent a match. Not for re-recording, fades, noise removal, mastering or time stretching. Use only material you may edit.
+
+Export the timing ZIP when all rows are resolved. Unzip separately. Keep your original bank untouched. Pair the new oto.ini with copies of the edited WAVs. Rebuild frequency tables and caches on the copy. Check every alias in your editor and listen before distributing. No WAVs, frequency tables, other voicebank files or rollback files are included. Preserve your own backup. The app does not edit original files.
+
+One level only. PCM format 1, mono, 16 bit, 44.1 or 48 kHz, one data chunk. Each file up to 120 seconds and 12 MiB. Up to 400 files per selection and 384 MiB of WAVs total. Extra unreferenced WAVs are ignored. The scan budget is 450 million units. The default charge is both lengths per row. Changed WAVs with at least six aliases can use a smaller estimate based on indexing, span lengths and candidate checks. Identical PCM uses one scan plus span lengths, capped at the one-sided charge from 1.0. For larger sets split a copy of the settings and reassemble all rows in an editor.
+
+Shift_JIS or UTF-8 with optional UTF-8 BOM. One oto.ini up to 2 MiB, 4,000 settings and less than 4096 bytes per line. Use WAV=alias,offset,fixed,cutoff,preutterance,overlap with all five fields. Empty numbers read as zero. Up to six decimal places in ms. No comments, extra fields or subfolder names. Intervals under 20 ms, fewer than 12 sample changes, over 12 candidate positions or invalid timing can block export.
+
+In the reports, order is ordered, independent, partial (matched rows only), unmatched or conflict. The order_choices field lists compatible position numbers separated by | even when reordering is allowed. invalid_positions counts candidates removed by timing checks. The scan counts in JSON are work estimates, not durations.
+
+matches.json and matches.csv include names and aliases. Positive shift_frames means later. Some CSV text cells start with a protective apostrophe. Use JSON for exact strings. Share reports only with authorized collaborators. Practice exports are for the built-in fixtures only.
+
+Checked with synthetic PCM and Chrome 159 on Windows. No live voicebank, editor import, synthesis or subjective listening test. UTAU and OpenUtau are independent of this tool.

@@ -1,0 +1,67 @@
+DriftSlate 1.1   /   luojin   /   日本語
+
+映像に合わせた録音を作る
+カメラの仮音声を A、外部録音機のガイドを B とします。両方に同じ会話や現場音が入っていることが必要です。頭をそろえただけでは後半でずれるときに、収録の速度差と開始位置の差を調べます。外部録音機のマイク別ファイル（ISO）にも同じ補正をかけられます。元の WAV は書き換えません。
+
+まずは練習
+1. ZIP を展開し Windows のデスクトップ版 Chrome で HTML を開きます。ネット接続もインストールも不要です。起動時はどちらの版も合成音の作例です。Demo はこの作例だけを使えます。
+2. 「徐々にずれる」の後半を選択。音量を下げて「頭合わせ」と「補正後」を試聴します。左耳は A、右耳は B。元の音では冒頭で B が約 145 ms 遅れ、32 秒間でさらに約 48 ms 遅れます。頭合わせは最初の差だけを補正します。補正後は録音の速度も合わせます。
+3. 「補正後・ms」で緑の点を選びます。線を計算した区間とは別の位置で、実際に補正した短い音声を再測定します。点をクリックして波形と音を比較します。上下の波形は表示用に各自のピークで正規化しています。音量比較はできません。試聴は選んだチャンネルだけで、出力ゲインは適用しません。
+4. 「WAV とレポートを保存」で練習用 B と個別音声を保存。「途中でずれる」に切り替えると、途中の 48 ms の段差に対し一括補正を止め、レポートのみ保存できます。
+
+手元の収録を扱う（Pro）
+・同じテイクで一度も中断していない WAV を使います。動画から取り出した A は映像の開始点にそろえてください。音声だけを無断で公開したり、許可のない素材を扱ったりしないでください。
+・「WAV を開く」で A と B を選びます。共通音の明瞭なチャンネルを L / Mono または R で選択。比較は各 1 チャンネル、出力は B の全チャンネルを維持します。初期の差が 2 秒を超えるときは、冒頭付近の同じ音について B の秒数から A の秒数を引いて入力。例として A 5 秒、B 12 秒なら 7、逆なら −7。ファイル長の差は入力しません。
+・個別 WAV は 0〜3 本。B と同じ録音機、同じテイク、同じ録音開始サンプルを共有する場合だけ使ってください。チャンネル数とビット数は異なっても構いません。サンプルレートとサンプル数は B と同じ必要があります。bext の開始サンプル数に相違があれば中止します。値の一致や欠落だけでは同時録音を証明できません。必ず録音側で確認してください。別の機器で収録した個別音声や独自にトリミングしたファイルは使えません。個別音声は B と同じ補正を受け、音声による照合は行いません。
+・「測定する」で現在の結果を置き換えます。下段の ISO-01 などと元の名前の対応を控えます。元の名前は ZIP に記録しません。再読込や終了の前に保存してください。自動保存はありません。
+・検証通過時も後半、冒頭、途中の複数箇所を必ず試聴します。音声出力停止時は入力チャンネル、共通音、冒頭の差を確認してください。録音中断や編集点がある場合、連続した部分ごとにコピーを作って処理します。20 秒未満の区間は対象外です。
+
+1.1 で追加した重複区間のチェック
+・「短いずれ」を試してください。64 秒の作例では、従来の 33 か所のチェックを通過しても、約 32.4〜33.6 秒に約 43 ms のずれが残ります。「試算を聴く」は全体の補正を仮に当てた音を確認するための機能です。赤い区間が残る場合は WAV を保存できません。
+・帯をクリックして位置を選び、左右の矢印キーで約 0.2 秒ずつ移動。目印がある場合はメニューで移動できます。時刻は A の先頭基準です。緑は明瞭な一致、灰は静音、黄は判定が不確かな区間、赤は一括補正を止めた区間です。色の横の数字は区間数です。最後の区間は短くなる場合があります。推定範囲は正確な編集境界を示しません。
+・補正の候補が得られたとき、A と B の選択したチャンネルの重なりを 2 kHz に換算し、約 200 ms ごとに前後 120 ms の候補を調べます。連続した時間差、極性の変化、片側のデジタル無音、明瞭な一致の間にある長い不一致などを検出します。単発の時間差は最大 96 件を 8 kHz の短い 2 区間で再確認します。音が弱い、または短すぎる場合は見逃しもあります。検出は修復を意味しません。
+・重複区間の記録は overlap.csv です。B の時刻は補正式から予測した位置です。目印があるときは review-labels.txt も付きます。A を 0 秒に置いた Audacity で「ファイル」からラベルを読み込むためのタブ区切りテキストです。黄の短い判定保留のすべてに目印が付くわけではありません。出力を止めた箇所は元の録音と照合し、必要なら別々の連続した素材に分けてください。
+
+保存後
+・B-aligned.wav と ISO-01-aligned.wav などは A の先頭にそろえて配置します。A の仮音声と差し替え、B のミックスと個別音声は二重に鳴らさないようご注意ください。元の録音は別に保管します。
+・A と同じサンプルレートとフレーム数、各入力と同じチャンネル数の 24 bit 整数 PCM です。範囲外の部分はカットし、足りない部分は無音になります。画面のカット量は B の合計です。補正により音程も少し変わります。極性の自動反転、ピッチ保持、ディザ、メタデータ・マーカー・BWF 時刻の引継ぎはありません。出力ゲインは全ファイル共通で初期値 −3 dB。処理時のサンプルが上限を超えると保存を止めます。
+・clock.json に時間変換、個別音声の順序、判定、測定値を記録します。outputNonPaddedFrames は A の 0 始まりで末尾を含みません。windows.csv の fit は補正前の推定用、verify は補正した音の別位置での検証用です。usable が 0 の行ではずれを空欄にします。相関は粗い探索の符号付き係数、次点は離れた候補の絶対値です。正の B−A は B の遅れ、正の ppm は時間とともに遅れが増える意味です。
+
+仕様と限界
+・RIFF WAV、モノラルまたはステレオ、32 / 44.1 / 48 kHz、16 / 24 bit 整数 PCM、±1 以内の 32 bit float。標準的な WAVE_FORMAT_EXTENSIBLE の同形式にも対応します。各 20〜3600 秒、1.5 GB 以内。出力 PCM 合計 1 GiB まで。重複見込み 20 秒以上、補正後は両方の 80% 以上の重複が必要です。動画、MP3、RF64、圧縮 WAV、3 ch 以上の単一ファイルは対象外。
+・17 か所を測定し、別の 16 か所で確認。各組で少なくとも 12 か所の明瞭な一致、両端付近の一致、使用可能な各点で 2 ms 以内の誤差が必要です。速度差は ±2000 ppm 以内。すべてのサンプルを比較する処理ではありません。短い中断や未測定部分のずれは残る場合があります。繰り返し音、異なるマイクの強い反響、無音、音源の移動などでは誤った一致や判定保留が起こります。共通音がないリモート収録には使えません。全編の試聴と映像との照合が必要です。
+・合成音声、公開朗読を加工した模擬収録で検証。間欠音の 32 kHz モノラルでは 1 時間分を出力し、長さ、後半の信号と末尾の無音を確認しました。実機 2 台の同時録音、Audacity での直接読み込み、商用編集環境は未検証です。
+
+English   /   DriftSlate 1.1
+
+A is the camera reference. B is the separate recorder’s guide mix. Both need to hear the same events throughout. Each optional ISO is an isolated track from B’s recorder. The guide measures drift once, then all recorder tracks get the same time change.
+
+Try the included take
+1. Extract this ZIP. Open the HTML in desktop Chrome on Windows. The entire tool runs locally. Both editions start with the synthetic example. Demo works only with the examples.
+2. Choose Steady drift. Turn the volume down and select a late point. The original starts about 145 ms late in B and slips a further 48 ms over 32 seconds. Compare Start aligned, which removes only the initial offset, with Corrected. A plays in the left ear and B in the right. The graphs use separate peak scales. Monitoring plays the measurement channels at reduced volume without the output gain.
+3. Switch to After. The green points test corrected sound between the orange measurement windows. Gray means no distinct match. Click any point or table row to listen. Save the practice WAVs and report. Jump in the middle introduces a 48 ms step. That case allows only a report.
+
+Using your own recordings in Pro
+1. Use uninterrupted takes. Export A starting at the first picture frame. Click Open WAVs. Choose A and B, then one common channel in each. All B channels are exported. For starts more than two seconds apart, enter the approximate time of a shared early event in B minus its time in A. A clap at 5 s in A and 12 s in B gives 7. Reverse the inputs to get −7. Avoid using the difference in file durations.
+2. Optionally choose one to three isolated WAVs with exactly the same device clock, start sample, sample rate and sample count as B. Channels and bit depths can differ. A conflicting bext time reference stops the operation. Equal or missing values cannot establish a shared clock. Confirm from the recorder. Never attach independently trimmed tracks or takes from another device. Only B is matched acoustically.
+3. Measure replaces the previous result. Note the ISO slot assigned to each file. File names are omitted from the ZIP. Save before switching files or closing the tab. There is no autosave. On a block, check the channel and rough offset, use a clearer guide or split copies at pauses and edits. Listen at the start, middle and end, then review the full output against picture.
+4. Extract the result separately. Place B-aligned.wav and every ISO at the very start of A. Replace the scratch track. Avoid doubling the guide mix and its isolated tracks. Do not overwrite the originals.
+
+New in 1.1    /    Overlap scan
+• Select Hidden slip. The 64-second practice pair passes the 33 original spot checks. A 43 ms shift remains around 32.4–33.6 seconds. Test fit lets you hear the proposed mapping while WAV export is blocked.
+• Click the strip, then use Left and Right to move about 0.2 seconds. Choose a flag to jump to a suspect range. Green means a clear match. Gray means quiet. Yellow marks uncertain windows. Red blocks audio. Counts are windows, with a possible shorter tail. Times are estimates relative to A.
+• Once a candidate passes the overlap geometry test, the selected guide channels are compared on a 2 kHz grid. Each nominal 200 ms window searches ±120 ms around the predicted mapping. Several consistent timing or polarity conflicts, one-sided digital silence or a longer loss of shared sound between matches can stop export. Up to 96 isolated timing candidates receive two 56 ms checks at 8 kHz using the actual output resampler. This is a second test of the same input. Brief or weak changes can still escape detection. Short windows may also reflect a moving source or an echo.
+• After a scan, overlap.csv lists the cells in A seconds. B times are nominal positions from the clock mapping. A positive residual means B would still arrive late. A blank value is unmeasured. clock.json includes decisions, counts and finer rechecks. Review gaps means evidence was limited or ranges need review. WAV output remains available unless a blocking conflict was found. Check the whole take.
+• For flagged ranges, review-labels.txt has tab-separated start, end and label columns. Put A at time zero, then import the file as labels in Audacity. Marker boundaries are approximate. Short inconclusive cells may appear in the CSV only. Investigate before dividing a copy into continuous takes. This tool does not repair discontinuities.
+
+Reading the result
+• Every WAV uses A’s frame count and rate, with 24-bit integer PCM and each source’s own channel count. Material outside A is trimmed and uncovered time is silence. The display sums both ends. Resampling changes pitch slightly. No pitch preservation, polarity flip, dither, source metadata, markers or BWF timestamps are applied. Gain is common to all exports and starts at −3 dB. A sample over full scale aborts export.
+• clock.json records the mapping, evidence and ISO slots. outputNonPaddedFrames uses zero-based frames of A, end exclusive. In windows.csv the fit rows measure B minus A. Positive values indicate B is late. Positive ppm means it gets later over time. Verify rows measure residuals on different corrected excerpts. Empty lag fields mark unavailable values. Match shows signed coarse correlation and runner-up is an absolute competing peak.
+• The fit is one straight line. It needs at least 12 usable measurements in each of two sets (17 and 16), including near each end, with no long run of missed windows. Usable residuals must stay within 2 ms. Speed difference must be within ±2000 ppm. These are sampling rules, not a general alignment guarantee. Brief jumps between windows can escape detection. Echo, moving sound sources, silence, repeated music and different mic placements can cause false matches or rejection. Independent remote voices with no common sound are unsuitable.
+
+Limits
+RIFF WAV, mono/stereo, 32 / 44.1 / 48 kHz, 16/24-bit integer PCM or 32-bit float within ±1. Standard extensible layouts of these types with full valid bits are supported. Each input 20–3600 seconds, up to 1.5 GB. Combined output PCM up to 1 GiB. At least 20 seconds of estimated overlap, then at least 80% of both takes after correction. No video, RF64, compressed audio or polyphonic files over two channels. Leave ample free disk space and browser memory for large exports.
+
+Tested with synthesized speech, simulated clock pairs made from public readings and a full one-hour export using sparse 32 kHz mono signals. Checked length, late signal, padded silence and ZIP integrity. No physical recorder pair, native Audacity import, commercial editor session or hardware latency test.
+AI assisted with code, tests, synthetic exercise, design, text and translation. Third-party terms remain in force.
+開発、検証、合成した練習データ、デザイン、文章、翻訳に生成 AI を利用しました。第三者の利用条件は引き続き適用されます。

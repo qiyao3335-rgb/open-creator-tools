@@ -1,0 +1,8 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_Name: My cabinet
+  m_Slot0: {fileID: 2100000, guid: af66aa00cc4724e83b9dd9b000000001, type: 2}
+  m_Slot1: {fileID: 2100000, guid: af66aa00cc4724e83b9dd9b000000009, type: 2}
+  m_Slot2: {fileID: 2100000, guid: af66aa00cc4724e83b9dd9b0000003e7, type: 2}

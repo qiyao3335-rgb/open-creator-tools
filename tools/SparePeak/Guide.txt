@@ -1,0 +1,83 @@
+Source checkout · Run python build.py SparePeak at the repository root.
+Open tools/SparePeak/release/SparePeak-Pro.html or the Demo HTML. Older ZIP labels refer to the standalone distribution.
+
+SparePeak 1.1   /   luojin
+ENGLISH     •     日本語は下にあります
+
+01   Listen to the example
+Unzip first. Open SparePeak-Demo.html or SparePeak-Pro.html in desktop Chrome. No installation, upload, account or audio plug-in is needed. Use 日本語 to change languages. A ten-second synthetic test loads on start. Lower your listening level first.
+
+Use 35 ms on window 01 to compare the flat main against the rounded peak from the backup. Turn off zoom to hear the full passage. Select Main, Backup, Result or Delta. Switching lanes during playback keeps the same time position with a short monitor crossfade. Press the active button again to restart. Δ View shows the correction on the lower waveform. Delta plays the difference between Result and Main before export gain. If there is no change in view, Delta is unavailable. Click in the graph for a start point, press Stop to clear it and use Loop to repeat the visible span. Playback has a common preview attenuation. It is not a loudness-normalized final export. The backup preview is aligned and gain matched only on eligible windows. On blocked windows you hear the raw backup.
+
+Windows 01, 03 and 04 have usable safety copies. Window 02 is flat in both channels. In 05 the second signal is unrelated. The last two stay blocked. Try bypassing 01 and exporting the remaining two. Demo processes the synthetic example only.
+
+02   Prepare a real take in Pro
+You need the same microphone recorded simultaneously through two paths at different levels. The quieter path must still carry the peak. Extract a lossless WAV from your editor. Leave the channels separate and turn off normalization, compression, effects, speed changes and automatic gain adjustments. Always keep the originals.
+
+Choose Open WAVs. Select one stereo WAV or two aligned mono WAVs with identical sample rate and frame count. Choose which channel is the louder main. The other signal is the safety copy. Use the default 0 dBFS and 3 consecutive samples first. Use 5 or 8 to reject shorter runs. If a clipped take was attenuated, select a floor just below its flat peaks. For example, use −6 for peaks at −5 dBFS. To retry, open the dialog again, change the settings and apply them to the current take. Settings are stored in session.json with the output.
+
+This does not accept a single ruined mono file, a normal stereo scene, two different microphones, a drifted recorder or a safety channel with the same upstream distortion. A quieter copy made after clipping contains no lost peaks. No repair is possible without usable backup samples. A low detection floor can catch other flat sections. Listen to every proposed patch.
+
+03   Decide what to use
+Click a numbered marker or choose a row. Filter eligible or blocked windows. Use the arrows for adjacent rows. Green windows start enabled. Toggle individual repairs or use the two list buttons for all eligible windows. A blocked window cannot be forced on. Use the numbers and reason on the right to see why.
+
+The detector checks for nearly equal samples close to or above the floor. Runs within 80 ms are grouped for review. The check covers the group with 6 ms margins at each side. Peaks only is the default. It replaces samples near the observed clipping level only where the fitted copy has the same sign and a larger magnitude. Brief hits count within this range even if they could not trigger a group by themselves. The remaining samples, including healthy gaps, are preserved before gain and output quantization.
+
+If enabled, Full window replaces the entire span between nearby peaks and adds a 6 ms cosine fade on either side. A local mismatch may disable this option. Abrupt jumps in the backup, conflicting clipping levels and large disagreements right beside a peak can block both methods. Each window has its own choice. Rail hits and runs count individual samples at the detected level and the longer flat runs that triggered the group. Proposed counts include the margins and precede whole-file gain and rounding. The result preview includes any enabled neighbors in the visible passage. For groups longer than 4 seconds, the preview is limited to the beginning of the blocked region. Peak numbers in Patch check describe the proposed repair before export gain.
+
+The tool compares up to 220 ms of nearby audio on each side, looking for an integer delay within ±2 ms, polarity and a level fit. The expected level difference is about 2 to 30 dB. Inconsistent levels, ambiguous timing, too little reference audio or missing backup detail can block a patch. A blocked window can also be a valid recording the test could not confirm. The checks can miss a problem. Listen for changes in room noise, tone, timing and intelligibility. Bypass any doubtful edit.
+
+04   Keep the output
+Export ZIP creates a separate browser download. The outer name for personal audio contains short checksums to help distinguish takes. Unzip to a fresh folder for each version.
+
+• PCM24 gives a full-length mono WAV at the original sample rate. It turns down the entire take when needed to keep sample peaks at −1 dBFS or lower, rounded to 24 bits. This also lowers unchanged passages. It does not limit true peaks or target LUFS.
+• Float32 keeps the input gain. Peaks may be above 0 dBFS. Turn down your DAW before playback or conversion. This output may exceed the tool's own ±1 input limit.
+• Delta only writes a full-length float32 mono correction stem. Import it at sample zero on a second mono track, alongside the original unscaled main channel only. Keep both tracks centered and at unity gain with the same routing. Sum once. Lower the master before listening. Never add the correction to a repaired file. The sum can exceed 0 dBFS. Floating-point rounding can cause tiny differences.
+• Review only contains the decision log without audio. This is available even when no patch is enabled. Audio export needs at least one enabled patch.
+• The ZIP includes windows.csv, session.json, Readme.txt and Audacity-labels.txt. The tab-delimited labels mark all review ranges including 6 ms margins. Import labels into a project starting at the same sample. ON means applied. OFF and LOCKED mark bypassed and blocked intervals. For no detections the label file is empty. The CSV distinguishes proposal counts from whether that proposal was enabled. Timestamps start at the first sample and ends are exclusive. The WAV omits timecode, cue tags and other input metadata. Align the output to the original file start. The PCM24 and Float32 result files replace the main. Only Delta is meant to be added to it.
+• To resume, scan the original inputs in the same order with the same settings in Pro. Load decisions from the extracted session.json. Selections and methods are restored after measurements are recalculated. Old 1.0 selections are accepted only if the decisions match and the previously enabled full-window edits still pass. A failed restore keeps current choices. Use 1.0 from the original package if you need to reconstruct an old session exactly. Save new work in another folder. Keep originals with your project. There is no autosave or server backup.
+
+05   Limits
+Ordinary little-endian RIFF WAV with one audio data chunk, PCM 16/24/32 or float32 within ±1. Sample rates in kHz are 16, 24, 32, 44.1, 48, 88.2 and 96. Minimum duration 0.5 s. Maximum 172,800,000 frames, 1,536 MiB combined and 1,200 grouped windows. This is up to 60 minutes at 48 kHz or 30 at 96 kHz. Large files need free memory and download space. Keep local inputs available. For long material, split both channels together away from clipped peaks. Use your editor to convert unsupported containers first.
+
+Tested in Chrome on Windows with synthetic signals, including synthesized speech and a sparse one-hour test. Three LibriSpeech readings were also tested with simulated clipping, noise and safety copies. These external test recordings are not bundled. No physical recorder, specific editor integration or real location take has been verified. No guarantee of restoration. AI assisted code, text, tests and cover design. Repairs use the audio in the file, with no generated replacement audio.
+
+────────────────────────────────────────────────────
+
+01   作例で確認
+ZIP を展開し、SparePeak-Demo.html または SparePeak-Pro.html をパソコンの Chrome で開きます。インストール、登録、アップロード、プラグインは不要です。日本語ボタンで言語を切り替えられます。まず再生音量を下げてください。
+
+10 秒の合成音で始まります。区間 01 の「35 ms」を押すとメインの平らな波形と補正後の波形を比較できます。もう一度押して前後も試聴します。波形を押して開始位置を選び、停止で解除します。「反復」は表示範囲を繰り返します。試聴には共通の減衰が入ります。再生中にメイン・予備・出力・差分を押すと同じ位置で切り替えます。再生中のボタンを再度押すと先頭または指定位置から再生。「差分表示」では下段に補正前後の差が出ます。「差分」は全体ゲイン適用前の変更分です。表示中に変更がなければ押せません。予備側は補正できる区間だけ位置と音量を合わせ、対象外では元のまま再生します。
+
+01・03・04 は補正可。02 は両方に音割れがあり、05 は予備側が無関係な音なので補正しません。01 の採用を外し、残り 2 区間だけ補正した音声を出力してみてください。Demo は付属の作例専用です。
+
+02   Pro で自分の音声を開く
+同じマイクの音を同一クロックで同時に録った 2 系統が必要です。大きい音が割れても、小さく録った予備側にピークが残っている場合が対象です。編集ソフトで左右を混ぜずに WAV を書き出します。正規化、コンプレッサー、エフェクト、速度変更、自動音量調整は避け、元ファイルを保管してください。
+
+「WAV を開く」でステレオ 1 本、またはサンプル数・周波数・開始位置が同じモノラル 2 本を指定します。音が大きい側をメインに選びます。最初は 0 dBFS・連続 3 サンプルで確認し、短い箇所を除く場合は 5 または 8 に変更してください。音割れ後にレベルを下げた場合は平らなピークより少し低い下限を選びます。例えば −5 dBFS なら −6 を選択。もう一度「WAV を開く」から条件を変えて現在の素材を再検出できます。
+
+予備のない音声、通常の左右ステレオ、別のマイク、同期のずれる別録音には使えません。分岐前に割れた音や、割れた後に複製した音からピークを戻すことはできません。下限を下げると意図しない平坦部を拾うことがあります。
+
+03   区間ごとに選ぶ
+上の印または左の一覧で区間を選びます。絞り込みと矢印で移動できます。緑の区間は初期状態で採用。個別に見送るか、一覧下のボタンで一括変更できます。対象外の区間は強制採用できません。右に理由と測定値を表示します。
+
+検出下限付近かそれ以上で値がほぼ一定の箇所が対象です。間隔 80 ms 以内の箇所をまとめ、前後 6 ms を含めて調べます。初期設定の「ピークのみ」は、平らな高さの近くにあり、位置とゲインを合わせた予備側が同じ極性でもっと大きい点だけを補います。その範囲内の短いピークも含みます。間にある正常な音は、出力時の全体ゲインと量子化の前までそのままです。
+
+「区間全体」は間の音も含めて予備側に差し替え、両端を 6 ms のクロスフェードでつなぎます。局所的な不一致がある場合は選べません。予備側の急な飛び、異なる高さの平らな箇所、ピークのすぐ隣での大きなずれなどは補正自体を見送ります。「上限付近の点数 / 連続部」は検出した高さ付近の点と、検出のきっかけになった連続部の数です。変更・維持の数は前後 6 ms を含む提案値で、全体ゲインと丸めの前です。出力試聴には表示範囲内の隣接する採用区間も入ります。4 秒を超える長い対象外区間は冒頭付近のみ試聴できます。補正後ピークは出力時の全体ゲインをかける前の候補値です。
+
+前後それぞれ最大 220 ms の音を比較し、±2 ms 以内の整数サンプルの時間差、極性、レベル差を調べます。想定レベル差は約 2～30 dB。音量や時間差が不安定な場合や比較に使える音が少ない場合は補正を見送ります。誤検出や見落としもあり得ます。環境音、音色、タイミング、聞き取りやすさを試聴で確認し、不自然な区間は外してください。
+
+04   出力を保存
+「ZIP 出力」で別ファイルを保存します。自分の素材では ZIP 名に識別用の短いチェックサムが付きます。版ごとに別フォルダーへ展開してください。
+
+・24 bit WAV は元の長さとサンプルレートのモノラルです。サンプルピークが −1 dBFS 以下になるよう必要に応じて全体を下げ、24 bit に丸めます。未補正部分も同じ比率で下がります。トゥルーピーク制御や LUFS 調整は行いません。
+・32 bit float は元ゲインを維持します。0 dBFS を超える場合があるため、再生や変換前に DAW の音量を下げてください。本ツールの入力上限 ±1 を超えることもあります。
+・「差分のみ」は元の長さの float32 モノラルです。元のメイン 1ch だけを用意し、別のモノトラックの先頭に差分を追加します。両方とも 0 dB、パンと出力先を同じにして一度だけ加算。先にマスターを下げてください。加算後は 0 dBFS を超える場合があります。補正済みの出力に重ねないでください。丸め誤差が生じることがあります。
+・「記録のみ」は音声なしで保存します。採用が 0 でも利用できます。音声出力には 1 区間以上の採用が必要です。
+・ZIP には windows.csv、session.json、Readme.txt と Audacity-labels.txt が入ります。ラベルは前後 6 ms を含む区間でタブ区切り。ON は採用、OFF は見送り、LOCKED は補正対象外です。検出 0 件なら空になります。時刻の起点はファイル先頭、終了位置は区間に含みません。元のタイムコード、キュー、メタデータは引き継ぎません。24 bit と通常の float はメインを差し替えます。元音に加算するのは「差分のみ」の場合だけです。
+・Pro で同じ順番の元音声を同じ条件で再検出し「採用設定を復元」から展開済みの session.json を選ぶと採用状態と方法が戻ります。測定値は再計算します。1.0 の採用区間は、検出結果が一致し、区間全体の追加検査に通る場合に復元。失敗時は今の設定を維持します。旧作業を厳密に再現するには 1.0 をお使いください。新しい出力は別フォルダーに保管してください。自動保存やサーバー保管はありません。
+
+05   仕様と検証範囲
+通常のリトルエンディアン RIFF WAV、音声データ 1 チャンク。PCM 16・24・32 bit、または ±1 以内の float32。16 / 24 / 32 / 44.1 / 48 / 88.2 / 96 kHz。0.5 秒以上、最大 172,800,000 フレーム、合計 1,536 MiB、1,200 区間まで。48 kHz で最長 60 分、96 kHz で最長 30 分です。十分な空きメモリーと保存領域を確保し、元ファイルを処理中に移動しないでください。分割する場合は音割れのない位置で両方を同時に切ってください。
+
+Windows の Chrome で合成信号、合成音声および無音部分の多い 1 時間の試験素材を使い検証。LibriSpeech の朗読 3 点に音割れと予備音声を人工的に加えた試験も行いました。朗読データの同梱はありません。実機の二重録音、特定の編集ソフトとの連携、現場収録での効果は未検証です。復元を保証するものではありません。コード、文案、検証、表紙制作に AI を使用しました。補正には録音内の予備音声を使用し、新しい音声は生成しません。

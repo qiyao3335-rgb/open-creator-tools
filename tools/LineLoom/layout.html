@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>LineLoom 1.1 · %%ED%%</title>
+<style>%%CSS%%</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 44 44" width="42" height="42"><rect x="0" y="0" width="44" height="44" fill="#f7c758" rx="13"/><path d="M10 10v11c0 8 5 13 13 13h11m0-24v11c0 8-5 13-13 13H10" stroke="#182427" stroke-width="5" fill="none"/><path d="M22 9v13" stroke="#c3513b" stroke-width="5"/></svg>LineLoom <b>%%ED%%</b></div>
+ <span class="sub" data-i="tag"></span>
+ <nav><button id="reset" data-i="practice"></button><button id="help" data-i="guide"></button><button id="lang"></button></nav>
+</header>
+<div class="bar">
+ <div><strong id="origin"></strong><div class="meta" id="about"></div></div>
+ <div class="act">%%OPEN%%<button id="send" data-i="send"></button><button id="receive" data-i="receive"></button><button id="export" class="gold" data-i="export"></button></div>
+</div>
+<div class="metrics" id="metrics"></div>
+<main>
+ <aside>
+  <div class="top"><label class="search"><span>⌕</span><input type="search" id="find" maxlength="128"></label><select id="filter"></select></div>
+  <div class="row cap"><span id="visible"></span><button class="mini" id="prev">‹</button><span id="num"></span><button class="mini" id="next">›</button></div>
+  <div id="list"></div>
+ </aside>
+ <article>
+  <div class="row"><span class="meta" id="where"></span><span id="state" class="pill"></span></div>
+  <div class="kicker" id="who"></div>
+  <div id="source"></div>
+  <div class="row"><label for="target" data-i="target"></label><button class="mini" id="copy" data-i="copy"></button><button class="mini" id="undo" data-i="undo"></button></div>
+  <textarea id="target" rows="2" spellcheck="false" maxlength="8192"></textarea>
+  <div class="row minirow"><span id="token"></span><span id="length" class="meta"></span></div>
+  <div id="original"></div>
+  <section id="owner"><div class="row"><h2 data-i="returns"></h2><button id="batch" class="mini" data-i="batch"></button></div><div id="choices"></div></section>
+  <section id="reader"><label for="memo" data-i="memo"></label><textarea id="memo" rows="2" maxlength="480"></textarea><div data-i="reviewHint" class="quiet"></div></section>
+  <div class="foot"><span id="notice" role="status"></span><button id="issues" data-i="report"></button></div>
+ </article>
+</main>
+<footer><span data-i="footer"></span><span>LineLoom 1.1  /  luojin</span></footer>
+<dialog id="modal"><h2 id="title"></h2><div id="inside"></div><div class="warn" role="status" id="warning"></div><div class="act"><button id="cancel" data-i="close"></button><button id="go" class="gold"></button></div></dialog>
+<input type="file" id="replyIn" accept=".json" multiple hidden>
+<script>%%JS%%</script></body></html>

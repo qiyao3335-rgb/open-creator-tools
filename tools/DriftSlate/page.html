@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>DriftSlate @edition@ 1.1</title><style>@style@</style></head>
+<body>
+<header><nav class="wrap bar"><div class="row brand"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect x="1" y="1" width="36" height="36" rx="11" fill="#172f31"/><path d="M7 25L30 9" stroke="#ffc078" stroke-width="3.8" stroke-linecap="round"/><path d="M7 30H30" stroke="#6cf3c5" stroke-width="3.8" stroke-linecap="round"/><path d="M11 8V17M19 6V11M27 18V25" stroke="#dceeed" stroke-width="2"/></svg> DriftSlate <small>@edition@ 1.1</small></div>
+<div class="row"><button id="guide" data-k="guide"></button><button id="lang"></button><button id="example" data-k="example"></button>@open@</div>
+</nav></header>
+<main class="wrap">
+<div class="bar title"><div><b class="cap" id="label"></b><h1 data-k="title"></h1></div>
+<div id="examples" class="row"><button id="steady" data-k="steady"></button><button id="slip" data-k="slipTest"></button><button id="fault" data-k="fault"></button></div></div>
+<div id="notice" role="status"></div>
+<section id="workspace" hidden>
+<div class="row credits"><span id="sourceA"></span><span id="sourceB"></span><span id="iso"></span></div>
+<div class="dashboard">
+<article class="card graph">
+<div class="bar"><h2 data-k="chart"></h2><span class="badge" id="status"></span></div>
+<div class="metrics">
+<div><label data-k="offset"></label><b id="offset"></b></div>
+<div><label data-k="drift"></label><b id="drift"></b></div>
+<div><label data-k="error"></label><b id="error"></b></div>
+</div>
+<div class="bar tabs"><div class="row"><button id="lag" data-k="lag"></button><button id="residual" data-k="residual"></button></div><span id="points" class="mono"></span></div>
+<canvas id="plot" height="185" aria-label="Measurements along A"></canvas>
+<div id="marks" aria-label="Measurement windows"></div>
+<p id="message"></p>
+</article>
+<article class="card audio">
+<div class="bar"><h2 data-k="listen"></h2><span class="mono" id="stamp"></span></div>
+<div class="row modes"><button id="raw" data-k="raw"></button><button id="start" data-k="start"></button><button id="fixed" data-k="fixed"></button></div>
+<canvas id="waves" height="162" aria-label="A and B selected channels"></canvas>
+<div class="bar"><button id="prev" aria-label="Previous">‹</button><span class="mono" id="when"></span><button id="next" aria-label="Next">›</button></div>
+<div class="bar"><button id="play" class="play"></button><label class="row"><input type="checkbox" id="loop"><span data-k="loop"></span></label></div>
+<p id="audition" data-k="audition"></p>
+</article>
+</div>
+<section class="card local" id="inspection" hidden>
+<div class="bar inspectHead"><div class="row"><h2 data-k="sweepTitle"></h2><b class="badge" id="scanBadge"></b></div>
+<div id="eventTools" class="row">
+<button id="past" aria-label="Previous flag">‹</button><select id="events" aria-label="Review range"></select><button id="future" aria-label="Next flag">›</button>
+</div></div>
+<canvas id="strip" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Inspect time in A"></canvas>
+<div class="bar details"><div id="region"></div><div id="key" class="row"><span id="clearCount"></span><span id="quietCount"></span><span id="reviewCount"></span><span id="blockCount"></span></div></div>
+<p id="instruction" data-k="sweepTip"></p>
+</section>
+<section class="card output"><div class="bar"><div><h2 data-k="send"></h2><div id="extent"></div></div>
+<div class="row actions"><button data-k="report" id="report"></button><label class="row"><span data-k="gain"></span><select id="gain"><option value="-3">−3 dB</option><option value="0">0 dB</option></select></label>
+<button id="output" class="accent" data-k="output"></button></div></div>
+<p id="warning"></p><div id="stems"></div></section>
+<details class="card"><summary data-k="logs"></summary><div class="scroll"><table><thead><tr><th data-k="group"></th><th>A / s</th><th data-k="corr"></th><th data-k="second"></th><th>B−A / ms</th><th data-k="resid"></th></tr></thead><tbody id="log"></tbody></table></div></details>
+</section>
+<footer class="bar"><span data-k="footer"></span><span>luojin · DriftSlate 1.1</span></footer>
+</main>
+<dialog id="busy"><h2 id="progress"></h2><progress id="bar" max="100" value="0"></progress><button id="stop" data-k="cancel"></button></dialog>
+<dialog id="help"><div class="bar"><h2 data-k="guide"></h2><button id="close" data-k="close"></button></div><div id="lesson"></div></dialog>
+@inputs@
+<script>@script@</script></body></html>

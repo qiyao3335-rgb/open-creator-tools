@@ -1,0 +1,77 @@
+SlotSurvey 1.1   /   luojin   /   English · 日本語
+
+Extract the ZIP. Open the enclosed HTML in current desktop Chrome on Windows. Switch language in the top bar. The app runs locally, reads copies and never edits a project or a save. Only use files you are allowed to inspect.
+
+1   A key turned into tea  /  Both editions
+
+• The ferry game has six old saves and six changes. Select Item #2. The key now shares its old ID with tea. Look at the exact name match at ID #4. A unique name in both versions is a clue, not permission to move anything. Red calls for priority inspection. Renames and balance changes can be intentional.
+• A dot means a save uses that reference. Each row covers one context, such as a weapon on a particular actor. ◆ in a row assigns one replay. Two saves, S02 and S03, cover all six changes. Pin S01 to try it too. This now takes three saves. On a card, ✓ means included and ◆ means pinned.
+• Test in a copy of the game. Pick the actual save in Affected saves before marking a result. Filtering to one save targets that save. Selecting a different save in the details clears the single-save filter. Failure flags remain visible when the minimum plan changes.
+• Try marking the key problem in S03 as Needs a fix, then pin S01 and mark S01 tested. Review flags still leads to S03. Retests CSV lists each flagged row and save, even those outside the plan. Clear a flag after a successful retest by marking the save tested. Clear flag alone returns it to open.
+• Changing examples clears current results after confirmation if you have pins or marks. Neither edition autosaves.
+
+2   A bridge closes  /  Both editions
+
+• Select Try bridge patch, then Compare routes. In S01 the four first moves still work. Both maps have the same size. The old bridge still looks close, yet the number of reachable tiles falls from 155 to 76. Of the 79 missing from the old component, 77 still have at least one walking edge. Two have no exit. S06 starts in the same place, so a single replay covers that finding.
+• Select First break to see the step from (7, 6) to (8, 6). Pick (8, 6) in either panel. In A the upper star tile lets the ground decide. In B the layer 4 tile blocks the horizontal crossing. S02 starts with no way out in B. S04 loses a wraparound exit. S05 is aboard a boat and is skipped.
+• ◎ marks the save, × the first broken step on an old route and ◇ its old destination. Green is reachable. Orange marks floor still connected to a neighbor but cut off from this start. Dark tiles have no step. A wall between cells marks a blocked edge. Select a cell or use arrow keys to move both views. The counts use the whole map, including the start itself. The linked view is a 13 by 9 window. Coordinates start at zero. Layer 1 is the bottom map layer.
+• For each eligible save the app checks the four tile layers in both maps. The top non-star tile sets the direction flags. The opposite side of the destination must also allow entry. Horizontal and vertical loops are honored. A step that wraps back to the same cell is ignored. The app finds every reachable tile and one shortest old path to the nearest lost coordinate that still has an exit in B. Ties use down, left, right, up. If only a first step was lost, the first blocked direction is shown.
+• No way out means some first step existed and now none do. Route cut means formerly reachable floor that still has a walking edge cannot be reached. Exit lost means a first step disappeared or leads to a different tile. Added paths, detours alone and a position with no step in either version do not add a finding. The last case is marked ? in the slot view.
+• This is a static on-foot estimate. No event tiles, characters, doors controlled by switches, transfers, plugin overrides, runtime map edits, vehicles or alternative movement systems are simulated. Maps may move or change identity. Check the IDs and try the path in a game copy.
+
+3   Your own game  /  Pro
+
+1. Select Compare builds. Pick the data folder itself for the original build and then the updated build of the same game. Chrome may ask to read the folder. Include both Tilesets.json files for walking checks.
+2. Choose 1–16 standard .rmmzsave slots from the older build in one selection. Do not include global or config. Slot labels S01 and up follow natural filename order. They can differ from the game's save numbers. Keep that mapping privately. The tool cannot verify each save's origin.
+3. Check the counts for every skipped walking test, including runs with zero findings. Choose that slot in the route window to see why. Absent or invalid optional tile data leaves the ordinary checks available. If a flag table ends early, the window shows the set, first location and up to six missing IDs. A map removed from the list is reported. A listed map missing its JSON prevents comparison.
+4. Save progress before reloading or starting a new comparison. Compare the same inputs first, then Restore progress. Keep this JSON private. It stores a digest including save names, pins and results by row and save. Even whitespace in a used file may change its digest. Version 1.1 includes supplied tileset files in that comparison when they fit the limits. A 1.0 file restores original rows on matching 1.0 inputs. New walking rows start unchecked. Keep the old JSON separately. Use 1.1 for new progress files.
+
+4   Reports
+
+• Export All findings CSV for the full matrix or Test plan CSV for results grouped by assigned save. Unassigned pinned saves get a manual row in the plan. Screen filters never trim exports.
+• Status describes the assigned replay. Three columns follow the Sxx columns in 1.1. Row_status is fix while any affected save has a flag. Otherwise it follows Status. Fix_slots and Checked_slots list all recorded aliases, separated by spaces. The tested count excludes rows with outstanding flags. The fix count is the number of flagged pairs. Retests CSV lists each of them.
+• Routes CSV includes a row per slot. Join by Row when a route becomes a finding. D L R U mean down, left, right and up. No step is written as none. Lost_open_tiles excludes sealed or cropped cells. Old_route_steps counts the highlighted path. A skipped check gives a reason and, where known, the affected build. A short table may also include a set ID, sample missing IDs and a reference count.
+• All CSV files use UTF-8 with BOM. Reports omit filenames, game names, player coordinates, variable contents and database text. Treat the reports as internal. The minimum is exact for observed findings and pins only. Test other paths too.
+
+5   Input boundaries
+
+• Each data folder needs System.json with advanced.gameId, Actors.json, Classes.json, Skills.json, States.json, Items.json, Weapons.json, Armors.json, MapInfos.json and each referenced MapNNN.json still listed. Top-level UTF-8 files with exact case. Up to 6,000 selected files including subfolders, 20 MiB per used JSON and 64 MiB per build. The optional Tilesets.json uses that same allowance. Walking needs all six stored planes, a recognized scroll setting and up to 262,144 cells per map. A distinct active tileset in the old save, a vehicle, through mode or an unconfirmed walking state skips that check.
+• Standard MZ slots with a zlib payload, raw or the UTF-8 form of a binary string. Per slot 4 MiB on disk, 12 MiB decoded. Up to 15,000 reference groups per slot and 30,000 per run plus one walking result per slot. IDs 1–99,999. MV, protected or custom formats are unsupported.
+• Checks positive inventory, recorded actors, class, equipment, learned skills, active states, ON switches, variables excluding null, zero, false and empty text, enabled self switches A–D, current and self-switch map IDs, current bounds and browser Game ID. Changes include row names and other stored fields such as notes. Map checks cover names, dimensions, relevant event records and the optional walking comparison.
+• This does not run game code, validate plugins or guarantee loading or compatibility. Tested in Windows Chrome with original synthetic data. Also checked public JSON structure without playing those games. No commercial editor or actual playtest. AI assisted code, exercises, artwork, text and tests. Independent tool.
+
+日本語
+
+ZIP を展開し、Windows の新しいデスクトップ版 Chrome で同梱の HTML を開きます。言語は上部で切り替えます。端末内で読み取るだけで、セーブやゲームを書き換えません。利用権のあるデータの複製を使ってください。
+
+1　渡し船の例　両版共通
+
+・アイテム #2 の行を選ぶと、船室の鍵が更新後にはお茶になっています。同名の候補は #4 です。両版で名称が一意の場合だけ候補が出ます。改名や意図した調整も検出されます。赤の項目から確認してください。
+・丸は該当セーブ、行内の ◆ は担当です。S02 と S03 で全6項目を一度ずつ確認できます。S01 のカードを押して固定すると3件必要です。カードの ✓ は選出、◆ は固定です。
+・実際に試すセーブを「該当セーブ」で選んでから記録します。1件に絞った場合はそのセーブを対象にします。別のセーブを選ぶとセーブの絞り込みが解除されます。
+・鍵の行で S03 を「要修正」にし、S01 を固定して S01 を確認済みにしてみてください。「要修正を巡回」から S03 に戻れます。「再確認 CSV」には担当外を含め、要修正の行とセーブの組がすべて出ます。再テストで直ったら、そのセーブを確認済みにします。要修正を解除するだけなら未確認に戻ります。例を変えると結果も入れ替わります。自動保存はありません。
+
+2　橋の更新例　両版共通
+
+・「橋の更新例を試す」から「経路を比較」を開きます。S01 はマップの大きさも最初の一歩の4方向も同じです。しかし行けるマスは155から76に減少します。差の79マスのうち77マスは更新後も隣へ移動できますが、セーブ位置からは行けません。残る2マスは孤立しています。S06 は同じ出発点なので S01 と同じ指摘です。
+・最初の分断は (7, 6) から (8, 6) への一歩です。(8, 6) を選ぶと、A では上の星を飛ばして地面が判定され、B ではレイヤー4で横方向が遮られています。S02 は更新後に一歩も動けず、S04 はループ先へ進めません。S05 は乗船中のため対象外です。
+・◎ はセーブ位置、× は旧経路で最初に進めない箇所、◇ は旧到達点です。緑は到達可、オレンジは更新後も移動先があるのに分断された場所、濃色は移動先のない場所です。マス間の太線は通れない境界です。マスを選ぶか矢印キーで両図の同じ座標を調べます。表示は13×9マスですが、到達数には出発点を含むマップ全体を使います。座標は0始まりで、レイヤー1が最下層です。
+・4層のタイルで上から最初の星以外の通行設定を使い、出発側と到着側の両方を調べます。縦横ループに対応し、同じマスに戻る一歩は除外します。旧版で最も近い分断先までの最短経路を一つ示します。同距離は下、左、右、上の順です。最初の一歩だけが失われた場合は、最初に該当する方向を示します。
+・以前は移動できたのに一歩も進めない、移動先のあるマスが分断された、最初の一歩が消失または行き先が変わった場合に行を追加します。回り道だけ、移動可能箇所の増加だけ、両版とも移動先なしの場合は追加しません。両版とも移動先なしの表示は「?」です。
+・徒歩の静的な推定です。タイルイベント、キャラ衝突、開閉する扉、場所移動、プラグイン、実行中の変更、乗り物などは再現しません。マップ自体の移動や意味の変化にも注意し、複製で実際に確認してください。
+
+3　自分の作品　Pro
+
+1. 「自作データを比較」で同じ作品の旧版、更新版の順に data フォルダー自体を選択します。徒歩の確認には両版の Tilesets.json も必要です。
+2. 旧版で作った標準 .rmmzsave を1～16件まとめて選びます。global と config は除きます。S01 などの番号はファイル名の自然順で、ゲーム内の番号とは異なる場合があります。対応を手元に控えてください。作成元の自動判定はありません。
+3. 指摘ゼロの場合も、通行の対象外件数を確認してください。各セーブで対象外の理由を表示します。タイル用の任意データが不足しても通常の参照確認は続きます。フラグ表が短い場合は該当セット、最初の箇所、不足 ID 最大6件を表示します。マップ一覧からの削除は指摘になります。一覧にある参照先 JSON が欠けている場合は比較できません。
+4. 再読込・再比較前に進捗を保存してください。再開時は同じファイルを比較してから JSON を復元します。進捗にはファイル名を含む入力の照合値、固定と確認結果が入ります。空白の変更でも不一致になります。1.1 では容量内の Tilesets.json も照合します。1.0 の進捗は従来の入力が一致すれば従来の行に復元し、新しい通行の行は未確認から始めます。旧ファイルは別途保管し、新しい進捗は1.1で開いてください。
+
+4　出力と範囲
+
+・全件 CSV は全体、テスト表 CSV は担当順です。担当行のない固定セーブは追加テストになります。画面の絞り込みは出力に影響しません。Status は担当の結果です。セーブ列の後ろの Row_status は1件でも要修正があれば fix、他は担当の結果を示します。Fix_slots と Checked_slots は該当する番号を空白区切りで列挙します。確認済み件数には他のセーブに要修正が残る行を含めません。要修正件数は行とセーブの組の数です。
+・通行 CSV は1セーブ1行です。指摘があれば Row で照合できます。D L R U は下、左、右、上、none は移動先なしです。Lost_open_tiles は範囲外と孤立マスを除きます。Old_route_steps は表示した旧経路の歩数です。対象外なら理由と、該当する場合は版や不足フラグの情報を記載します。各 CSV は BOM 付き UTF-8 で、ファイル名、作品内の名称、座標、変数の内容を省きます。内部資料として管理してください。
+・data 直下に上の英語欄の9種の JSON と一覧にある参照先 MapNNN.json が必要です。UTF-8 で大文字小文字を区別します。サブフォルダー込み6,000ファイル、各 JSON 20 MiB、読取合計は Tilesets.json 込みで各版64 MiB まで。徒歩は6層分のデータとスクロール設定が必要で、1マップ262,144マスまでです。旧版マップとセーブのタイルセットが異なる、乗車中、すり抜け中、徒歩状態が確認できない場合は対象外です。
+・標準 MZ セーブの zlib バイト列とバイナリ文字列の UTF-8 形式に対応します。各4 MiB、展開後12 MiB まで。参照の組は各15,000、全体30,000までで、別に通行結果が各1件。ID は1～99,999です。MV、保護形式、独自形式は対象外です。
+・所持品、保存済みアクター、職業、装備、習得スキル、ステート、オンのスイッチとセルフスイッチ A～D、値のある変数、関連マップと現在位置、ブラウザ版ゲーム ID を調べます。変数の null、0、false、空文字は除きます。名称やメモを含む対象行、マップ名や寸法、該当イベントの記録、任意の通行検査を比較します。
+・最少件数は今回の指摘に限ります。ゲーム実行やロード成功の保証はありません。Windows 版 Chrome と自作の模擬データで検証し、公開プロジェクトの JSON 構造も読み取り確認しました。市販エディターと実ゲームでのテストは未実施です。開発、練習データ、美術、文章、検証に生成 AI を利用した非公式ツールです。

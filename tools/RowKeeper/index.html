@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src blob:; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RowKeeper MZ · @@ED</title>
+<style>@@CSS</style>
+</head>
+<body>
+<header><div class="wrap head">
+<div class="logo" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="brand">RowKeeper <b>MZ</b></div><div class="version">@@ED · 1.0</div>
+<div class="stretch"></div>
+<button id="practice" data-t="Load example|作例を開く"></button>
+<!-- PRO --><input type="file" accept=".json" multiple hidden id="files"><button id="load" class="load" data-t="+ Open MZ files|＋ MZ データ"></button><!-- END -->
+<button id="help">?</button><button id="lang">日本語</button>
+</div></header>
+<main class="wrap">
+<div id="warn" role="alert" hidden></div>
+<div class="summary">
+<div><div class="eyebrow"><i class="dot"></i> <span id="origin"></span> &nbsp; / &nbsp; <span data-t="Offline · Estimates|オフライン・推定値"></span></div>
+<h1 data-t="Keep the dialogue inside the frame.|セリフを枠内に収める"></h1></div>
+<div id="summaryCounts"></div>
+</div>
+<div class="desk">
+<aside class="queue card">
+<div class="label"><b data-t="Show Text|文章の表示"></b><small id="total"></small></div>
+<div class="tools"><input id="query" type="search" aria-label="Search"><select id="filter" aria-label="Filter"></select></div>
+<div id="inbox"></div>
+<div id="pager"><button id="previous">‹</button><span id="position"></span><button id="next">›</button></div>
+</aside>
+<section class="editor card">
+<div class="heading"><div><h2 id="path"></h2><p id="meta"></p></div><span id="state"></span></div>
+<div class="view" id="before"></div>
+<div class="view" id="after"></div>
+<div id="reason"></div>
+<div id="arrows"></div>
+<div id="compare"></div>
+<div class="actions"><button id="reset" data-t="Rebalance|自動案に戻す"></button><div class="stretch"></div><button id="copy"></button><button id="stage" class="primary"></button></div>
+</section>
+<aside class="profile card">
+<div class="label"><b data-t="Width model|幅の試算"></b><small>MZ</small></div>
+<div id="calibrate">
+<div class="inputs">
+<label><span data-t="UI width|UI 幅"></span><input type="number" id="ui" required min="300" max="3840" value="816"></label>
+<label><span data-t="Font px|文字 px"></span><input type="number" id="font" required min="12" max="32" value="26"></label>
+<label><span data-t="Face inset|顔の追加幅"></span><input type="number" id="face" required min="0" max="960" value="160"></label>
+<label><span data-t="Safety px|予備 px"></span><input type="number" id="reserve" required min="0" max="240" value="12"></label>
+<label><span data-t="Icon px|アイコン px"></span><input type="number" id="icon" required min="16" max="96" value="32"></label>
+<label><span data-t="Typeface|書体"></span><select id="family"><option>Sans</option><option>Serif</option><option>Mono</option></select></label>
+</div>
+<!-- PRO --><div class="local"><input type="file" hidden id="fontFile" accept=".ttf,.otf,.woff,.woff2"><button id="loadFont" data-t="＋ Font|＋ 書体"></button><input type="file" hidden id="profileFile" accept=".json"><button id="reuse" data-t="＋ Profile|＋ 設定"></button></div><!-- END -->
+<small id="math"></small>
+<label for="values" class="sub" data-t="Example values|置換の試算"></label>
+<textarea id="values" aria-label="Example substitutions" placeholder="N[1]=Ada|Charlotte&#10;V[3]=9999" spellcheck="false" maxlength="8192"></textarea>
+<small data-t="Use a vertical bar between variants. Widest per code wins. Values never replace the source.|同じコードの候補は縦棒で区切ります。各コードの最長幅を採用。原文には書き込みません。" id="castHint"></small>
+<button id="run" data-t="Recalculate|再計算"></button></div>
+</aside>
+</div>
+<div class="delivery card">
+<div class="ship"><div class="stamp">401</div><div><strong id="shipping"></strong><small id="policy"></small></div></div>
+<div class="actions"><button id="undo" data-t="Undo|元に戻す"></button><button id="bulk" data-t="Stage fixed rows|同じ行数を一括選択"></button><button id="export" class="primary"></button></div>
+</div>
+<footer><span id="editionNote"></span><span data-t="Test a project copy in MZ before replacing anything.|MZ で必ず別コピーをテストしてください。"></span></footer>
+</main>
+<dialog id="manual"><div id="notes"></div><button id="dismiss" class="primary" data-t="Got it|閉じる"></button></dialog>
+<script>
+const edition='@@ED',pro=edition==='Pro';
+@@SCRIPT
+</script>
+</body>
+</html>

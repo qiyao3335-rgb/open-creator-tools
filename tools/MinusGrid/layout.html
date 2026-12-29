@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none'">
+<title>MinusGrid 1.1 · @@MODE@@</title><style>@@CSS@@</style></head>
+<body>
+<header><div class="shell flex">
+ <div class="brand"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="10" fill="#ccfa67"/><path d="M9 11v16m20-16v16M15 19h8" stroke="#12332c" stroke-width="4" stroke-linecap="round"/></svg>MinusGrid <small>@@MODE@@</small></div>
+ <div class="actions flex"><button id="help" data-t="help"></button><button id="lang">日本語</button><button id="example" data-t="example"></button>@@OPEN@@</div>
+</div></header>
+<main class="shell">
+<div id="notice" role="alert" hidden></div>
+<div class="flex meta"><span><b id="scope"></b> <span id="fmt"></span></span><span data-t="local"></span></div>
+<section class="card routing">
+ <div class="flex"><div><div class="caption" data-t="s1"></div><h1 id="anchor"></h1></div>
+ <div class="flex actions"><label for="gate" data-t="gate"></label><select id="gate"><option>-100 dBFS</option><option>-90 dBFS</option><option selected>-72 dBFS</option><option>-60 dBFS</option><option>-48 dBFS</option></select><button id="scan" class="strong" data-t="scan"></button></div></div>
+ <div class="scroll"><table id="matrix"></table></div>
+ <div class="flex info"><span data-t="matrixHelp"></span><span id="foot"></span></div>
+</section>
+<section class="card bar" id="running" hidden><div class="flex"><b id="activity" role="status"></b><progress id="progress" max="1"></progress><button id="cancel" data-t="cancel"></button></div></section>
+<p id="stale" class="card" data-t="stale" hidden></p>
+<section id="batch" class="card" hidden>
+ <div class="flex">
+  <button id="toggleSet" aria-expanded="false" aria-controls="setBody"><span class="caption" data-t="setLabel"></span><b id="verdict"></b></button>
+  <div class="flex actions"><span id="coverage"></span><button id="cycle" data-t="cycle"></button><button id="duplicate" data-t="duplicate"></button><button id="copies" class="strong" data-t="copies" hidden></button></div>
+ </div>
+ <div id="setBody" hidden>
+  <div class="scroll"><table id="pairs"></table></div>
+  <div class="info" data-t="legend"></div>
+  <div id="findings"></div>
+ </div>
+</section>
+<section class="card dark" id="analysis" hidden>
+ <div class="flex"><div><div class="caption" data-t="s2"></div><h2 id="active"></h2></div><div class="metrics flex"><div><small data-t="peak"></small><strong id="peak"></strong></div><div><small data-t="rms"></small><strong id="rms"></strong></div><div><small data-t="over"></small><strong id="over"></strong></div></div></div>
+ <div class="flex explain"><p id="equation"></p>@@RETRY@@</div>
+ <p id="other" class="call" hidden></p>
+ <div id="strip"><canvas id="wave"></canvas><input type="range" id="cursor" min="0" step="1" aria-label="250 ms block"></div>
+ <div class="flex axis"><span>0:00.000</span><span data-t="plot"></span><span id="duration"></span></div>
+ <div class="flex transport"><div class="flex actions"><button id="prev" data-t="prev"></button><button id="next" data-t="next"></button><button id="loudest" data-t="loudest"></button></div><div id="clock"></div></div>
+ <div class="readout"><div><div class="caption" data-t="hyp"></div><div id="candidate"></div><small id="detail"></small></div>
+ <div class="listen"><div class="flex actions"><button id="actual" data-t="actual"></button><button id="expected" data-t="expected"></button><button id="residual" class="acid" data-t="residual"></button><button id="stop" data-t="stop"></button></div><label><input type="checkbox" id="boost"><span data-t="boost"></span></label><span id="playing" role="status"></span></div></div>
+ <p class="fine" data-t="caution"></p>
+</section>
+<section class="card flex" id="output" hidden><div><div class="caption" data-t="s3"></div><p id="about"></p><p id="extra"></p></div>
+ <div class="actions flex"><select id="audio" aria-label="Export audio"><option value="no" data-t="no"></option><option value="residual" data-t="saveR"></option><option value="expected" data-t="saveE"></option></select><button class="strong" id="export" data-t="export"></button></div>
+</section>
+<footer class="flex"><span data-t="license"></span><span>01.01　/　luojin</span></footer>
+</main>
+<dialog id="guide"><div class="flex"><h2 data-t="help"></h2><button id="close" aria-label="Close">×</button></div><div id="notes"></div></dialog>
+<dialog id="copyDialog" aria-labelledby="copyTitle">
+ <h2 id="copyTitle" data-t="copyTitle"></h2><p data-t="copyNote"></p><div id="names"></div>
+ <div class="flex"><button id="back" data-t="cancel"></button><button id="confirmCopies" class="strong" data-t="confirmCopies"></button></div>
+</dialog>
+@@FORM@@
+<script>@@SOURCE@@</script>
+</body></html>

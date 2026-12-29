@@ -1,0 +1,81 @@
+AliasRibbon 1.0     /     Windows · Chrome     /     日本語ガイドは後半
+
+Extract the ZIP and open your edition's HTML in current desktop Chrome on Windows. JavaScript must be enabled. This runs in a local tab. The language switch is at the top. No account or internet connection is required. Export before closing, refreshing or switching banks. There is no autosave.
+
+Try a repair
+
+1. In Glasshouse, click the Soft band at C4. The editor selects C4–B5. Click あ in the table. あ_S_G4 is absent, but あ_F4 is in Main. These are fictional names. The Demo can inspect both practice banks and export examples. It cannot open a bank folder.
+2. Close the detail. Pick ◌_S_F4. The circle represents the test name and is not part of the suffix. Check that the prefix is empty. Press Apply. The count across the assigned keys goes from 864 of 1,152 to 1,152 of 1,152. The actual recording identity cannot be judged from a name.
+3. Use Compare edits. Use Review & export to check the YAML, confirm and download. In the second practice bank, select the overlapping C4–D4 section in Soft, apply _S_F4 with an empty prefix and check the different results. Name duplicates and missing recordings remain visible.
+
+Your own bank in Pro
+
+Keep a complete backup. Choose Open bank folder. Select one Classic UTAU bank root, with character.txt and at least one oto.ini, including its WAV files. Accept the browser folder prompt only for a folder you want analyzed. Processing stays in this tab. The tool indexes relative paths and reads text. WAV contents and character.txt contents are not opened. Keep names, session files and results private.
+
+A nonempty character.yaml subbanks list takes priority. Otherwise the tool reads prefix.map and maps in prefix/. A map row has three tab-separated fields, pitch name, prefix and suffix. A named map contributes its file stem as the voice color and in front of the suffix. Without either source you can make a range and create a new YAML candidate. Use Test list to enter the intended names before doing this.
+
+The first test list is a starting sample. Up to 24 assigned pairs are considered. Longer known markers are removed first. Preference goes to names represented across multiple sets. If none match, the list starts with unmodified aliases. Inspect this list before trusting a percentage. You can also derive a list using just one pair or paste 1–512 names, one exact alias stem per line. For example, if the alias is w_a i_A4, the prefix is w_ and the suffix is _A4, test a i with the space. Names are case sensitive. Enter what the phonemizer would request, not song lyrics. No Japanese spelling conversion or phonemizer is run.
+
+Reading the display
+
+Select a colored band for its full contiguous range or the key below for a single pitch. A band can extend beyond the visible grid. Check From and Through. Shift-click extends from the anchor. The arrows at the top move by 12 keys. C2–B5 brings the viewport home. The arrows by the results move the selected pitch one semitone. Clicking an unassigned key shows possible fallback results for that key. The summary counts only explicitly assigned pitches, across all colors, times the current test list. Direct does not mean a recording is correct.
+
+Direct means the configured prefix + test name + suffix exists once. For a voice color, a failed lookup can reach the Main assignment for that pitch, then the bare name. A missing result has no candidate in this index. A duplicate name or conflicting overlap is flagged rather than guessing a winning file or rule. Unused WAV file names in an oto.ini folder and the use_filename_as_alias option can add aliases. File name aliases have line 0 in reports. A row opens the lookup order, relative file name and original line if found. Files shows counts and up to 500 examples of skipped rows and duplicates.
+
+Applying changes
+
+Choose a pair or type the prefix and suffix literally. Preserve any spaces. Browse pairs uses declared settings and searches up to 16 stems, considering at most 16,000 candidate pairs and scoring up to 480 against the full current list. An exact name match cannot identify pitch, recording or expression. Use the correct pair, even if several have equal scores. Apply writes just the inclusive span to the working copy. Apply needs at least one unique hit. A new color can start with a provisional pair. Other keys in that color remain unassigned. Resolve different assignments sharing a pitch before exporting a configuration. Identical assignments are merged. Use Undo and Redo for up to 60 edits. Changing the selection discards unapplied fields.
+
+Report only saves coverage.csv, exceptions.csv, changes.csv, test-aliases.txt and Readme.txt. Counts in coverage.csv apply to each key in that span. Exceptions are grouped by range, for assigned ranges and unassigned ranges intersecting C2–B5, up to 35,000 rows. Readme.txt gives the actual count. Formula-like strings in CSV have a leading apostrophe. Use the test list and session file for exact values.
+
+Review & export adds candidate/character.yaml and session.json. The candidate includes the bank's existing metadata, replaces the entire subbanks block including internal comments and overrides map files. It does not modify oto.ini or recordings. Use a duplicate bank and keep the original out of the way. Test just one copy at a time in OpenUtau. Check transitions across both ends of changed ranges with the desired phonemizer and listen to the result. Restore the original files to revert. To reopen the edits, select the original folder and the exported session together. The session checks a CRC-based catalog identity to catch accidental mixups, not changes in audio.
+
+Limits
+
+One Classic bank, names matching case exactly, adjacent WAV files. UTF-8 or Shift JIS, default Shift JIS for oto.ini and maps, supporting an initial #Charset: declaration. Plain UTF-8 character.yaml with block root. Avoid anchors, references, tags, document separators and unusual scalar types. Use quoted strings for numeric names. Entries need nonempty tone_ranges and only color, prefix, suffix and tone_ranges. Standard note names C-1 through B9 including sharps and common flats, ascending ranges. No nested banks, indirect WAV paths, DiffSinger or ENUNU. Malformed or missing entries can change results. Check Files. Unsupported encodings and uncertain layouts can stop import.
+
+Up to 40,000 files, 512 control files, 24 MiB of configuration text, 6 MiB per oto.ini or map, 256 KiB for character.yaml, 100,000 indexed entries, 16 colors including Main, 384 input entries, 2,048 input ranges, 320 contiguous spans and 640 spans after splitting at Main changes. Prefix, suffix and color up to 48 UTF-16 units each. Test names up to 96 units. Results are limited to the supplied names.
+
+Original sample data tested in Windows Chrome. Candidate files read back using YamlDotNet 15.1.2. OpenUtau itself, real recordings and simultaneous limits have not been tested. No synthesis, playback, waveform or timing validation. See ../LICENSE.
+
+日本語ガイド
+
+ZIP を展開して Windows の新しいデスクトップ版 Chrome で HTML を開きます。JavaScript が必要です。上部で日本語・英語を切り替えられます。作業はタブ内のみ。終了・再読み込み・音源の切り替え前に出力してください。自動保存はありません。
+
+練習
+
+1. Glasshouse で Soft の C4 の帯を押すと C4〜B5 が選択されます。結果の「あ」を押します。あ_S_G4 がなく、通常の あ_F4 が見つかっています。
+2. 詳細を閉じ、「◌_S_F4」を選択。◌ はテスト名を示し、接尾辞には含まれません。接頭辞は空欄のまま反映します。設定済みの音高で一致数が 864 / 1,152 から 1,152 / 1,152 に変わります。「変更を比較」から確認し、「確認して出力」で練習 ZIP を保存できます。
+3. 二つ目の例で Soft の C4〜D4 の競合箇所を選び、接頭辞なし・接尾辞 _S_F4 を反映します。通常への切り替え、原名での一致、重複、見つからない名前を確認できます。Demo は架空の 2 例専用です。音声は付属しません。
+
+Pro で音源を開く
+
+必ず音源全体をバックアップしてください。「音源を開く」で character.txt と 1 個以上の oto.ini および同じ階層の WAV を含む音源の親フォルダーを一つ選びます。フォルダー選択の許可は必要な音源だけにしてください。ローカルで相対パスと設定テキストを確認します。WAV と character.txt の中身は読みません。
+
+character.yaml の subbanks があれば優先します。空または未設定なら prefix.map と prefix 内の声色別 .map を読みます。map は音高・接頭辞・接尾辞のタブ区切り 3 列です。声色別 map のファイル名（拡張子なし）は声色名と接尾辞の先頭に使います。音域設定がなければテスト名を入力し、音域を割り当てて新しく設定候補を作れます。
+
+テスト一覧と結果
+
+初期一覧は最大 24 組の接辞を基に作成します。長い接辞から優先して外し、複数の組に共通する名前を多く含む一覧を選びます。候補がなければ元の名前を表示します。一致率を見る前に必ず一覧を確認してください。特定の接辞から作り直すか、1 行に 1 件、最大 512 件の名前を入力できます。例として w_a i_A4 の接頭辞が w_、接尾辞が _A4 なら、空白を含めて a i と入力します。大文字小文字も区別します。歌詞からの自動変換はありません。音素化後に検索する名前を使ってください。
+
+色の帯を押すと同じ設定の連続範囲全体を選択します。表示範囲外まで含むことがあるため、開始と終了を確認してください。鍵盤で 1 音を選択、Shift とクリックで範囲を拡張。上の矢印は表示を 12 音ずつ移動します。結果横の矢印はテスト音高を 1 音ずつ移動します。
+
+「一致」は指定の接頭辞＋テスト名＋接尾辞の名前が一つ見つかったことを示します。見つからないときは通常設定、さらに接辞なしの元の名前を調べます。範囲の競合や名前の重複はどれが採用されるか決めず、区別して表示します。未設定の鍵盤も押して確認できます。合計は全色の設定済み音高 × 現在のテスト名です。行を開いて検索順と参照先を確認できます。oto.ini のあるフォルダー内の未登録 WAV や use_filename_as_alias の指定でファイル名が使われることがあります。確認表の 0 行はファイル名から生成した名前です。「ファイル」で除外行や重複を最大 500 例確認できます。
+
+設定と出力
+
+接辞は直接入力または候補から選択します。候補は既存設定と最大 16 件のテスト名から最大 16,000 組を集め、最大 480 組をテスト一覧で採点します。空白も文字として扱います。音高や実際の声色は自動判定しません。一致数が同じ候補でも録音が違うことがあります。
+
+「反映」には重複のない一致が 1 件以上必要です。両端を含む指定範囲だけを変更します。声色の追加では仮の接辞も指定できます。範囲外は未設定です。競合は一つの設定にしてから出力します。同一設定の範囲はまとめます。取り消しは 60 操作まで。選択を変えると未反映の入力は失われます。
+
+「確認表のみ」は coverage.csv、exceptions.csv、changes.csv、test-aliases.txt と Readme.txt を出力します。件数は区間内の 1 音あたりの値です。例外は全設定範囲と C2〜B5 にかかる未設定範囲を対象に、区間別で先頭 35,000 行まで。Readme.txt に件数があります。数式に見える文字には CSV で単一引用符を付けます。
+
+「確認して出力」では candidate/character.yaml と session.json を追加します。設定候補には元のメタデータが含まれます。subbanks 欄を内部コメントごと置換し、map ファイルより優先されます。出力 ZIP は非公開で保管してください。元ファイルには書き込みません。必ず音源のコピーに適用し、同時に元の音源と読み込まず、OpenUtau で区間の前後を希望の音素化設定で試聴してください。戻すときは保管した元の設定に戻します。作業再開時は変更前のフォルダーと session.json を一緒に指定します。CRC による取り違え確認は WAV の中身の変化を検出しません。
+
+制限
+
+Classic の UTAU 音源 1 つ、ファイル名は大文字小文字も含めて一致が必要です。oto.ini と map は Shift JIS が既定で UTF-8 も対応。oto.ini の先頭の #Charset: を確認します。character.yaml は通常の UTF-8 ブロック形式。タグ、アンカー、参照、複数文書や特殊な値は避け、数値名は引用符で囲んでください。subbanks の項目は color、prefix、suffix、空でない tone_ranges のみです。C-1〜B9 の昇順範囲、シャープ・一般的なフラットに対応します。音源の入れ子、別階層の WAV 参照、DiffSinger、ENUNU は非対応です。除外された行や WAV の欠けが判定に影響する場合があります。
+
+全 4 万ファイル、設定 512 ファイル、設定テキスト合計 24 MiB、oto.ini または map は各 6 MiB、character.yaml は 256 KiB、登録 10 万件。通常を含む 16 色、入力 384 設定・2,048 範囲、連続 320 区間、通常設定の変化点で分けて 640 区間まで。声色名・各接辞は 48、テスト名は 96 UTF-16 単位まで。
+
+Windows 版 Chrome で自作データを検証し、出力候補を YamlDotNet 15.1.2 で確認しました。OpenUtau 本体、実在の歌声音源、全上限の同時使用は未検証です。音声の合成・再生・波形確認・タイミング検査はしません。利用条件は ../LICENSE をご覧ください。

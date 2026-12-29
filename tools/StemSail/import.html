@@ -1,0 +1,13 @@
+<dialog id="upload">
+ <h2 data-t="open"></h2><p data-t="intro"></p>
+ <div id="media">
+  <div><label class="pick" data-t="browse" for="rpp"></label><input id="rpp" type="file" accept=".rpp" hidden><span id="projectName"></span></div>
+  <div><strong data-t="raw"></strong><label class="pick" for="oldSet" data-t="files"></label><label class="pick" for="oldFolder" data-t="folder"></label><span id="oldInfo"></span></div>
+  <div><strong data-t="new"></strong><label class="pick" for="newSet" data-t="files"></label><label class="pick" for="newFolder" data-t="folder"></label><span id="newInfo"></span></div>
+  <div><label class="pick" for="plan" data-t="planBtn"></label><input id="plan" type="file" accept=".json" hidden><span id="planName"></span></div>
+  <input type="file" multiple accept=".wav" id="oldSet" hidden><input type="file" multiple accept=".wav" id="newSet" hidden>
+  <input type="file" multiple webkitdirectory id="oldFolder" hidden><input type="file" multiple webkitdirectory id="newFolder" hidden>
+ </div>
+ <p data-t="folderInfo"></p><div id="formError" role="alert"></div>
+ <div class="row dialogBtns"><button id="back" data-t="cancel"></button><button id="start" class="primary" data-t="run"></button></div>
+</dialog>

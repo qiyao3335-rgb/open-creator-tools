@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data: blob:;style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src 'none'"><title>FlatKite · @@ED@@</title><style>@@CSS@@</style></head>
+<body>
+<div id="app" inert>
+<header>
+  <div class="brand"><svg width="35" height="35" viewBox="0 0 40 40"><path fill="#ffad78" d="M2 17 20 2l18 15-18 20Z"/><path d="m2 17 18-5v25Z" fill="#74e5c4"/><path d="M20 12 38 17 20 37Z" fill="#a398ff"/><path d="m5 33 5-5 4 6-7 3Z" fill="#fff3dc"/></svg>FlatKite <em>@@ED@@</em></div>
+  <nav><button id="sample" data-t="sample"></button><button id="sky" data-t="sky"></button>@@OPEN@@<button id="manual" data-t="guide"></button><button id="lang">日本語</button></nav>
+</header>
+<main>
+  <section class="heading">
+    <div><div class="eyebrow" id="meta"></div><h1 id="name"></h1></div>
+    <div class="row"><button id="undo" data-t="undo"></button><button id="redo" data-t="redo"></button>@@SAVE@@<button id="export" class="prime" data-t="export"></button></div>
+  </section>
+  <div class="bench">
+    <section class="stage panel">
+      <div class="bar"><div class="row"><button id="compare" data-t="compare"></button><button id="ink" data-t="ink"></button><button id="air" data-t="air"></button><button id="gap" hidden></button></div>
+      <div class="row"><button id="smaller">−</button><button id="fit" data-t="fit"></button><button id="larger">+</button></div></div>
+      <div class="boards">
+        <div class="board left"><div class="paper"><canvas id="ref"></canvas></div>
+          <div class="cap"><span class="dot"></span><label data-t="pick"></label><select id="from"></select></div></div>
+        <div class="board right"><div id="viewport" class="paper"><canvas id="view"></canvas></div>
+          <div class="cap"><span class="dot coral"></span><span id="target"></span><span id="coord"></span></div>
+        </div>
+      </div>
+      <div class="bar foot"><div class="row"><button id="prev">◀</button><button id="play"></button><button id="next">▶</button><select id="speed"><option>4 fps</option><option selected>8 fps</option><option>12 fps</option><option>24 fps</option></select></div><div class="row"><div id="stats"></div><button id="tracks" aria-haspopup="dialog"></button></div></div>
+    </section>
+    <aside class="panel">
+      <div class="section"><div class="sub"><b data-t="paint"></b><button id="swap" data-t="swap"></button><span id="hex"></span></div>
+        <div class="palette" id="palette"></div>
+        <div class="row toolset"><label id="chooser"><input type="color" id="color" value="#fff1c9"></label><button id="pin" data-t="pin"></button><button id="clear" data-t="clear"></button><button id="free" data-t="free"></button><button id="seal" data-t="seal"></button></div>
+        <p id="instruction"></p>
+      </div>
+      <div class="section"><div class="sub"><b data-t="review"></b><strong id="open"></strong></div>
+        <div id="meter"><span></span><span></span></div>
+        <p id="summary"></p>
+        <button id="jump" data-t="jump" class="wide"></button>
+        <div id="region"></div><button id="bridge" class="wide" data-t="bridge" hidden></button><div id="proposals" class="row"></div>
+      </div>
+      <div id="keyActions">@@KEY@@</div>
+    </aside>
+    <section class="panel strip">
+      <div class="sub"><b data-t="strip"></b><span id="legend"></span></div>
+      <div id="film"></div>
+    </section>
+    <div id="hint" class="panel"><span class="badge">i</span><span id="hintText"></span></div>
+  </div>
+  <footer>FlatKite · 1.1 <span data-t="footer"></span></footer>
+</main></div>
+<dialog id="tracking" aria-labelledby="trackTitle">
+  <div class="bar trHead"><div><div id="trOver" class="eyebrow" data-t="pairOver"></div><h2 id="trackTitle" data-t="linkTitle"></h2></div>
+    <div class="row"><button id="trPrev">◀</button><select id="trJump" aria-label="Frame pair"></select><button id="trNext">▶</button>
+    <button id="trGo" hidden></button><button id="trTwin"></button></div>
+  </div>
+  <div class="duo">
+    <div class="side"><div class="cap"><span class="dot"></span><strong id="trLabelA"></strong><select id="trChooseA" aria-label="Source region"></select></div><div class="surface"><canvas id="trA"></canvas></div></div>
+    <div class="side"><div class="cap"><span class="dot coral"></span><strong id="trLabelB"></strong><select id="trChooseB" aria-label="Target region"></select></div><div class="surface"><canvas id="trB"></canvas></div></div>
+  </div>
+  <div class="trGuide"><div id="trNote"></div><div id="trMotion" hidden></div><div id="trQuestion"></div><div class="row" id="trPair"><button id="trSame" data-t="keepPair"></button><button id="trSwap" data-t="crossPair"></button></div></div>
+  <div class="trLine"><div class="row"><button id="trSet" data-t="bind"></button><button id="trRemove" data-t="removeLink"></button><span id="trStatus" role="status"></span></div>
+    <div class="row"><button id="trClear" data-t="resetLinks"></button><button id="trBreak"></button></div>
+  </div>
+  <div class="trFoot"><div id="trImpact" aria-live="polite"></div><div class="row"><button id="trCancel" data-t="cancel"></button><button id="trApply" class="prime" data-t="commitLinks"></button></div></div>
+</dialog>
+<dialog id="modal"><h2 id="diaHeading"></h2><div id="diaBody"></div><input id="newColor" type="color" hidden><div id="choices" class="row"></div></dialog>
+@@FILES@@<input id="source" type="file" multiple accept="image/png" hidden><input id="painted" type="file" accept="image/png" hidden><input id="saved" type="file" accept=".json" hidden>@@FILES@@
+<div id="toast" role="status" hidden></div>
+<script>'use strict';const DEMO=@@DEMO@@,demoData=@@DATA@@;
+@@JS@@
+</script></body></html>

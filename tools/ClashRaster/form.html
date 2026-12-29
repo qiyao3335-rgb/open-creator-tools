@@ -1,0 +1,6 @@
+<dialog id="loader"><div class="band"><h2 id="loadTitle"></h2><button id="close" aria-label="Close">×</button></div>
+ <div class="inside"><p data-t="prompt"></p><input id="sheet" type="file" accept=".png,image/png"><div class="fields"><label><span data-t="cols"></span><input id="cols" type="number" value="1" min="1" max="128"></label><label><span data-t="rows"></span><input id="rows" type="number" value="1" min="1" max="128"></label><label><span data-t="start"></span><input id="start" type="number" value="1" min="1"></label><label><span data-t="length"></span><input id="length" type="number" value="1" min="1" max="32"></label><label><span data-t="ticks"></span><input id="hold" type="number" value="5" min="1" max="30"></label></div>
+ <canvas id="preview" width="880" height="268"></canvas><div id="selected"></div>
+ <label class="choice"><input type="checkbox" id="keep"><span data-t="keep"></span></label><p data-t="replace"></p>
+ <div id="reason" role="alert"></div><button id="apply" class="bright" data-t="apply"></button></div>
+</dialog><input id="sessionFile" type="file" accept=".json" hidden>

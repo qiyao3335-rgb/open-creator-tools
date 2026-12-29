@@ -1,0 +1,232 @@
+Source checkout · Run python build.py MaskQuay at the repository root.
+Open tools/MaskQuay/release/MaskQuay-Pro.html or the Demo HTML. Older ZIP labels refer to the standalone distribution.
+
+MASKQUAY 1.1                        ENGLISH   /   日本語
+Local hotspot editor for Ren’Py 8 and Godot 4
+
+01   Try the light inside the porthole
+Extract the ZIP into a fresh folder. Open the HTML in current desktop Chrome.
+Choose Test clicks. The brass rim highlights under your pointer. Click the
+lighthouse inside it. Last click should say beacon. Click open water or the
+gap in the mug handle. Neither should fire. The colored buttons at the right
+select an area to edit. Their numbers count active source pixels.
+
+In Inspect, the dashed rectangle shows how far that crop extends. Only the
+shape has an action. A single pixel can return only one ID. Export a test
+scene for either engine, then read START.txt in the ZIP. The sample art is
+for evaluation. Both editions can edit the sample and export working scenes.
+
+02   Open your own art in Pro
+Use Open artwork. First choose a background PNG. It should already show
+everything the player will see at rest. A transparent background stays
+transparent. Optional layer PNGs supply hit shapes, not extra scene art.
+
+• With no map, click New, type an ID and press Enter. Paint on the canvas.
+• For a color map, supply a same-size PNG. Use one flat RGB color per ID.
+  Turn off anti-aliasing and gradients. Transparent is background. If needed,
+  exclude exact black or white. Repeated colors share an action even if they
+  are far apart. Color profiles are ignored. Check your map in Inspect.
+• Alpha layers lets you select aligned PNGs, one per object. Transparent
+  padding must preserve the common canvas size. RGB is ignored. Look at the
+  displayed order before choosing First layer wins. The default blocks overlap.
+  A fully occluded or empty layer stops the import. IDs are based on file
+  names. Rename them before sharing if the names contain private information.
+• Minimum alpha is inclusive, 128 by default. Partial opacity becomes a
+  solid hit or a miss. A rejected import leaves your open scene intact.
+• To resume, extract an earlier ZIP and select mq_NAME/scene.png, source/ids.png
+  and source/areas.json together in color map mode. Use Transparent only.
+  The JSON restores IDs by color. Use files from the same export. Undo history
+  and the original layer stack are not stored. Keep your source files.
+
+02a  Stop mid-outline or replace artwork in Pro
+Project > Save .mqwork downloads one private working file. It contains the
+background pixels, current ID map, names, colors, even unpainted IDs, the
+active tool and region, brush radius, protection, engine and polygon points.
+No original layer stack, paths or undo history. It is not encrypted. Keep it
+out of the game and out of shared folders. There is no autosave. Keep your
+originals. Check that the download completed before closing this page.
+
+To try it, open a background, add an ID and put down three polygon vertices.
+Save .mqwork. In a new Pro window choose Project, select that file (44 MiB
+maximum) and click Resume. Finish the shape with Enter. If Resume reports a
+damaged file, try an earlier copy. Drafts require Pro 1.1.
+
+To use a revised drawing, finish or discard the open polygon. Choose Project,
+select a background PNG with the same pixel dimensions and click Replace.
+The ID map stays fixed. Test edges and holes. Use Undo if anything shifted.
+This feature is disabled on the built-in practice scene.
+
+When reopening three files in Open artwork, 1.1 checks decoded pixels and
+the ID layout against the checksums in areas.json. A 1.0 export can only be
+checked against area statistics. Check alignment yourself before continuing.
+If you edited the map outside the app, import without the JSON as a fresh
+map, then verify and rename the IDs. These checks detect accidental mix-ups.
+
+03   Edit and check
+Use lowercase ASCII letters, digits and underscores. Start with a letter and
+stay within 31 characters. All return IDs in one scene must be different.
+Apply with Enter or Rename. The scene ID determines the folder and screen name.
+Use a distinct scene ID for every export that will coexist in one game.
+
+V    Inspect and select a color. Next island visits small 4-connected patches
+     first, up to 128 below five pixels and 128 larger ones for each ID.
+B    Round brush. Keep other spots is on by default. Uncheck to overwrite.
+E    Erase all colors in the brush. A one-pixel brush makes small corrections.
+     Polygon fills a closed outline. Click 3 to 512 points. Use Enter to finish,
+     Backspace to remove the last vertex or Escape to discard. Switching the
+     language preserves the outline. Finish or discard before changing tools.
+     If no pixels change, check protection or adjust the outline and retry.
+     Self-crossings use the even-odd fill rule.
+     For the last row or column, touch up with a brush.
+     Reassign island moves the clicked 4-connected patch to the selected ID.
+     It does not flood the background. Merge combines all patches into the
+     destination ID. Remove turns every pixel of the selected ID into background.
+T    Test clicks. Hover shows the exported tint and one-pixel inner edge.
+     Click the interior, borders and empty holes. Try one at a time.
+Ctrl+Z undoes edits. Ctrl+Shift+Z redoes. Undo keeps up to 40 edits, or about
+48 MiB of masks and replaced backgrounds. Fit returns to the whole scene.
+Press the percentage for native pixels. Zoom with + and − and use scrollbars.
+No autosave. Save or export before loading another scene, resetting or closing.
+
+04   Connect the engine
+Export scene ZIP uses the selected engine. Unpack it away from your game.
+Make a backup. Copy just the mq_NAME folder with its name unchanged.
+
+Godot 4   Put this folder under res://. Let the editor import the PNGs at
+native resolution with lossless compression. Open the .tscn and run it or
+instance it as a UI. Its script builds children at runtime, so the editor
+preview alone can appear empty. The root emits picked(id) on click and stores
+last_pick. Connect the signal in your game. Example inside the parent node
+if your child is called mq_lookout
+
+    func _ready() -> void:
+        $mq_lookout.picked.connect(_picked)
+
+    func _picked(id: String) -> void:
+        print(id)
+
+Ren’Py 8  Put the folder directly under game/. Use the same virtual resolution
+as the background. In a label, call the generated screen and check _return.
+
+    call screen mq_lookout
+    if _return == "beacon":
+        "A light in the distance."
+
+The game menu key is mapped to Return(None). Test this in your project.
+Set your own dialogue, controller support, keyboard navigation, accessibility
+and exit actions. Avoid UI overlays that intercept input. The generated layout
+is fixed at the top-left, with no independent scaling or animation.
+For custom feedback, edit each _hover.png without changing its dimensions.
+Leave _idle.png transparent and _mask.png aligned. Editing hover art will not
+change the shape of the control. A new export replaces those edits.
+
+05   Limits and testing
+• Static, non-interlaced PNG. 8-bit grayscale, grayscale with alpha, RGB,
+  RGBA, or 1/2/4/8-bit indexed. No JPEG, APNG, PSD or 16-bit channel support.
+• 36 MiB per PNG, each side 1–4096 px, up to 8,388,608 total pixels per image.
+  Up to 64 nonempty spots. Combined cropped area at most 25,165,824 pixels.
+  Stray pixels can increase the crop. Source JSON must be below 128 KiB.
+• Alpha mode accepts up to 32 input layers, 67,108,864 combined layer pixels
+  and 300 MiB combined layer files. Use smaller inputs if the browser lacks RAM.
+• This offline app does not inspect existing game code or verify source rights.
+  Use assets you may edit. Test on your target hardware before release.
+• Tested in desktop Chrome on Windows. Browser ZIPs were independently decoded.
+  Godot 4.5.1 headless import, bitmap checks and synthetic pointer input.
+  Ren’Py 8.6.2 strict lint only. No interactive engine editor, live game,
+  packaged runtime, mobile or macOS validation. No engine endorsement.
+
+────────────────────────────────────────────────────────────────────────────
+
+01   練習シーンで試す
+ZIP を新しいフォルダーに展開し、HTML をデスクトップ版 Chrome で開きます。
+日本語を選び、クリックテストで丸窓の枠と内側の灯台を順に押してください。
+灯台の ID は beacon です。海やカップの取っ手の穴には反応しません。
+選択モードの破線は切り出し範囲です。反応するのは塗られた部分だけです。
+右側の数字は有効な画素数です。練習用の画像は評価専用です。両版で編集と
+書き出しができます。書き出した ZIP 内の START.txt もお読みください。
+
+02   Pro で読み込む
+「画像を開く」から、通常時に見せる完成済みの背景 PNG を選びます。
+透過レイヤーは領域を決定するための画像です。背景には合成されません。
+
+・背景だけの場合は「追加」で領域を作り、ID を入力して Enter で確定し、描画します。
+・色分けマップは背景と同寸の PNG です。領域ごとに完全な単色を使い、ぼかしや
+  アンチエイリアスはオフにします。透明部分は無効です。黒または白も除外できます。
+  離れていても同じ RGB は同じ ID です。カラープロファイルは反映しません。
+・透過レイヤーは同じキャンバスのまま位置を揃え、物ごとに 1 枚ずつ用意します。
+  RGB は使いません。重なりがあると初期設定では読み込みを止めます。リストの順を
+  確認して先頭優先を選べます。空のレイヤー、完全に隠れるレイヤーは使えません。
+  ファイル名が ID に含まれるため、公開前に必要に応じて変更してください。
+・最小アルファ以上を有効にします。初期値は 128 です。半透明も有効か無効の
+  どちらかになります。読み込みに失敗しても開いているシーンは維持されます。
+・再編集は同じ出力 ZIP の mq_NAME/scene.png、source/ids.png、source/areas.json を
+  色分けマップと「透明のみ」で読み込みます。JSON は色と ID の対応を復元します。
+  変更履歴や元のレイヤー構成は保存されないため、原本は別に保管します。
+
+02a  Pro で途中保存・背景の差し替え
+「作業ファイル」から「.mqwork を保存」を押します。背景画像、領域マップ、色、名前、
+未塗りの ID、選択中の領域・ツール、ブラシ半径、保護、出力先、未確定の頂点を保存します。
+元のレイヤー構成、ファイルのパス、操作履歴は含みません。暗号化されていないため、
+ゲームに同梱せず、非公開で管理してください。自動保存はありません。原本を残し、
+ダウンロードが完了してから画面を閉じてください。
+
+試すには自分の背景を開き、領域を追加し、多角形の頂点を 3 点置いた状態で保存します。
+別の Pro 1.1 の画面で「作業ファイル」からそのファイルを選び、「再開」を押します。
+Enter で確定できます。上限は 44 MiB です。破損が検出されたら以前のコピーをお試しください。
+
+背景を更新するときは多角形を確定または破棄してから、「作業ファイル」で同じ寸法の
+背景 PNG を選び「差し替え」を押します。領域の座標は変わりません。輪郭や穴をテストし、
+ずれたら「戻す」で戻してください。付属の練習シーンでは差し替えできません。
+
+「画像を開く」で同じ ZIP の 3 ファイルを開くと、1.1 では画像と領域情報をチェックサムで
+照合します。1.0 の出力は統計の照合のみです。位置はご自身でご確認ください。
+別のツールでマップを編集した場合は JSON を指定せず新規に読み込み、ID を確認・変更します。
+
+03   編集と確認
+ID は英小文字で始め、英小文字・数字・下線で 31 文字以内。同じシーンでは
+重複不可です。変更または Enter で確定します。同じゲームで併用する場合には
+シーン ID も別にします。1 ピクセルに割り当てられる操作は 1 つです。
+
+V  選択。「次の島」で上下左右につながる部分を順に確認します。5 px 未満を優先し、
+   大小各 128 個まで確認できます。意図しない点があれば消します。
+B  ブラシ。初期設定では他の領域を保護します。外すと上書きできます。
+E  消しゴム。色に関係なく消します。細部は直径 1 px にして修正します。
+   多角形は 3〜512 点をクリックし、Enter で確定します。Backspace で 1 点戻り、
+   Esc で破棄します。言語を切り替えても頂点は残ります。別のツールを使う前に確定か
+   破棄を選びます。変化がない場合は保護設定や頂点を調整し再度確定してください。
+   交差部は偶奇規則で塗ります。
+   最終行や最終列はブラシで補ってください。塗り分けはクリックした別の色の島を
+   選択中の ID に移動します。背景は対象外です。統合は領域の全体を指定先へ移し、
+   削除はその ID の全ピクセルを背景に戻します。
+T  クリックテスト。内側 1 px の線と色の変化、境界や穴への反応を確認します。
+Ctrl+Z で戻す、Ctrl+Shift+Z でやり直し。最大 40 回、マスクと旧背景で約 48 MiB まで。
+「全体」で表示を戻し、倍率を押すと等倍です。拡大したらスクロールで移動します。
+自動保存はありません。別の画像を開く前、閉じる前に保存または書き出してください。
+
+04   ゲームに組み込む
+出力先を選択し、ZIP をゲームとは別の場所に展開します。プロジェクトをバックアップし、
+mq_NAME のフォルダーだけを、名前を変えずにコピーします。
+
+Godot 4 では res:// 直下に置き、PNG を等倍・可逆で取り込みます。.tscn を実行するか
+UI に組み込みます。子ノードは実行時に作られるため、エディターでは空に見えることが
+あります。ルートの picked(id) シグナルに処理を接続します。直前の ID は last_pick です。
+Ren’Py 8 では game/ 直下に配置し、仮想画面を背景と同じ寸法にします。ラベル内から
+call screen で呼び出し、_return を判定します。ゲームメニューキーで None が返る設定です。
+上の英語版の例と START.txt をご参照ください。
+
+固定サイズ、左上原点です。部品を別々に拡縮しないでください。動作、画面遷移、終了、
+キー操作やアクセシビリティはゲーム側で設定します。他の UI と重なる場合は要確認です。
+反応時の見た目は _hover.png を同寸で差し替えられます。_idle.png は透明のままにして、
+_mask.png と位置を合わせます。再出力で変更が置き換わるため、編集原本は別に保存します。
+
+05   制限と確認範囲
+静止画・非インターレース PNG。8 bit のグレー、グレー＋アルファ、RGB、RGBA、
+または 1/2/4/8 bit のパレット画像。JPEG、APNG、PSD、16 bit チャンネルには非対応。
+1 枚 36 MiB 以下、各辺 1〜4,096 px、総画素数 8,388,608 以下。空でない領域を最大 64 個。
+切り出し面積の合計は 25,165,824 px 以下。JSON は 128 KiB 未満。透過レイヤーは 32 枚、
+総画素数 67,108,864、合計 300 MiB まで。メモリ不足の場合は小さな画像をお使いください。
+既存ゲームのコードや素材の権利は確認しません。権利のある画像を使用してください。
+Windows 版 Chrome、ZIP の独立復号、Godot 4.5.1 のヘッドレスで取り込み・ビットマップと
+模擬入力を確認。Ren’Py 8.6.2 は厳格な lint のみ。エディターの画面、実ゲーム、配布用ビルド、
+モバイル、macOS は未検証です。エンジン公式製品ではありません。公開前に実機で確認してください。
+

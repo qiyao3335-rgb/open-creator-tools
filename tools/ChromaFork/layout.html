@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChromaFork / @@MODE@@</title><style>@@CSS@@</style></head>
+<body><main>
+<header><div class="brand"><i></i>ChromaFork <b>@@MODE@@</b></div>
+<div class="controls"><button data-t="lang" id="lang"></button><button data-t="practice" id="practice"></button>@@OPEN@@</div></header>
+<section class="intro"><div><div class="eyebrow">PIXEL ART &nbsp; / &nbsp; GODOT 4.5</div>
+<h1 data-t="title"></h1><p data-t="lead"></p></div><button id="kit" class="gold" data-t="kit"></button></section>
+<div role="status" id="notice" hidden></div>
+<section class="stats">
+<article><span data-t="base"></span><strong id="base"></strong></article>
+<article><span data-t="split"></span><strong id="split"></strong></article>
+<article><span data-t="slots"></span><strong id="slots"></strong></article>
+<article><span data-t="wrong"></span><strong id="lost"></strong></article>
+</section>
+<section class="layout">
+<article class="stage">
+<div class="toolbar"><div class="modes" id="modes"><button id="exact" data-t="exact"></button><button id="naive" data-t="naive"></button><button id="diff" data-t="diff"></button><button id="solo" data-t="solo"></button></div>
+<div class="controls"><button id="bg" data-t="bg"></button><span class="mono" id="dims"></span><select id="zoom" aria-label="Zoom"><option value="0" data-t="fit"></option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option></select></div></div>
+<div id="view"><canvas id="art"></canvas></div>
+<div class="explain"><strong id="where"></strong><span id="tip"></span></div>
+<div class="toolbar"><h2 data-t="rows"></h2><div class="controls rowops"><button id="commitRow" data-t="commitRow"></button><button id="promote" data-t="promote"></button></div></div>
+<div id="list"></div>
+</article>
+<article class="inspector">
+<div class="toolbar tools"><h2 data-t="edit"></h2><div class="controls"><button id="undo" data-t="undo"></button><button id="redo" data-t="redo"></button></div></div>
+<div class="editline"><input type="color" aria-label="RGB" id="color"><div><div id="hexbox"><input id="rgb" aria-label="Hex RGB" class="mono" autocomplete="off" spellcheck="false" maxlength="10"><button id="hexGo" data-t="useRGB"></button></div><div id="info"></div></div><button data-t="discard" id="discard"></button></div>
+<div class="linecut"><button id="divide" data-t="divide"></button><span class="mono" id="pos"></span></div>
+<p class="guide" id="how"></p>
+<div class="controls" id="outputs"><button data-t="sheet" id="sheet"></button><button data-t="mask" id="mask"></button></div>
+<div class="toolbar"><h2 data-t="matrix"></h2><select id="filter" aria-label="Filter"><option value="all" data-t="all"></option><option value="split" data-t="only"></option><option value="small" data-t="small"></option></select></div>
+<div id="grid"></div>
+</article>
+</section>
+<section class="walk"><div><h2 id="walkTitle"></h2><p id="walkText"></p></div><button id="beak" data-t="beak"></button></section>
+<details><summary data-t="help"></summary><p data-t="helptext"></p></details>
+<footer><span>LUOJIN &nbsp; / &nbsp; 1.1</span><span data-t="footer"></span></footer>
+</main>
+<dialog id="sep">
+ <div class="toolbar top"><div><h2 data-t="divide"></h2><span class="mono" id="stats"></span></div><button aria-label="Close" id="close">×</button></div>
+ <div class="toolbar">
+  <div id="ops" class="controls"><button id="island" data-t="island"></button><button id="twins" data-t="twins"></button><button id="include" data-t="include"></button><button id="exclude" data-t="exclude"></button></div>
+  <select id="mag" aria-label="Zoom"><option value="0" data-t="fit"></option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option><option value="32">32×</option></select>
+ </div>
+ <div id="padView"><div id="mount"><canvas id="patch"></canvas><i id="rubber" hidden></i></div></div>
+ <div class="toolbar legend"><span data-t="keep"></span><span data-t="marked"></span><span id="readXY" class="mono"></span></div>
+ <div class="routine"><p id="method"></p><strong id="partStatus" role="status"></strong></div>
+ <div class="toolbar actions"><div class="controls"><button id="reset" data-t="reset"></button><button id="inverse" data-t="inverse"></button></div><button id="apply" class="gold" data-t="apply"></button></div>
+</dialog><script>@@SOURCE@@</script></body></html>

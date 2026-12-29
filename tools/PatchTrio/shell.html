@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:">
+<title>PatchTrio · %%ED%% 1.1</title>
+<style>%%STYLE%%</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <div class="brand bar"><svg aria-hidden="true" viewBox="0 0 50 50"><path d="M2 15L16 7V34L2 42Z" fill="#87c9ff"/><path d="M18 7L32 15V42L18 34Z" fill="white"/><path d="M34 15L48 7V34L34 42Z" fill="#c3fc82"/><path d="M23 17l4 2v12l-4-2Z" fill="#244bcd"/></svg>PatchTrio<span>%%ED%%</span></div>
+ <span class="product" data-t="product"></span>
+ <div class="bar actions"><button class="subtle" id="help" data-t="help"></button><button class="subtle" id="lang">日本語</button><button class="ghost" id="sample" data-t="sample"></button>%%OPEN%%</div>
+</div></header>
+<main class="wrap">
+ <div class="bar lineOne"><div class="bar"><span id="mode"></span><h1 id="subtitle"></h1></div><div class="bar checks"><button id="audit"></button><button id="coverage"></button></div></div>
+ <section id="sources"></section>
+ <section id="hint" class="bar"><span id="practice"></span><span id="lead"></span><div class="bar actions" id="steps"><button id="lesson1">Brass.mat</button><button id="lesson2">Switch.controller</button></div></section>
+ <div id="msg" hidden role="status"></div>
+ <section id="mainGrid">
+  <section class="list panel">
+   <div class="bar tabs" id="tabs"></div>
+   <div class="bar filters"><input id="query" type="search" autocomplete="off"><select id="type" aria-label="Result type"></select><button id="clear" data-t="clear"></button></div>
+   <div class="labels line"><span data-t="asset"></span><span data-t="finding"></span><span data-t="flags"></span></div>
+   <div id="list"></div>
+   <div class="bar page"><span id="showing"></span><div class="bar actions"><button id="back">‹</button><button id="more">›</button></div></div>
+  </section>
+  <section class="panel inspector">
+   <div id="overview"></div>
+   <div id="detailTabs" class="bar"></div>
+   <div id="detail"></div>
+   <div id="pick"></div>
+  </section>
+ </section>
+ <section class="bar panel exports">
+  <div><h2 id="totals"></h2><p id="caveat"></p></div>
+  <div class="bar actions"><button id="edited" data-t="selectEdits"></button><button id="basket"></button><button id="brief" data-t="brief"></button><button id="save" class="primary" data-t="privateReport"></button></div>
+ </section>
+ <footer class="bar"><span data-t="footer"></span><span>PATCHTRIO / 1.1</span></footer>
+</main>
+<dialog id="popup"><h2 id="head"></h2><div id="copy"></div><div class="bar right"><button id="no" data-t="cancel"></button><button id="yes" class="primary"></button></div></dialog>
+<dialog id="busy"><h2 id="status"></h2><progress></progress><p id="progress"></p><button id="abort" data-t="cancel"></button></dialog>
+%%DIALOG%%
+<script>%%JS%%</script>
+</body></html>
+

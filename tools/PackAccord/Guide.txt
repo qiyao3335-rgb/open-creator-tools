@@ -1,0 +1,73 @@
+PackAccord 1.1   /   luojin   /   English + 日本語
+
+OPEN
+Extract the folder. Open the HTML in a current desktop Chrome browser. No install, network connection, account or engine is needed. All choices live in this tab until you close or reload it. Change language in the top bar. English ZIP reports include private names and paths.
+
+TRY THE DEMO
+The four practice packs are tiny synthetic text fixtures. Their path names illustrate a project. They are not playable assets. P1 Core is first. P2 Harbor adds a map, P3 Kana provides translated text and P4 Tidefix changes the menu again.
+1. Look at ui/menu.txt. Now is P4. It is pinned to P3. maps/pier.dat is pinned to P4.
+2. Select Changes. The suggested P1 → P2 → P4 → P3 switches three providers. Check db/prices.json and ui/hint.txt before accepting those two extra changes.
+3. Export ZIP before Apply order to keep both orders. Apply only changes the preview. Select Practice to restart or change exercise.
+4. In Conflicting pins, P3 and P4 would each need to load last for a different file. Clear either preference. In Restore a file, compare the bell before and after a removal record. A Keep pack can supply it again once it is absent.
+
+COMPARE ORDERS IN 1.1
+5. Choose Practice → Save the bell. In the current order Core supplies old/bell.txt. Moving Tidefix to the end fixes the menu and removes the bell. Select Newly missing. Try Fewest disappearances. Three swaps keep the bell available from Harbor. If the original provider matters, pin it too. In this example the two requests then conflict.
+6. In One more swap choose Fewest other changes. The second swap preserves every unpinned provider. In Equal moves, different impact, two orders each need two swaps. One changes four other paths, the other zero. The default now favors the second.
+7. Between orders shows the paths whose provider differs across the three cards. Select any such row to compare providers. Pin current result requests its exact current provider, including absence where supported. Newly missing lists only unpinned paths that currently exist and would disappear. A pin asking for absence is intentional and still appears in Changes.
+8. Applying a suggestion changes this tab only. Use Undo apply before editing a pin, a pack mode or the order. Reloading or opening another set clears this undo. Export before applying to keep the comparison.
+
+OPEN YOUR PACKS IN PRO
+Select Open packs. Choose all 2–8 .pck files together. Use only files you have permission to inspect. Check the displayed order, since a picker can sort the files. The first card starts from an empty directory. Use the arrows to move a different pack to first. The solver keeps the first card fixed. P numbers are IDs for this session, not priorities.
+Replace gives the later pack the path (replace_files=true). Keep existing leaves an earlier file in place (replace_files=false). Removal entries clear a path even in Keep mode. A later pack can add that path again. An easy-to-miss difference in case or Unicode spelling can create two paths. Similar uses NFC and lowercase as a hint only. The actual comparison is exact.
+Select a row. Choose the final provider in the inspector, or Absent for a path with a removal record. Up to 10 pins. Each change checks every add-on permutation, at most 5,040. The three priorities all require every pin. When your order already works, no reordering is necessary.
+• Fewest swaps minimizes adjacent swaps, then other changes, then newly missing paths.
+• Fewest other changes minimizes changes to unpinned providers, then new losses, then swaps.
+• Fewest disappearances minimizes newly missing unpinned paths, then other changes, then swaps. It may still lose paths if no order can keep them all.
+Each change is counted by path, even when file bytes might be identical. New losses count toward other changes. Equal scores use the current enumeration order. Use the left and right tied-order buttons when present to compare equally ranked choices. If no order works, inspect the highlighted minimum conflict. More than one such group may exist. No order is applied automatically.
+Use the search field to search all paths. Tabs clear search. One tick identifies a final provider. Out means no provider remains. A dash in Proposed means no solution. Reordering packs does not check code, load order dependencies or byte equality. Moving a pack to first temporarily overrides Keep. If you move it away, its earlier mode returns within this session.
+
+REVIEW AND RECHECK
+Extract the exported ZIP. review.html compares all three priorities and shows up to 80 rows per list. paths.csv includes the entire directory with both operation histories. Its last four columns flag unpinned disappearances and list results for the three priorities in display order. plan.json stores current and proposed orders, the active priority, available comparisons and any selected tied order. Kept in the CSV means a write was skipped and the existing provider stayed. Share only with people allowed to see pack and path names. Treat names as private.
+To repeat a Pro test after rebuilding, open all local packs with the same filenames. Select Reuse plan and choose the extracted plan.json from a previous local-file session. This restores the saved CURRENT order, modes and pins by name. It recomputes all results. The priority is restored. A selected tie is used only if still optimal. Version 1.0 plans use Fewest swaps with the new tie-break. It does not compare versions or file contents. A different name, missing pin source or practice plan leaves the current session unchanged. Plans saved in 1.1 preserve the base pack’s mode when moved later. Version 1.0 plans lack that field, so their base uses Replace when moved later. To use the proposal as your reference, apply it before exporting.
+
+LIMITS
+Standalone unencrypted PCK headers only, Godot 4.0–4.4 format 2 with a file base after the index, and Godot 4.5 format 3. No executables, offset packs, custom formats, sparse bundles, encrypted files or directories, ZIP input or newer versions. 64 GiB per file. 32,000 entries per pack, 60,000 entries combined. Combined directory regions up to 16 MiB. Use distinct filenames up to 150 UTF-16 units and simple relative UTF-8 paths up to 1,024 bytes with padding. One leading res:// is accepted. Duplicate paths in one pack, dot segments, backslashes and unsafe control characters are rejected. Plan input up to 128 KiB.
+The tool only reads a pack header and its directory region. It does not extract, execute or modify packs. A valid directory is not proof the pack loads. It assumes a fresh process, the given packs only, consistent compatible engine versions and successful mounts. It does not interpret .import or .remap, resolve UIDs, parse payloads, compare contents, model loaded resources or test code. Always check the result in your game after a fresh launch.
+Tested in Chrome 159 on Windows. Compared standalone synthetic PCKs against Godot 4.5.1 in 56 fresh processes, including a constructed format 2 fixture. An additional 18 engine processes verified the distinct orders from 35 browser exports. The 8-pack stress export with repeated test content was checked separately by independent enumeration. No other runtime version, commercial DLC or complete game was tested.
+
+─────────────────────────────────
+日本語
+
+ZIP を展開し、PC 版の新しい Chrome で HTML を開きます。インストール、通信、アカウント、Godot 本体は不要です。上部で表示言語を切り替えます。タブを閉じるか再読み込みすると現在の状態は消えます。出力の見出しは英語です。
+
+練習
+練習用パックはパスの例を示すための小さなテキストで、ゲーム用素材ではありません。
+1. 最初の例では ui/menu.txt は現在 P4、希望は P3 です。maps/pier.dat は P4 に指定してあります。
+2. 「変化」で候補 P1 → P2 → P4 → P3 を確認。価格表とヒントの提供元も変わります。
+3. 変更前と変更後の両方を残す場合は「順番を適用」の前に ZIP 出力します。適用しても画面上の順番しか変わりません。「練習」で初期状態に戻せます。
+4. 競合例では P3 と P4 がそれぞれ別のパスで最後に来る必要があります。片方の指定を解除します。ベルの例では、削除された後に「既存を保持」のパックが再度追加できます。
+
+1.1 の比較機能
+5. 「練習」から「ベルを残す」を選択。今は Core が old/bell.txt を提供します。Tidefix を最後にするとメニューの指定を満たせますが、ベルが消えます。「新たな消失」で確認してください。「消えるパスを最少に」を選ぶと 3 回の入れ替えで Harbor のベルが残ります。元の提供元も守りたい場合はそのパスも指定してください。この例では両立できなくなります。
+6. 「あと一度の入れ替え」で「他の変更を最少に」を選ぶと、2 回の入れ替えで指定外の変更が 0 件になります。「同じ回数、異なる影響」では入れ替え 2 回で指定外の変更が 0 件か 4 件になります。初期設定では 0 件の候補を優先します。
+7. 「候補の差」は 3 枚のカードで提供元が異なるパスを表示。「現在の結果を指定」で現在の提供元を保護できます。「新たな消失」は指定外で、現在は存在し、候補で消えるパスだけです。「不在」を希望したパスは「変化」で確認してください。
+8. 適用はこの画面内に限られます。「適用を戻す」は指定・動作・順番の次の編集まで使用できます。再読み込みや別のセットを開くと取り消し履歴は消えます。比較を残すには適用前に出力します。
+
+Pro の操作
+「PCK を開く」で権限のある 2〜8 個を一度に選択。自動で並び替えられる場合があるので、カードの順を確認してください。矢印で先頭を変更できます。先頭は空の状態から読み始め、候補を探す間は固定されます。P 番号はこのセッション内の識別子です。
+「上書き」は replace_files=true、「既存を保持」は false。削除指定は設定に関係なくそのパスを消し、後続のパックで追加し直すことができます。先頭に移動したパックは一時的に保持設定が無効になり、同一セッション内で後ろに移すと元の設定に戻ります。
+パスを選び、右の欄で希望する提供元を最大 10 件指定します。削除指定がある場合は「不在」も選べます。先頭以外の全順序を最大 5,040 通り確認。3 種類の候補はいずれもすべての指定を守ります。現在の順序ですでに一致する場合、並べ替えは不要です。
+・入れ替え最少は、隣接入れ替えの回数、指定外の変更、指定外の消失の順で少ない候補を優先。
+・「他の変更を最少に」では、指定外の変更、指定外の消失、入れ替えの順。
+・「消えるパスを最少に」では、指定外の消失、指定外の変更、入れ替えの順。消失をゼロにできない場合があります。
+変更はパス単位です。中身が同じ場合でも提供元が変われば数えます。消失は変更にも含まれます。同点なら現在の順番から列挙した順で決め、同点の矢印で別の候補を確認できます。両立できない場合は、競合する最少の組を 1 つ示します。ほかにも競合が残る場合があります。
+「類似」は大文字小文字や Unicode 表記を簡易的に比較した目安です。判定そのものは完全一致です。検索は全パスが対象。タブを選ぶと検索を解除します。チェック印は最終提供元、「なし」は提供元なし、候補の「—」は解なしを表します。
+
+出力と再確認
+review.html は 3 候補の比較と各一覧の先頭 80 件までを表示。paths.csv は全件の履歴、指定外の消失、各候補の結果を記録。plan.json には順番、指定、優先条件、同点の選択が入ります。CSV の kept は既存ファイルを残した処理です。パスやファイル名を含むので、共有範囲にご注意ください。
+再ビルド後は同じ名前のパックを開き、「計画を再利用」で以前の Pro 出力から展開した plan.json を選びます。保存時の現在の順番、適用中の設定、指定を名前で復元し、候補を再計算。内容やバージョンの比較はしません。名前の相違、指定元の消失、練習用の計画では元のセッションを保持します。1.1 は先頭のパックを後ろに移したときの動作も記録します。同点の選択は再計算後も最適な場合に使います。1.0 の計画には先頭の追加時設定がないため、移動後は「上書き」となります。優先条件は「入れ替え最少」です。候補を基準にする場合は適用後に出力します。
+
+対応範囲
+単独かつ非暗号化の Godot 4.0〜4.4 形式 v2（目録の後にファイル領域があるもの）と 4.5 形式 v3 の PCK 専用。実行ファイルへの埋め込み、オフセット指定、独自形式、スパース、暗号化、ZIP 入力、新しい形式は非対応。各 64 GiB、各 32,000 件、全体 60,000 件、目録領域合計 16 MiB まで。パック名は重複せず UTF-16 で 150 単位まで。パスは UTF-8 で余白込み 1,024 バイトまで。先頭の res:// は 1 回まで。パック内の重複、ドット区間、バックスラッシュ、制御文字などは拒否します。計画は 128 KiB まで。
+ヘッダーと目録領域のみを読み、パックの展開、実行、変更はしません。読み込み成功を保証しません。空の状態から選んだパックだけを互換エンジンで正常に読み込めると仮定します。.import、.remap、UID、依存関係、キャッシュ、コードや実データの一致は判定しません。必ず実際のゲームを再起動して確認してください。
+Windows の Chrome 159 と Godot 4.5.1 で自作パックを確認。テスト用 v2 を含めて 56 回別プロセスで検証。さらに出力 35 件の順番を 18 回の別プロセスで確認。同一内容を繰り返した 8 パックの出力は別途、全列挙で照合しました。別の実行環境、商用 DLC、ゲーム全体は未検証です。

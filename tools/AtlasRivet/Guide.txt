@@ -1,0 +1,62 @@
+AtlasRivet 1.0   •   English / 日本語
+
+QUICK START
+
+Extract this ZIP. Open the supplied HTML in current desktop Chrome or Edge on Windows. Allow JavaScript and local downloads. No install, network, project access or sign-in. Inputs are read in memory. Reloading, opening another set or resetting the sample discards the session. Save a report first.
+
+Both editions open with a synthetic flying courier. Its repacked sheet uses the same names in the wrong order. Select Accept exact to lock five unique pairs. Review the three exceptions. Frame_02 would appear three old pixels to the left. Frame_04 has new colors. Frame_06 has two identical targets. Click a candidate to pin it, then accept. A green dot means accepted. Purple marks an eligible exact match. Orange requires review. Once all eight pairs are approved, export the ZIP. Practice files are minimal examples for this exercise only. They are not a Unity project.
+
+PRO WORKFLOW
+
+1   Back up your entire project. Obtain the old texture and its original .png.meta from before reslicing, and the current new texture and matching .png.meta from Unity. Retain the exact basename for each pair. A matching filename does not prove the versions are correct. Compare by content. The new pair can have the same GUID as the old one after a reslice. Never put two assets with the same GUID into a project.
+
+2   Use Open files. Select both pairs and all relevant original .anim files. Each clip needs at least one key using the old sheet GUID. Every referenced old sprite ID must be present. Previously cleared or null references cannot be reconstructed. Assets with the same basename in different folders need separate batches. Choose Pairs.json only to reuse a prior review for these exact sheets.
+
+3   Start with the left column. The center compares the old and proposed sprite on the same scale at a shared pivot. Overlay blends the original into the right side. X points right, Y up. Offsets compare centers of visible bounds relative to pivots in old sprite pixels. A changed silhouette may also shift the bounds. AtlasRivet never adjusts position. Correct pivots separately and repeat the comparison if needed.
+
+4   Pick a clip and renderer path below. The strip shows proposed target art. Choose a key to jump, or Play for an approximate looping preview. The first key is held before its timestamp. Null and external keys are placeholders. Other curves, events, transforms, materials, mesh outlines, importer settings and runtime behavior are not simulated. Only paths referencing the old GUID are listed.
+
+5   Candidates use visible pixels, nearby color differences, silhouette, size and weak name/ID hints in a one-to-one assignment. Similarity percentages are rough ranking aids. They do not measure correctness. Every target can be used by at most one old ID. A choice pins that target and rematches all remaining unlocked rows. Release frees it. Undo remembers up to 64 operations.
+
+6   Accept exact approves only unique, nonempty, identical trimmed RGBA matches, ignoring RGB under fully transparent pixels. Pixels Per Unit and the center relative to the pivot must also match. Different mesh, slicing or rendering settings can still change results. Manually inspect all pairs. Keep the report and stop if the target art is unsuitable. There is no automatic approval of repaints or duplicates.
+
+7   Report ZIP is always available with valid inputs. Sprites.csv summarizes the pairs. Keys.csv includes paths and one-based line numbers. IDs are text. For the exact numeric strings use Pairs.json. It includes pending suggestions too. Reopening a plan pins the matching rows, and approval resets. All four sheet files must have the same SHA-256 digests. Reports contain project names and IDs. Treat them as private.
+
+8   Export copies is enabled after approval if any references would change. It writes Clips/<original name>.anim, the reports and Readme.txt. Every loaded clip is copied. Only matching sprite curve pointers and associated pptrCurveMapping entries change. Other sheet references, events, timing, null keys and unrelated data remain as supplied. No project or .meta file is written. Your inputs are not included separately. In practice mode the synthetic inputs appear in Practice/.
+
+9   Unzip outside Assets. In a disposable project copy, ensure the new PNG with the correct GUID and local IDs is already present. Close the editor. Replace only the contents of the matching .anim files at their original paths, preserving the original .anim.meta files. Reopen, inspect warnings and play the clips. Restore from backup if anything looks wrong. Prefabs/controllers, events and other dependencies may still reference the old texture.
+
+10  Before closing AtlasRivet, choose Verify in Pro. Select all extracted or resaved .anim files with their original names. The tool compares supported paths, key counts and times, references, stop times and sample rates against the approved session. Reserialization that rounds times can be flagged. The check does not prove asset availability, binding behavior, event integrity or rendered appearance. Download the verification CSV for individual discrepancies.
+
+COMPATIBILITY
+
+• 8-bit non-interlaced PNG (indexed 1/2/4-bit also supported). No APNG, 16-bit, PSD or atlas pages. Up to 4096 pixels per side and 64 MiB per PNG. No color profile conversion in matching.
+• UTF-8 TextureImporter .png.meta up to 4 MiB, fileFormatVersion 2, Multiple mode, 1–256 unique names with nonzero signed 64-bit internalIDs and integer pixel rectangles. Total slice area up to 16,777,216 pixels. Simple Unity name tables must agree with slice IDs.
+• 1–48 UTF-8 standalone .anim files with distinct simple filenames. Limit 3 MiB each and 12 MiB combined. 20,000 sprite keys total. Standard space-indented uncompressed text AnimationClip v6/v7, zero start, strictly increasing times within each path, duration up to 24 hours. SpriteRenderer m_Sprite object curves only. A nonempty binding list must match the sprite key multiset. Unsupported layouts or inconsistent tables stop the batch. No binary files, embedded FBX clips, UI Image curves or arbitrary YAML.
+• One-to-one matching needs at least as many target slices as distinct used old IDs. Use separate batches for other source sheets. For an error, try one clip, confirm the correct backup and metadata, and inspect the format in a copy. Never edit IDs just to clear a warning.
+• Checked in Chrome with synthetic exercises and public Unity text fixtures paired with artificial replacement pixels. File results independently read with PyYAML and Pillow. No Unity Editor import or playback test. This independent tool is unaffiliated with Unity. Generative AI assisted design, development, testing, sample art and writing. No runtime AI service.
+
+日本語ガイド
+
+ZIP を展開し、Windows のデスクトップ版 Chrome または Edge で HTML を開いてください。JavaScript とダウンロードが必要です。通信・インストール・ログイン不要。再読み込みや別データとの比較で確認内容は消えます。先にレポートを保存してください。エラーの一部と CSV は英語です。
+
+練習
+Demo・Pro ともに飛行サンプルで始まります。同名の絵がすべて入れ替わっています。「一致を承認」で 5 組をまとめ、残りを個別に確認します。Frame_02 は左へ 3 px、Frame_04 は色違い、Frame_06 は同じ絵が 2 枚あります。候補をクリックして固定し、承認します。緑は承認済み、紫は一括承認可能、オレンジは要確認です。全 8 組の承認後にコピーを出力できます。練習データは本ツール用の簡略例です。Unity プロジェクトではありません。
+
+Pro での作業
+1   プロジェクト全体をバックアップします。切り直す前の PNG と元の .png.meta、Unity が取り込んだ新 PNG とその .png.meta を用意します。各 PNG と .meta は同じファイル名の組で指定します。同名でも正しい版とは限りません。旧・新 GUID が同じでも比較できますが、同じ GUID のアセットを同時にプロジェクトに置かないでください。
+2   「ファイルを開く」で 2 組の画像と対象の .anim を選びます。各クリップに旧 GUID のキーが必要です。元の ID が既に失われたキーは復元できません。同名の .anim は別々の回で処理してください。
+3   中央で絵を比較します。十字が共通のピボットです。「重ねる」で右に元画像を重ねます。ずれは透明部分を除いた外接矩形の中心を、旧画像のピクセルで表示します。右と上が正です。形の違いも数値に影響します。位置やピボットの自動補正はありません。
+4   下のメニューでクリップとパスを選びます。各キーの候補をクリックして移動できます。再生は選択したパスのみの簡易ループです。先頭キーの時刻までは先頭の絵を表示します。空や別シートのキーは記号で示します。変形、イベント、メッシュ、マテリアル、取り込み設定などは再現しません。
+5   候補は絵の内容・輪郭・近くの色の差などで推定します。% は類似度の目安です。一対一対応のため、手動で固定すると残りの候補が変わります。他の固定先を使うには元の行で解除します。「戻す」は 64 操作までです。
+6   透明な縁と完全透明部分の RGB を除いて RGBA が一意に一致し、空画像・中心ずれ・PPU 変更がない組だけ一括承認できます。表示や描画条件の違いに注意し、不明な組は承認せずレポートで確認してください。
+7   レポートは Sprites.csv、行番号付き Keys.csv と Pairs.json などです。未承認の候補も記録します。正確な ID は JSON の文字列で確認してください。4 ファイルが同一なら計画を再利用できます。承認はリセットされます。レポートにはプロジェクトの情報が含まれます。
+8   全組承認後、参照の変更があれば Clips/ に .anim のコピーを出力できます。対象キーと対応する pptrCurveMapping の参照のみを書き換えます。空キー・別画像・イベントなどはそのままです。元ファイルや .meta は書き換えません。
+9   Assets の外で展開します。検証用に複製したプロジェクトに新シートが正しい ID で存在することを確認し、エディターを閉じてください。元の .anim.meta を残し、対応する .anim の中身だけを置き換えます。再度開き、警告と再生を確認してください。プレハブなど他の依存関係は対象外です。問題があればバックアップに戻してください。
+10  同じセッションで「照合」を選び、展開したコピーや Unity で再保存した同名の .anim をすべて指定します。パス、キー数と時刻、参照先、サンプルレート、終了時刻を比較します。丸めによる差も検出されます。CSV を保存できます。参照先の実在、描画、イベントや実行時の動作は Unity で確認してください。
+
+対応範囲
+非インターレース 8 bit PNG（インデックスカラーは 1/2/4 bit も対応）。各辺 4096 px、64 MiB まで。APNG・PSD・16 bit 非対応。色プロファイル変換なし。
+各 .png.meta は UTF-8、4 MiB まで。TextureImporter の fileFormatVersion 2、Sprite Mode は Multiple。各 1〜256 枚、合計 16,777,216 画素まで。整数の矩形、重複のない名前と 0 以外の internalID が必要です。使用中の元 ID 数以上の候補が必要です。
+UTF-8 の単独 .anim を 1〜48 個、各 3 MiB、合計 12 MiB・20,000 キーまで。非圧縮テキスト AnimationClip v6/v7、開始 0、24 時間以内。オブジェクト参照カーブは SpriteRenderer の m_Sprite のみ。対応表の不一致や未対応の書式では停止します。バイナリ、FBX 内蔵、UI Image などは非対応です。
+Chrome と合成例、公開された Unity のテキスト例と自作の代替画像を使ったファイル確認まで実施。Unity エディター本体での再取り込み・再生は未検証です。非公式の独立製品です。開発・検証・説明文・サンプル制作に生成 AI を使用。実行時の外部 AI 通信はありません。

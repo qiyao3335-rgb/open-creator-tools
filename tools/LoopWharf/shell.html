@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data: blob:">
+<title>LoopWharf 1.1 · %%ED%%</title>
+<style>%%STYLE%%</style>
+</head>
+<body>
+<header class="row">
+ <div class="brand row"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#28233a"/><g fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 25V18Q8 12 15 12H34L29 7M34 12L29 17" stroke="#84edd3"/><path d="M40 23V30Q40 36 33 36H14L19 41M14 36L19 31" stroke="#ffac77"/><path d="M16 23v3m5-7v10m6-8v6m5-4v2" stroke="#fff"/></g></svg>LoopWharf<span>%%ED%%</span></div>
+ <div class="strap" data-t="strap"></div>
+ <div class="row actions"><button id="help" class="flat" data-t="help"></button><button class="flat" id="lang">日本語</button><button id="practice" data-t="practice"></button>%%PRO%%</div>
+</header>
+<main>
+ <section id="hint" class="row"><strong id="mode"></strong><span id="lead"></span><button id="next"></button></section>
+ <div id="flash" hidden role="status"></div>
+ <div class="work">
+  <aside>
+   <section class="panel pack">
+    <div class="row title"><h2 data-t="pack"></h2><b id="total"></b><button class="flat" id="badFiles" hidden></button></div>
+    <div class="row filter"><input id="search" type="search" autocomplete="off"><select id="filter"><option value="all" data-t="all"></option><option value="check" data-t="attention"></option><option value="changed" data-t="changed"></option><option value="match" data-t="matching"></option><option id="labelFilter" value="labels" data-t="labelFilter" hidden></option></select></div>
+    <div id="tracks"></div>
+   </section>
+   <section class="panel refs">
+    <div class="row"><h2 data-t="refs"></h2><b id="refCount"></b><button id="refList" data-t="review"></button></div>
+    <p id="matchSummary"></p>
+    <label id="include"><input type="checkbox" id="overwrite"><span data-t="include"></span></label>
+    <button class="solid" id="batch"></button>
+    <button id="normalize"></button>
+   </section>
+  </aside>
+  <article class="panel">
+   <div class="row trackTitle">
+    <div><div class="row"><h1 id="name"></h1><b id="state"></b></div><div id="spec"></div></div>
+    <button id="original" data-t="showTags"></button>
+   </div>
+   <div class="row received"><span class="smallcap" data-t="input"></span><code id="fields"></code><span id="reason"></span></div>
+   <div class="row proposal">
+    <div><strong id="suggest"></strong><div id="match"></div></div>
+    <button id="use" data-t="use"></button>
+   </div>
+   <section class="waves">
+    <div class="row controls"><div class="row"><span class="lamp"></span><span data-t="monitor"></span></div><div class="row"><button id="playA" data-t="playA"></button><button id="playB" data-t="playB"></button><button id="stop">■</button></div></div>
+    <div class="graph"><canvas id="scope" aria-label="Loop points and join waveform"></canvas></div>
+    <div class="row scale"><span id="decode"></span><div class="row"><button id="seek" data-t="seek"></button></div><div class="row"><span data-t="window"></span><select id="zoom" aria-label="Join window"><option value="10">±10 ms</option><option value="50" selected>±50 ms</option><option value="200">±200 ms</option></select></div></div>
+   </section>
+   <div class="grid">
+    <div class="num mint"><label for="start" data-t="start"></label><input type="number" id="start" min="0" step="1"><span id="startSec"></span></div>
+    <div class="num peach"><label for="end" data-t="end"></label><input type="number" id="end" min="1" step="1"><span id="endSec"></span></div>
+    <div class="num"><label for="length" data-t="length"></label><input type="number" id="length" min="1" step="1"><span id="lengthSec"></span></div>
+   </div>
+   <div id="rangeWarn" role="status"></div>
+   <div class="row edits">
+    <button id="rescale" data-t="rescale"></button><button id="reset" class="flat" data-t="clear"></button>
+    <div class="row actions"><button id="revert" data-t="discard"></button><button id="stage" class="solid" data-t="stage"></button></div>
+   </div>
+  </article>
+ </div>
+ <section class="row panel export">
+  <div><h2 id="sum"></h2><p id="note" data-t="only"></p><label class="includeLabels"><input type="checkbox" id="withLabels"><span data-t="labelExport"></span><b id="labelCount"></b></label></div>
+  <div class="row actions"><button class="flat" id="undo" data-t="undo"></button><button class="flat" id="redo" data-t="redo"></button><button id="audit" data-t="audit"></button><button class="accent" id="save"></button></div>
+ </section>
+</main>
+<footer class="row"><span data-t="footer"></span><span>VORBIS · 1.1</span></footer>
+<dialog id="pop"><h2 id="heading"></h2><div id="body"></div><div class="row dialogActions"><button id="no" data-t="cancel"></button><button id="yes" class="solid" data-t="ok"></button></div></dialog>
+<dialog id="rateBox"><h2 data-t="rescale"></h2><p data-t="howRate"></p><input id="old" type="number" min="8000" max="192000" step="1" value="44100" aria-label="Previous sample rate"> Hz <p id="rateHint"></p><div class="row dialogActions"><button id="cancelRate" data-t="cancel"></button><button id="takeRate" data-t="fill" class="solid"></button></div></dialog>
+%%INPUTS%%
+<script>%%JS%%</script>
+</body></html>
+

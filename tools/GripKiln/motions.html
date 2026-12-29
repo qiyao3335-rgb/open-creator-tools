@@ -1,0 +1,39 @@
+<dialog id="motionBox" aria-labelledby="motionTitle">
+<div class="row cap"><div><div class="kicker" id="motionCounter"></div><h2 data-k="motionTitle" id="motionTitle"></h2></div>
+<div class="cluster"><button id="tryRanges" data-k="tryRanges"></button>@importTags@<button id="cancelMotion" data-k="cancel"></button><button id="applyMotion" class="prime" data-k="commitMotion"></button></div></div>
+<div class="editGrid">
+<div class="sidebar">
+<div class="row"><h3 data-k="motionList"></h3><button class="plain" id="addMotion" data-k="addMotion"></button></div>
+<div id="motionItems"></div>
+<div id="motionSettings">
+<label><span data-k="motionStart"></span><select id="motionStart"></select></label>
+<label><span data-k="motionFolder"></span><input id="motionFolder" type="text" placeholder="fox_01" autocomplete="off" spellcheck="false"></label>
+<code id="motionPath"></code>
+</div>
+</div>
+<div class="workspace">
+<div class="playfield">
+<div class="rehearse squares">
+<canvas id="actionStage"></canvas>
+<small id="stepLabel"></small>
+</div>
+<div id="motionForm">
+<div class="row"><h3 data-k="rangeOptions"></h3><button class="plain" id="removeMotion" data-k="remove"></button></div>
+<label><span data-k="motionName"></span><input spellcheck="false" id="motionName" type="text" autocomplete="off" placeholder="swing"></label>
+<div class="dimensions"><label><span data-k="firstMotion"></span><input id="motionFrom" type="number" min="1"></label>
+<label><span data-k="lastMotion"></span><input id="motionTo" type="number" min="1"></label></div>
+<label><span data-k="travel"></span><select id="motionDir"><option value="forward" data-k="forward"></option><option value="reverse" data-k="reverse"></option><option value="pingpong" data-k="pingpong"></option><option value="pingpong_reverse" data-k="pingpong_reverse"></option></select></label>
+<label class="flag"><input id="motionLoop" type="checkbox"><span data-k="motionLoop"></span></label>
+</div>
+<div id="motionEmpty"><h2 data-k="actionsEmpty"></h2><p data-k="motionHint"></p><button id="firstRange" data-k="addMotion" class="prime"></button></div>
+</div>
+<div class="row bar">
+<button id="actionPlay"></button><select id="previewGear" aria-label="Preview gear"></select>
+<div id="rangeDetails"></div>
+</div>
+<div id="route"></div>
+</div>
+</div>
+<div id="motionAlert" class="warn" role="alert" hidden></div>
+<div class="row takeFooter"><div class="small" id="motionNotice"></div><b class="pill" id="motionTotal"></b></div>
+</dialog>

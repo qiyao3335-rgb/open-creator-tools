@@ -1,0 +1,19 @@
+<dialog id="projectBox">
+ <h1 data-t="project"></h1>
+ <div id="summary"></div>
+ <section class="task">
+  <h2 data-t="snapshot"></h2>
+  <p data-t="keep"></p>
+  <button class="primary" id="saveDraft" data-t="saveDraft"></button>
+ </section>
+ <section class="task">
+  <h2 data-t="openDraft"></h2>
+  <div class="taskButtons"><label class="chooser"><span id="draftLabel"></span><input type="file" id="draftIn" accept=".mqwork" aria-labelledby="draftLabel"></label><button id="restoreDraft" data-t="restoreDraft"></button></div>
+ </section>
+ <section class="task">
+  <h2 data-t="swapArt"></h2>
+  <p id="swapHint"></p>
+  <div class="taskButtons"><label class="chooser"><span id="artLabel"></span><input type="file" id="artIn" accept=".png" aria-labelledby="artLabel"></label><button id="applyArt" data-t="applyArt"></button></div>
+ </section>
+ <div class="row"><span id="projectStatus" role="status"></span><button id="closeProject" data-t="closeProject"></button></div>
+</dialog>

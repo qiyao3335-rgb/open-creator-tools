@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>AliasRibbon 1.0 · @ED@</title>
+<style>@STYLE@</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#103c39"/><path d="M10 28V14Q10 9 15 9H22" fill="none" stroke="#88e2bc" stroke-width="5" stroke-linecap="round"/><path d="M18 27V17Q18 14 22 14H30" fill="none" stroke="#fff4ce" stroke-width="5" stroke-linecap="round"/><rect x="25" y="20" width="6" height="11" rx="3" fill="#ff986b"/></svg> AliasRibbon <span class="edition">@ED@</span></div>
+<div class="tools"><button id="language" class="quiet"></button><button class="quiet" id="guide"></button><button id="practice"></button><button id="open" class="primary" hidden></button></div>
+</div></header>
+<main class="wrap">
+<div class="bar desk"><div class="intr"><div class="micro"><span class="lamp"></span><span id="mode"></span></div><h1 id="root"></h1><div id="meta"></div></div>
+<div class="tools"><button id="sources"></button><button id="probe"></button><button id="undo"></button><button id="redo"></button></div></div>
+<div id="message" role="status" hidden></div>
+<section class="board">
+<div class="bar current"><div class="title"><h2 id="boardTitle"></h2><span class="slash">/</span><span id="testRatio"></span></div>
+<div class="tools"><div id="legends"></div><button id="prev" aria-label="−12">‹</button><button id="center"></button><button id="next" aria-label="+12">›</button></div></div>
+<div class="pan"><div class="roll"><div id="notes"></div><div id="matrix"></div><div id="keys"></div></div></div>
+<div class="bar caption"><span id="instruction"></span><span id="summary"></span></div>
+</section>
+<div class="split">
+<section class="card editor"><div class="bar"><h2 id="editTitle"></h2><button class="small" id="newcolor"></button></div>
+<div class="fields">
+<label><span id="colorLabel"></span><select id="color"></select></label>
+<label><span id="startLabel"></span><select id="lo"></select></label>
+<label><span id="endLabel"></span><select id="hi"></select></label>
+</div>
+<div class="fields aff"><label><span id="prefLabel"></span><input id="prefix" spellcheck="false" autocomplete="off" maxlength="48" placeholder="—"></label>
+<label><span id="suffLabel"></span><input id="suffix" spellcheck="false" autocomplete="off" maxlength="48" placeholder="—"></label></div>
+<div id="conflict" hidden></div>
+<div class="bar scoreline"><b id="before"></b><strong id="score"></strong></div>
+<div id="meter"><span></span></div>
+<div class="bar short"><label id="choices"></label><button id="allPairs" class="quiet small"></button></div>
+<div id="pick"></div><div id="caution"></div>
+<button id="apply" class="primary"></button>
+</section>
+<section class="card trace"><div class="bar"><div class="title"><h2 id="traceTitle"></h2><span id="cursor"></span></div><div class="tools"><button id="back" class="small" aria-label="−1">‹</button><button id="forth" class="small" aria-label="+1">›</button><button class="small" id="inspect"></button></div></div>
+<div id="filters"></div>
+<div class="bar search"><input type="search" id="query" spellcheck="false"><span id="filterInfo"></span></div>
+<div class="tableScroll"><table><thead><tr><th id="h0"></th><th id="h1"></th><th id="h2"></th><th id="h3"></th></tr></thead><tbody id="list"></tbody></table></div>
+<div id="traceHelp"></div>
+</section></div>
+<footer class="bar"><div><strong id="changeCount"></strong><div id="local"></div></div><div class="tools"><button id="report"></button><button class="primary" id="review"></button></div></footer>
+</main>
+<dialog id="modal"><div class="bar"><h2 id="heading"></h2><button aria-label="Close" id="cancel" class="small">×</button></div><div id="inside"></div><div id="error" role="alert"></div></dialog>
+<script>@JS@</script>
+</body></html>

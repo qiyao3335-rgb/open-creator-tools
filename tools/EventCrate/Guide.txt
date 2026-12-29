@@ -1,0 +1,79 @@
+EventCrate 1.1   /   luojin
+日本語
+
+用途
+RPG ツクール MV 同士、または MZ 同士で、標準コマンド中心のコモンイベントを別の作業用プロジェクトへ移すための補助ツールです。英語・日本語の表示に対応。エディタの代わりにはなりません。別シリーズ間の変換、セーブデータの移行、プロジェクト全体の統合はできません。
+
+無料の練習データ
+ZIP を展開し、Windows のデスクトップ版 Chrome で HTML を開きます。通信・インストールは不要です。練習 01 で E001 を選ぶと E004 と E008 も対象になります。V006～V008 は 3 連番のまま新番号に変わります。V006 の行を選択して操作対象や条件分岐を確認してください。練習 02 は並列処理のスイッチとピクチャ座標の例。03 ではプラグインと再帰を検出し、レポートのみ出力します。架空の練習データは不完全な抜粋です。実際のゲームには使わないでください。
+
+1.1 の練習 04
+移行先の E002 は、まだ存在しない E006 を呼び、V021 と S040 に書き込みます。移行先のマップ M007 には S022 を使う出現条件もあります。番号を追加すると古い処理に影響するおそれがあるため、4 件を表示しレポートのみにします。「周辺の参照」→「移さない側」では M003 の呼び出し、初期値の設定などを確認できます。「起点を表示」は検索を解除して該当する行へ移動するだけです。チェックを入れると再計算します。
+
+任意のマップ検査
+・移行元、移行先それぞれの必須 2 ファイルを選ぶ際、同じ data フォルダの調べたい Map001.json～Map999.json を追加選択できます。MapInfos.json は選択しません。マップだけを後から追加することはできません。選び直すときは必須の組を含めて再選択します。上部のマップ枚数を確認してください。
+・M はマップ番号、EV はその中のイベント番号、P はイベントページです。行番号はデータ内のコマンド順で 1 から数えます。0 はコモンイベントのトリガーまたはマップの出現条件を表します。表示中のページだけに限らず、全ページの有効なスイッチ 1・2、変数条件を検査します。
+・移行先で新番号や追加空欄を参照している箇所が見つかると検証用 ZIP を停止します。元のプログラムでは無視されていた操作が機能し始めることがあるためです。複製で古い参照先を確認し、必要な修正を行ってから同じファイルを読み込み直します。停止を避けるために該当マップだけ外さないでください。
+・移さない側の呼び出しや読み書きは確認用です。イベント・変数・スイッチごとに移す番号と重なる部分だけを表示します。共通の初期化を見逃していないか確認してください。外部のコモンイベントとマップは自動で書き換えません。マップ本体は出力しません。
+・outside.csv は参照位置と重複範囲の一覧です。partial.csv は調査が不完全な行の例で各側先頭 100 件まで。report.json の maps に読み込んだマップ番号、outside.incomplete に未確認行数、chain に最長の直接呼び出し経路が入ります。循環時は経路を空にします。検出がなくても安全の保証にはなりません。
+・周辺の参照では有効なトリガー、117、121、122 の操作先と変数オペランド、111 のスイッチ・変数条件、103・104、表示文と選択肢の固定変数、125～128 の数量、201～203・231・232 の位置、285 の代入先と座標、301 の変数指定などの固定欄を対象にします。移せるコマンドとは範囲が異なります。未選択のファイル、他のデータベース、スクリプト、注釈・プラグイン固有の処理、間接参照や実行条件は別途確認します。
+・マップは各側 50 枚、各 8 MiB、合計 16 MiB、合計 20,000 ページ・80,000 コマンドまで。周辺の一致は両側合計 30,000 件まで。外部の呼び出し元が 1 段あると想定し、選択範囲内の直接呼び出しが 100 イベント以上連なる場合は停止します。呼び出し元が深い場合など、短い経路でも実機でのテストが必要です。
+
+Pro を使う前に
+・編集権限のあるオリジナルプロジェクトでのみ使用。エディタを閉じ、移行先のプロジェクト全体を複製してください。配布ビルド、セーブデータ、運用中の原本に上書きしないでください。
+・各プロジェクトの data フォルダで System.json と CommonEvents.json を Ctrl キーで同時に選択します。01 は移行元、02 は移行先。別のフォルダの 2 ファイルを混ぜないでください。ツールは選んだ組が同じプロジェクトかを証明できません。
+・両方のタイトルとエンジン表示を確認。標準の System.advanced オブジェクトの有無から MZ / MV を推定します。誤判定や独自仕様の場合は使用しないでください。入れ替えや再読み込みで前の選択が消えます。
+・03 で移行元の起点を選択します。コマンド 117 の呼び出し先を自動で含めます。連動行は起点を外すまで対象です。検索とタブは表示だけを絞り込みます。
+・E はコモンイベント、S はスイッチ、V は変数です。空欄を含む移行先の既存枠はそのままに、種類ごとに元番号の昇順で追加します。同名でも既存枠との共有は行いません。範囲操作は間の無名枠まで含め、順序を維持します。S と V は 20 枠単位になるよう末尾に空欄を補います。起点の E 番号自体には呼び出し元がない場合があります。
+・「移行先の同番号」は、古い ID のまま貼り付けた場合に参照される既存の名前です。空欄でも未使用とは限りません。移行先で既存のマップ、スクリプト、プラグインなどが新番号を使っていないかご自身で確認してください。
+・「確認事項」と「素材」を見てください。画像等は手動で追加します。同名の上書きと素材の許諾に注意。メディアの実在、内容、拡張子は検証しません。ピクチャ番号、アイコン、パーティ、所持金、注釈等は移行先の状態で動きます。
+
+検証用 ZIP の使い方
+1. レポートとデータの全体を別の場所に展開。ZIP は非公開で保管。両 JSON には元からある設定、プラグイン情報、台詞等も含まれます。
+2. エディタを閉じ、読み込み後に変更されていない移行先のテスト用複製に限り、candidate/data 内の 2 ファイルを一緒に差し替えます。移行元のマップや既存の呼び出し元は更新されません。新しい起点 ID を必要なマップ等から呼び出してください。変数の初期値やスイッチの開始条件も組み直してください。
+3. ニューゲームでテスト。自動実行・並列処理の開始と停止、分岐、範囲操作、素材、画面や音声の効果を確認します。実行ループやフリーズの有無は判定しません。
+4. original/data は読み込み時点の移行先の 2 ファイルそのものです。後の編集を保管してから、必要ならこの 2 個を一緒に戻します。プロジェクト全体のバックアップは別に必要です。
+5. 停止項目があるとレポートだけ出せます。候補番号は未確定です。id-map.csv は番号、references.csv は使用行（0 はトリガー）、media.csv は拡張子なしの素材パス。CSV の特定記号で始まる文字列には先頭にアポストロフィを付けます。正確な値は report.json にあります。失敗時の参照・素材一覧は部分的です。
+
+対応範囲（コマンド番号）
+0、101、102、103、105、108、111（スイッチ・変数条件のみ）、112、113、115、117～119、121、122（定数・変数・乱数のみ）、125、221、222、230～233、235、241～246、249～251、261、401～405、408、411～413 の標準的な形式。文章・選択肢・名前欄では固定番号の \V[n] を移します。コメントとラベルはそのままです。自動実行・並列処理は有効なトリガースイッチの番号を変更して維持します。スクリプト、プラグインコマンド、ゲームデータ指定、アクター参照、間接変数、マップ移動、未対応コマンド、循環した呼び出し等はデータの出力を停止します。全コマンドの構文やプラグインの解釈を保証しません。
+
+上限
+UTF-8、各ファイル入出力 8 MiB、全コモンイベント合計 100,000 コマンド。移行対象は最大 500 イベント、30,000 コマンド、参照箇所 60,000 件、範囲展開後 300,000 件。複雑すぎる JSON は拒否。出力の番号上限は E が MV 2,000 / MZ 9,999、S と V は各 5,000（本ツールの制限）。エディタのバージョンとプロジェクト側の制限も確認してください。
+
+English
+
+EventCrate appends a selected set of common events and their called events to a copy of another project's data. Same-family only, MV to MV or MZ to MZ. Open the extracted HTML in desktop Chrome on Windows. Practice 01 includes two calls and a three-variable range. Practice 02 illustrates a parallel trigger. Practice 03 blocks the data ZIP. Never install the fictional practice files.
+
+Version 1.1 and practice 04
+Target E002 calls a missing E006 and writes V021 and S040. M007 also uses S022 to show an event page. Appending the new IDs could make these four references active, including a write to a blank padding slot. The exercise blocks the data ZIP. Open Links and choose Left behind to find callers including M003 and possible initialization steps. Find entry clears the filter and focuses the source checkbox without selecting it. Selecting it recalculates the plan.
+
+Optional maps and Links
+When choosing the required pair on either side, optionally include Map001.json through Map999.json from that same data folder. Exclude MapInfos.json. Reselect the entire group, including the required pair, to change maps. Check both map counts. Zero means no maps were checked on that side. Maps are never modified or included in the ZIP.
+
+M is the map ID, EV the local event ID and P the page number. Commands count from 1 in raw list order. Line 0 marks an active common event trigger or a page condition. The scan covers both enabled switch conditions and the enabled variable condition on every supplied map event page, regardless of which page would currently run.
+
+Target risks hold the data ZIP when a recognized outside reference points into newly allocated IDs or their blank padding. Old commands that did nothing could start working. Read-only overlaps are flagged too. Review and repair the stale references on a separate copy of the target, then reload all the same files. Do not omit a flagged map to bypass the check.
+
+Left behind lists static calls and reads or writes in non-imported source common events and supplied source maps. Ranges are clipped to the IDs being moved. Check shared initial values and entry calls. No outside caller is rewritten. See outside.csv for positions and overlaps. See partial.csv for up to the first 100 partially scanned locations on each side. In report.json, maps lists supplied map IDs, outside.incomplete gives partial counts and chain lists one longest direct path in the import, empty on a cycle.
+
+Links inspects fixed fields in active triggers, 117 calls, switch and variable writes (121, 122) and variable operands, switch and variable tests (111), inputs (103, 104), literal variable escapes in displayed messages, speakers and choices, variable amounts (125–128), locations and pictures (201–203, 231, 232), location results and coordinates (285) and troop variables (301). This inspection list is separate from import support. No guarantee of complete coverage. Review other files, databases, comments, scripts, plugins, dynamic IDs and runtime logic manually.
+
+Optional maps per side are limited to 50 files of at most 8 MiB each, 16 MiB combined, 20,000 pages and 80,000 commands. Up to 30,000 matching outside intervals in total. The tool reserves a frame for an external caller and blocks paths of 100 or more consecutive common events in the import. A deeper external stack may fail sooner. Test from the real entry point.
+
+Pro
+Close your editor and back up the entire destination. Use authorized editable projects only. Select System.json and CommonEvents.json together from the source data folder, then select the same pair from the destination. Never mix files from different folders. Verify both titles and engine badges. Detection uses the standard System.advanced object for MZ. Do not continue if it is wrong.
+
+Pick the entry events. Calls via 117 bring dependencies along. Search and tabs filter the display only. E = event, S = switch, V = variable. Existing slots, including blank ones, remain reserved. The same-ID column shows what an unmodified copy could point at. New IDs follow each destination list, ordered by old ID. Overlapping ranges retain all intermediate slots. Switch and variable lists receive empty padding to finish 20-slot pages. Equal names never create a binding. New entries do not carry save data or initial values. Check references beyond the fixed fields described in Links, including plugins and scripts.
+
+Export to a separate folder and keep it private. Test only on a duplicate of the unchanged destination with the editor closed. Replace both files from candidate/data together. Bring across the required media manually and confirm rights and name collisions. Connect the new event IDs to callers and set up initialization yourself. Start a new game. Check autorun and parallel start and stop conditions, branches, resources, effects and loops. No runtime simulation or automatic freeze detection. original/data restores only the two loaded destination files. Keep later edits separately. No automatic writing to either project.
+
+Read id-map.csv, references.csv (line 0 = trigger), media.csv (paths without extensions) and report.json. Some CSV cells receive a leading apostrophe. JSON retains exact labels. Reports can reveal project and media names. On a block, suggested IDs are provisional, the inventory may be incomplete and there are no project files in the report.
+
+Standard command forms supported
+0, 101–103, 105, 108, 111 (switch and variable tests only), 112, 113, 115, 117–119, 121, 122 (constant, variable or random operands), 125, 221, 222, 230–233, 235, 241–246, 249–251, 261, 401–405, 408, 411–413. Literal \V[n] in displayed text, choices and name boxes is remapped. Comments and labels remain literal. Review picture slots, icons, party, money and global effects. Scripts, plugin commands, game data operands, indirect IDs, actor references, transfers, unknown commands and recursive calls can block export. No validation of arbitrary project syntax or plugin behavior.
+
+UTF-8, up to 8 MiB per input and output JSON. Up to 100,000 commands per project. Up to 500 included events, 30,000 included commands, 60,000 reference sites and 300,000 expanded references. Complex JSON may be refused. Tool ceilings for appended IDs are 2,000 MV or 9,999 MZ events and 5,000 switches or variables per table. Check the limits of your installed editor.
+
+Tested with artificial fixtures. No commercial editor import or full game playtest. No RPG Maker engine, game content or media is distributed.
+自作テストデータで検証。市販エディタへの導入とゲーム全体のプレイテストは未実施。エンジン、ゲーム素材、音声は同梱していません。

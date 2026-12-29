@@ -1,0 +1,9 @@
+<dialog id="choose">
+ <h2 data-l="Use one script for both sets|同じ字幕で 2 組を比較"></h2>
+ <p data-l="Choose the final external script. Embedded tracks are not compared. For each set select one MKV / MKS, or one or more loose static TTF / OTF / TTC / OTC files.|納品用の外部字幕を選択します。動画内の字幕トラックは照合しません。各組には MKV・MKS 1 本、または静的な TTF・OTF・TTC・OTC を 1 件以上指定できます。"></p>
+ <label><b data-l="Script · UTF-8 ASS|字幕 · UTF-8 ASS"></b><input id="scriptIn" type="file" accept=".ass"></label>
+ <label><b data-l="A · Reference|A · 制作用"></b><input id="aIn" type="file" accept=".mkv,.mks,.ttf,.otf,.ttc,.otc" multiple></label>
+ <label><b data-l="B · Delivery|B · 納品用"></b><input id="bIn" type="file" accept=".mkv,.mks,.ttf,.otf,.ttc,.otc" multiple></label>
+ <p id="problem" role="status" hidden></p>
+ <div class="flex"><button id="cancel" data-l="Cancel|キャンセル"></button><button class="main" id="run" data-l="Compare|照合する"></button></div>
+</dialog>

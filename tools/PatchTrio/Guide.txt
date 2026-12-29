@@ -1,0 +1,70 @@
+PatchTrio 1.1   /   luojin
+Before a Unity package update   ·   日本語は下にあります
+
+UNZIP FIRST
+Open the included HTML file in a current desktop Chrome window. Choose 日本語 for the Japanese UI. The app works from the extracted folder without installation or an internet connection. Both editions open the same practice session. Pro adds Compare files. No sign-in, telemetry, autosave or writing to your project. Downloads go to your browser's chosen location. Save any work before reloading, closing, or switching inputs.
+
+A TWO-MINUTE REHEARSAL
+1. Open Brass.mat. The same file has a grey finish in the previous package, brass locally, and blue in the update. The two changes compete. Compare the sample fields, then open Used by to trace a path back to Studio.unity.
+2. Open Grid.png. The local .meta changed while the distributor changed the image. Keep both changes in mind when you decide what to do. Both changed can mean changes to different parts of the pair.
+3. Open Switch.controller. The incoming path is occupied by a different local GUID. Check Evidence and the actual paths before deciding which copy to retain.
+4. Mark Brass.mat and Grid.png individually at the foot of their detail panels. Choose Private report. Then choose Local copy and Download private ZIP. Open the second ZIP outside the project. Expect LOCAL/Assets/Lumen/Brass.mat, Grid.png, their two .meta files and inventory.json. These are synthetic practice records for comparison only. Do not import them in Unity.
+
+REFERENCE CHECK   /   1.1
+Open Check references above the sources. The practice case contains one unmatched ID in Cabinet.prefab. IDs are counted once per target. Source counts are distinct files, even if a value occurs several times. The check looks for GUID text pointing to missing local IDs (unmatched), multiple local owners (ambiguous) or an incomplete local pair (orphan). Folder-only metadata is counted separately. References outside either package are included. External packages, built-in resources and skipped files can explain a missing match. Verify in Unity before acting. Select Find in comparison to open a package entry. With no Assets input or reference scan off, counts show a dash. The scan never follows a second hop through a duplicate ID.
+Private report adds reference-check.csv when scanning is enabled. It lists up to 5,000 distinct IDs, with one example path each. Previous-only targets appear first. Check the truncated column and evidence.json for totals. The full report contains private paths, names, hashes and GUIDs. An unrun scan uses null for directTextReferences.
+Choose Counts only to preview and download just counts.html and counts.csv. This uses all rows, including filtered-out rows. No names, paths, hashes, IDs, marked selections or asset contents are included. Totals can still indicate project scale. Check before sharing. A blank count in CSV means unavailable. Review flags can overlap other totals.
+
+YOUR PROJECT   /   PRO
+Save all work, close the editor and make a separate full project backup first. For the trial import, use a disposable copy. Work only with packages and local data you are entitled to use. Prefer local, fully downloaded files. Do not change the folder while comparing.
+• Compare files → select the exact previous .unitypackage you started from, the project's Assets folder itself, and the incoming .unitypackage. Chrome may call folder selection an upload. The app reads in the tab and makes no network requests. Disable reference scanning if you only need the file comparison. Choose Compare now.
+• Without the previous package you can spot differences between the update and your files but cannot attribute them. Without Assets, compare two releases only. Local copies and reference scanning require Assets.
+• Start with Scan details, then Review. Search by path or GUID. Review, Local edits and Both changed overlap. Disabled filters have no results. One row represents one file GUID present in either package. The app does not list all unrelated project files. A moved file can still match by GUID. Another ID can occupy its old or new path. A missing local file, a missing sidecar and an item absent from the next release mean different things. Unity may keep files left out of a release.
+• Evidence gives the full SHA-256 values. The file and .meta are compared separately. A changed digest proves a byte difference only. Saving, reserialization and a different Unity version can cause differences. An identical pair still depends on the rest of the project. Use the inspector in a test copy to decide.
+• Mark local edits selects eligible changed local pairs across the comparison, including rows outside your filter. It skips identity warnings. Check the list before accepting. You can mark a specific available local pair manually even on an ambiguous row. Paths are deduplicated. No package contents are extracted from either release.
+• Private report saves ALL rows, including filtered-out rows. Open review.html for a printable list. In a copy of review.csv, use the first column to track your decisions. reference-sample.csv contains example paths. evidence.json includes digest values, input names, scan counts, relative paths, GUIDs and marks. A mark does not prove that a copy was saved. The report contains no original files. Keep it private.
+• Local copy is a separate private ZIP with marked LOCAL files and matching .meta, rechecked during export. If a read fails or the file differs, reselect inputs and compare again. The list of allowed extensions is below. Keep this ZIP secure. Check inventory.json and open the ZIP outside Assets. It omits parent folder metadata, dependencies, settings and unsaved changes. It cannot restore a whole project. Never overwrite live Assets with the contents or mix files with unrelated .meta files. Resolve conflicts manually in a copy, then test scenes, prefabs, materials and animations before adopting the update.
+
+SCOPE
+• Common gzip/tar .unitypackage files with GUID folders and pathname, asset, asset.meta and optional preview.png records. UTF-8 paths under Assets/ only. Package folder records do not get a comparison row. No UPM, Packages/, ProjectSettings/, symlinks, extended tar headers or duplicate, unsafe or unsupported paths. Paths are matched case-insensitively after Unicode NFC normalization. Case, folder metadata and importer behavior may require manual review.
+• Per package up to 512 MiB compressed, 1.5 GiB expanded, 160 MiB per member, 2 MiB per .meta, 12,000 GUID groups, 80,000 tar records. Local Assets up to 120,000 files with at least one .meta. Local .meta up to 2 MiB each and 256 MiB combined. Compared local file contents up to 160 MiB each and 1.5 GiB combined. Memory in your browser can impose lower limits.
+• Property hints show at most 8 simple unique differences per side of the file/metadata pair for supported short text. Up to 96 KiB per item and 18 MiB of text per input. There is no full YAML interpretation or material rendering. Colors in the table are numeric swatches.
+• Used by looks for literal GUIDs in supported local text serializations such as .unity, .prefab, .asset, .mat, .controller and .anim. Up to 8 MiB per file, 192 MiB scanned text, 8,000 IDs per file and 240,000 links. The sample goes up to 3 hops and 12 paths per row. Binary data, scripts and dynamically loaded references are outside its scope. Zero matches cannot rule out use. Check skipped items.
+• Private ZIP maximum 2,048 file pairs and 256 MiB combined. A readable matching .meta is required. Scripts and other unsupported types are report-only. The extension list is below.
+mat prefab unity anim controller overridecontroller mask asset playable terrainlayer spriteatlas guiskin rendertexture preset fbx obj blend png jpg jpeg tga psd tif tiff exr hdr bmp wav ogg aiff mp3 cubemap phys icns
+• Tested in desktop Chrome on Windows with synthetic projects and two pairs of publicly released packages read as files. No live Unity import, VRChat upload or end-to-end restore was tested. No install, automatic merge, deletion, script execution from packages or project repair is performed. See ../LICENSE.
+
+日本語   /   Unity パッケージ更新前の確認
+
+1.1 の新機能
+「参照を確認」では、練習データの Cabinet.prefab から参照された ID のうち 1 件が手元に見つかりません。対応なし、同一 ID の複数の候補、ペア不備を参照先 ID 単位で集計します。参照元は同じファイル内で繰り返し登場しても 1 件です。フォルダーのみのメタデータは別に数えます。重複 ID の先の経路は推測しません。比較対象なら「比較結果を表示」で該当行に移れます。組み込みデータや外部パッケージ、検索範囲外の参照もあるため、Unity で確認してください。
+「詳細レポート」には参照検索時のみ reference-check.csv が追加されます。旧版のみの参照先を優先して最大 5,000 ID と各 1 件の参照元の例を収録します。truncated 列と evidence.json で省略の有無を確認できます。未検索時は件数を横線、JSON の directTextReferences を null で示します。詳細レポートにはパス、名前、GUID、ハッシュが含まれます。非公開で保管してください。
+「件数のみ」で全行の集計を確認し、counts.html と counts.csv だけを出力できます。ファイル名、パス、ID、ハッシュ、選択内容、素材は含みません。集計から規模が分かる場合があります。共有前に確認してください。CSV の空欄は未取得です。集計の項目には重複があります。
+
+起動
+ZIP を展開し、同梱の HTML を PC 版の新しい Chrome で開きます。右上の「日本語」で切り替えます。インストールや通信は不要です。両版とも練習画面から始まり、Pro には「ファイルを比較」があります。プロジェクトへの書き込みや自動保存はありません。保存先はブラウザの設定に従います。再読み込み、終了、対象切り替えの前に必要な結果を保存してください。
+
+まずは付属データで練習
+1. Brass.mat を選びます。旧版の灰色が、手元では真ちゅう色、新版では青に変わっています。値を比べ、「参照元」から Studio.unity までたどれます。
+2. Grid.png は手元で .meta、新版で画像本体が変わった例です。双方で変更と出ても、変更箇所が異なる場合があります。
+3. Switch.controller は同一パスに別の GUID がある例です。「照合値」で手元の候補を確かめます。
+4. Brass.mat と Grid.png をそれぞれ詳細欄の下で選び、「詳細レポート」を押します。続けて「個別退避」から「個人用 ZIP を保存」を押します。別の ZIP に LOCAL/Assets/Lumen/ 以下の 2 ファイルと各 .meta、一覧の inventory.json があることを確認します。練習用の架空データは照合専用です。Unity に取り込まないでください。
+
+ご自身のデータ   /   Pro
+作業を保存してエディタを閉じ、プロジェクト全体を別にバックアップします。更新の試行には使い捨てのコピーをご用意ください。利用権のあるデータをローカルにダウンロードし、比較中は変更しないでください。
+・「ファイルを比較」で、以前取り込んだ旧版の .unitypackage、手元の Assets フォルダそのもの、新版の .unitypackage を指定し、「比較する」を押します。Chrome の選択画面に「アップロード」と出ても外部には送信しません。参照元の検索はオフにできます。
+・旧版がない場合は手元と新版の違いだけを確認でき、変更した側は特定できません。Assets がない場合は旧版と新版だけを比較できます。参照元の検索と個別退避には Assets が必要です。
+・「調査範囲」を確認して「要確認」から見ます。パスや GUID で検索できます。絞り込みの件数には重なりがあります。行は旧版または新版にあるファイルの GUID 単位です。無関係な手元の全ファイルを一覧にする機能はありません。移動後も GUID が同じことや、同じ場所に別の ID があることがあります。手元のファイル欠落、.meta 欠落、新版に未収録という違いに注意します。新版にない項目が削除されるとは限りません。
+・「照合値」で本体と .meta の SHA-256 を個別に確認できます。差はバイト列の違いです。Unity の自動再保存やバージョン差でも変わります。一致しても動作の保証はありません。
+・「手元の差を選択」は絞り込み外を含む全件から、旧版との差がある退避可能なペアを選びます。対応に疑いがあるものは除外します。確定前に一覧を見てください。候補が複数でも詳細欄で個別に指定できます。同じパスは一度だけ保存します。配布パッケージの素材は取り出しません。
+・レポートは絞り込み外も含む全行です。review.html は印刷用です。review.csv のコピーの先頭列に確認結果を書き込めます。reference-sample.csv には参照経路の例、evidence.json には照合値、入力名、集計、相対パス、GUID、選択状態が入ります。選択印は退避完了を示しません。素材本体は含みませんが、レポートは非公開で管理してください。
+・「個別退避」では選択した手元の本体と .meta を再照合し、別の個人用 ZIP に保存します。読み込み失敗や差し替えの場合は再度選び直して比較します。プロジェクト外で展開し、inventory.json と照合してください。親フォルダの .meta、依存先一式、設定、未保存の変更は含みません。全体の復元には使えません。本番の Assets を直接上書きしたり、別素材と .meta を混ぜたりしないでください。コピー上で手動で調整し、シーンやプレハブ、マテリアル、動作を確かめてから採用してください。
+
+仕様と制限
+・一般的な gzip/tar 形式の .unitypackage に対応します。GUID ごとの pathname、asset、asset.meta と任意の preview.png を想定します。Assets/ 以下の UTF-8 パスに限ります。フォルダ自体は比較行に含めません。UPM、Packages/、ProjectSettings/、リンク、拡張 tar ヘッダ、重複や非対応のパスは対象外です。照合は NFC 正規化後、大文字と小文字を区別しません。
+・各パッケージは圧縮時 512 MiB、展開時 1.5 GiB、1 項目 160 MiB、.meta は 2 MiB、GUID 1.2 万件、tar レコード 8 万件までです。手元は .meta を含む 12 万ファイルまでです。手元の .meta は個別 2 MiB、計 256 MiB、照合対象の本体は個別 160 MiB、計 1.5 GiB までです。メモリにより上限未満でも処理できないことがあります。
+・属性の表示は短いテキストから本体と .meta それぞれ最大 8 個の一意な単純値の違いを抜粋します。1 件 96 KiB、各入力計 18 MiB までです。YAML 全体の解釈や描画は行いません。色見本は数値から作ります。
+・参照元は手元の .unity、.prefab、.asset、.mat、.controller、.anim などの対応テキスト内で GUID を探します。1 件 8 MiB、計 192 MiB、各 8,000 ID、計 24 万リンク、経路例は 1 行につき最大 3 段・12 経路です。バイナリ、コード、動的な読み込みは対象外です。0 件でも未使用とは断定できません。調査範囲と除外数を確認してください。
+・個人用 ZIP は 2,048 ペア、合計 256 MiB までです。本体と対応する .meta が必要です。拡張子一覧は上の英語欄にあります。スクリプトなどの対象外ファイルはレポートのみです。
+・Windows の PC 版 Chrome で模擬プロジェクトと公開パッケージ 2 組を使って検証しました。Unity 本体への取り込み、VRChat へのアップロード、復元の実機検証はありません。自動導入、統合、削除、修復、パッケージ内コードの実行は行いません。利用条件は ../LICENSE を参照してください。
+

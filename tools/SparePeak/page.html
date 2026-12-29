@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; media-src blob:; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>SparePeak 1.1 · @edition@</title><style>@style@</style></head>
+<body><div id="studio">
+<header><div class="wrap row">
+<div class="brand"><span class="logo"><i></i><i></i><i></i><i></i><i></i></span>SparePeak <b>@edition@ 1.1</b></div>
+<div class="group"><button id="lang"></button><button id="guide" data-k="guide"></button><button id="example" data-k="demo"></button>@open@</div>
+</div></header>
+<main class="wrap">
+<section class="hero row"><div><div class="eyebrow" id="source"></div>
+<h1 data-k="title"></h1><p id="about"></p><p id="names" class="small" hidden></p></div>
+<div class="meters"><div><strong id="hits">—</strong><span data-k="windows"></span></div><div><strong id="accepted">—</strong><span data-k="enabled"></span></div><div><strong id="blocked">—</strong><span data-k="locked"></span></div></div></section>
+<section class="timeline panel"><div class="row"><h2 data-k="strip"></h2><span class="small" id="timelineHelp"></span></div>
+<div class="track"><canvas id="overview" aria-label="Main track"></canvas><div id="blips"></div></div>
+<div class="ruler" id="ruler"></div></section>
+<div class="desk">
+<section class="panel bank">
+<div class="row"><h2 data-k="bank"></h2><select id="filter" aria-label="Window filter"><option value="all" data-k="all"></option><option value="ok" data-k="ok"></option><option value="no" data-k="locked"></option></select></div>
+<div id="events"></div>
+<div class="bulk"><button id="enable" data-k="enable"></button><button id="bypass" data-k="bypass"></button></div>
+</section>
+<section class="panel scope">
+<div class="row"><h2 id="which"></h2><div class="group"><button id="diffView" aria-pressed="false" data-k="showDelta"></button><button id="zoom" data-k="zoom"></button><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div></div>
+<div class="display" id="display">
+<canvas id="plot" aria-label="Wave comparison"></canvas>
+<div class="legend origin"><i></i><span data-k="original"></span></div><div class="legend result"><i></i><span id="lower"></span></div>
+<div id="needle"></div></div>
+<div class="row playtime"><span id="left"></span><span id="playtime"></span><span id="right"></span></div>
+<div class="transport">
+<button id="dry" disabled data-k="dry"></button><button id="aux" disabled data-k="aux"></button><button class="strong" id="wet" disabled data-k="wet"></button>
+<button id="delta" disabled data-k="hearDelta"></button><button id="stop" aria-label="Stop">■</button><label><input type="checkbox" id="loop"><span data-k="loop"></span></label></div>
+<p id="monitor" class="small"></p>
+</section>
+<section class="panel detail">
+<div class="row"><h2 data-k="decision"></h2><span id="verdict"></span></div>
+<p id="advice"></p>
+<div class="modeBar"><select id="patchMode" aria-label="Patch method"><option value="peaks" data-k="methodPeaks"></option><option value="fade" data-k="methodFade"></option></select></div>
+<div class="coverage" id="coverage" hidden><div class="row"><b id="changedCount"></b><span id="keptCount"></span></div><div class="coverageTrack"><i id="share"></i></div></div>
+<dl id="stats"></dl>
+<button class="toggle" id="toggle"></button>
+</section>
+</div>
+<section class="deliver panel"><div><h2 data-k="out"></h2><p id="summary" class="small"></p><p id="headroom"></p></div><div class="group"><select id="format" aria-label="Export format"><option value="pcm24" data-k="pcm"></option><option value="float32" data-k="float"></option><option value="delta" data-k="deltaFile"></option><option value="log" data-k="log"></option></select><button id="save" class="prime" data-k="save"></button></div></section>
+<footer class="row"><p id="bound"></p>@restore@</footer>
+</main></div>
+<div id="message" hidden role="status"></div>
+<dialog id="help"><h2 data-k="guide"></h2><div id="notes"></div><form method="dialog"><button data-k="close"></button></form></dialog>
+<dialog id="working"><h2 id="task"></h2><progress max="1" id="progress"></progress><div class="row"><span id="pc"></span><button data-k="cancel" id="abort"></button></div></dialog>
+<dialog id="reset"><h2 data-k="replace"></h2><p data-k="unsaved"></p><form method="dialog" class="group"><button value="no" data-k="cancel"></button><button value="yes" class="prime" data-k="replace"></button></form></dialog>
+@inputs@
+<script>@script@</script></body></html>

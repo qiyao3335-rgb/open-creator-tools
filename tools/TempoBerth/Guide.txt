@@ -1,0 +1,88 @@
+Source checkout · Run python build.py TempoBerth at the repository root.
+Open tools/TempoBerth/release/TempoBerth-Pro.html or the Demo HTML. Older ZIP labels refer to the standalone distribution.
+
+TempoBerth 1.1   /   luojin                         English • 日本語
+
+A different tempo can move a cue off the frame it belongs to. Keep the elapsed times of the cue tracks and let selected performance tracks follow the new grid. This file converter does not play MIDI, control devices, edit a DAW project, detect beats or stretch audio.
+
+FIRST TRIAL
+1. Extract the ZIP to a folder. Open the HTML in a current desktop Chrome browser. No server or account needed. Switch English / 日本語 in the header.
+2. Look at Door opens. The source is 120 quarter notes per minute, with the cue at quarter 4, or 2.000 seconds. The reference slows to 60 after quarter 2. With unchanged beats the door opens at 3.000 seconds.
+3. Picture hits uses Keep time. The tool puts this cue back at 2.000 seconds, now quarter 3. This example writes 960 PPQ, so tick 1920 at the original 480 PPQ becomes tick 2880. A larger tick number need not mean a later time.
+4. Set Picture hits to Keep beats to see the difference. Restore Keep time. Select another event, or filter the list before using Show largest slip to find the largest absolute change from source time if the beat positions were left alone. This search only covers the current filter. The two peak statistics above it cover all time-locked rows.
+5. Export MIDI + audit. The practice ZIP also provides input.mid and, in map mode, reference.mid so you can repeat the check. These are deliberately silent examples of cues and controls. Never route unknown messages to live hardware.
+
+OWN FILES / PRO
+Open the source .mid, then open a second .mid containing the desired tempo events, or choose Fixed BPM. You can also select a reference first. The two files share tick zero. On leaving practice, sample files are cleared. A second local source keeps any local reference already loaded and resets all track locks to time. Review them before export. Reset example clears current work. Files are processed in this tab. Nothing is saved between sessions.
+
+• Keep time follows the original elapsed time of each message, including note ends, lyrics and controller changes. Keep beats preserves quarter-note positions, so elapsed times can change. One clock per track. A type 0 file has one track even if it uses several channels. Split tracks in your DAW first for finer control. Tracks with overlapping channel numbers move together, including indirect links. This rule also applies across different MIDI ports.
+• Source meter and key signatures always remain at their original quarter positions. The reference supplies only its tempo events. Its notes, names, signatures and markers do not transfer. Compare tempo changes lists positions counted in quarter notes from zero. Crossed-out rows are beyond the output end. No bar matching, count-in alignment, pickup handling or SMPTE sync is inferred.
+• Explicit BPM is measured in quarter notes per minute, even in compound meter. Fixed BPM accepts 4–999 with up to three decimals. MIDI stores integer microseconds per quarter. Check the effective tempo. A missing initial tempo defaults to 120 BPM. A reference with no tempo messages is refused. Ramps are used as the discrete tempo messages actually present.
+• The tool integrates the source tempo steps with integer arithmetic, then finds the nearest tick on the new map. Ties round forward. Auto first uses multiples of the source PPQ compatible with active tempo positions. When the common grid exceeds the MIDI maximum, it can use the exact grid required by the active tempos and beat anchors. It raises PPQ when needed to avoid merging distinct time-locked positions or exceeding the selected time error. It stops if no tested resolution fits. A large or incompatible PPQ can be refused. Some readers reduce resolution on import. The software does not detect existing unmatched notes or compensate for synth latency.
+• End of Track is mapped according to the track switch, extended to contain its events. Track one also covers the project end. The first track receives the replacement tempo map through the project end. Identical redundant tempos at one tick are folded. A conductor track on Keep beats may leave a longer tail. Check the end in your DAW.
+
+CHECK A HANDOFF   /   NEW IN 1.1
+
+• Try the built-in example first. Under Check after import, simulate 96 PPQ. One lighting message (source tick 4313) arrives 3.125 ms early. Choose Show largest risk. A fourth lane and the last table column show the simulated arrival. Switch to 960 PPQ to see the difference. Skip tempo map uses a constant 120 BPM. This approximates possible transfers, with no connection to a DAW. The PPQ tests round each absolute tick once, ties forward, with the last tempo winning at a shared tick.
+• Write PPQ sets the actual output resolution. PPQ means ticks per quarter note. Auto leaves it blank. Type a whole number 1–32767 to insist on a specific value. Beat events, beat-locked ends, meter, key and the active tempo map must fit that grid exactly. Time-locked events must remain distinct where their source times differ, within tolerance. A failed check stops that MIDI export. Try Auto. The simulation in section 04 never changes your output.
+• Pro accepts a real round trip. Export the converted MIDI and import it into an empty project, keeping the embedded tempo. Export in the same track layout, without a lead-in, bounce or quantization. In section 04 open the MIDI you got back. For a previously saved file, load it as Source → As source → Open returned MIDI. As source takes its tempo from the source, including the 120 BPM default, and resets Write PPQ to Auto. It can also check the 1.0 practice export. If you start with an old export, this test uses its timestamps as the baseline. It cannot recover earlier settings.
+• Only channel messages and text 01, lyrics, markers and cues are compared. Track order, the order of those messages and their bytes matter. A different track count skips the whole comparison. If any message changes, that entire track is skipped, even for a change between note off and note on with zero velocity. Repeated identical events are paired by order, never by musical inference. Names, ports, track tails, meter, key and device settings are outside this comparison. A check cannot identify swapped identical tracks, prove musical equivalence or measure latency.
+• The aim on a time-locked row is its original elapsed time. The aim on a beat-locked row is its written time. Positive means late. Flags cover deviations above the selected tolerance, changes of a locked beat, and messages now sharing one tick that previously occupied distinct ticks. A tempo change or skipped track also needs attention, even if the timing flag count is zero. Review flags shows all flagged messages. The risk button goes to the largest absolute deviation among them, or the largest checked difference when none is flagged.
+• Report only saves roundtrip.csv (event times in milliseconds, differences and flags), roundtrip-tracks.csv (counts and exclusions) and roundtrip.txt (settings). This ZIP excludes MIDI, filenames, track names and text payloads. The full export includes the same report and the converted MIDI, never the returned file. Neither simulation nor comparison repairs or modifies a file. Review any report before sharing. Changing a conversion option or opening a different file clears the check. If the check file is unreadable, the conversion may still be exported without it.
+
+READ THE RESULT
+retimed.mid      New standard MIDI file. Original files are never overwritten by the page.
+events.csv       One row per source event except tempo and track ends. Musical message data bytes are decimal. Input, hypothetical unchanged beats, actual output and change are in milliseconds. Track numbers start at 1 and times start at 0.
+tracks.csv       Lock choices, track ends, moved counts and maximum absolute changes. Original and new ticks have separate PPQ values in Readme.txt.
+tempos.csv       Effective source and written tempo points, including the initial default if needed.
+Readme.txt       Timing settings and maximum time-lock error. CSV files omit user text and track names. The MIDI still contains the source text, names and metadata. Check before sharing.
+
+Open a new empty project. Import at the start WITH the resulting tempo map. Disable automatic quantization and check a cue near the beginning, a cue after a tempo change and the end. Compare against the CSV. If your software ignores tempo messages, adjusts timing or has a PPQ limit, check the imported file independently. Keep the original project.
+
+LIMITS AND VERIFICATION
+Standard MIDI 0 / 1, PPQ 1–32767. Up to 5 MiB, 128 tracks and 80,000 events per file, including output. Four-byte delta limit and total ticks up to 2,147,483,647. Tempo events must be in track one. Accepted metadata includes sequence number, text types 01–09, channel prefix, port, end, tempo, meter and key. UTF-8 preview may misread other text encodings. Original text bytes are retained. Running status must follow a channel message. No type 2, SMPTE division or offsets, SysEx, sequencer-specific messages, unknown metadata, conflicting tempos at one tick, malformed or nonstandard chunks. Export a plain MIDI copy from the originating program. Some error details and event names are in English.
+
+Tested in desktop Chrome 159 on Windows with synthetic files. Independent MIDI checks used Mido 1.3.3, DryWetMIDI 8.0.3 and a separate rational time calculation. A controlled edit put Door opens 12 ticks late at 960 PPQ and 60 BPM. The check identified this 12.5 ms difference on one of 33 messages. No commercial DAW import, hardware, mobile or live sync test. No claim of frame-accurate playback. AI assisted implementation, graphics, tests and documentation.
+
+──────────────────────────────────────────
+TempoBerth 1.1   /   使い方
+
+映像の合図を元の時刻に残し、別のトラックだけを新しい拍に追従させる MIDI 変換ツールです。MIDI の再生、機器操作、DAW プロジェクトの編集、拍の推定、音声の伸縮は行いません。
+
+体験版で試す
+1. ZIP を展開して HTML をパソコンの Chrome で開きます。画面上部で日本語に切り替えられます。
+2. 「Door opens」は元の 120 BPM では 2 秒の位置です。参照例では四分音符 2 個分の後に 60 BPM まで減速するため、同じ拍を保つと 3 秒になります。
+3. 「Picture hits」を秒固定にすると、四分音符 3 個分の位置に移り、2 秒に戻ります。作例では元の 480 PPQ から 960 PPQ に変わるため、元の 1920 tick は 2880 tick になります。
+4. 拍固定に切り替えて比較し、秒固定に戻します。イベントを選ぶと時刻を図で確認できます。「最大ずれを表示」は絞り込み中の一覧から、拍を保った場合に時刻の変化が最大となる行を選びます。上部の最大ずれ・最大誤差は秒固定の行全体が対象です。
+5. 「MIDI と検証表を保存」を押します。作例の ZIP には元データ input.mid と、マップ利用時は reference.mid も入ります。合図と制御信号だけの無音例です。不明な信号を実機に送信しないでください。
+
+Pro で自分のファイルを変換する
+変換元 MIDI と参照 MIDI を開きます。参照の代わりに固定 BPM も選べます。両方の先頭が同じ時点になります。自分のファイルを開くと作例は解除されます。別の変換元を読み込んだときは自分で指定した参照が残り、トラックは全て秒固定に戻ります。保存前に設定を確認してください。作例に戻すと作業状態が消えます。ファイルは端末内で処理し、終了後は状態を保存しません。
+
+・秒固定は音の開始と終了、歌詞、制御信号などを元の経過時間に近づけます。拍固定は四分音符単位の位置を保つので、時刻が変わります。形式 0 は 1 トラックです。細かく分けたい場合は先に DAW でトラックを分けてください。同じチャンネルのあるトラックは、別ポートや間接的な重複も含めて連動します。
+・拍子と調号は常に元の拍に残ります。参照 MIDI から採用するのはテンポのみです。マップ比較の位置は先頭から四分音符を単位に数えます。取り消し線は出力終端より後です。小節、弱起、カウント、SMPTE の自動調整はありません。
+・固定 BPM は四分音符基準で 4～999、小数 3 桁までです。MIDI が持つ四分音符当たりの整数マイクロ秒に丸めます。最初のテンポ指定までの既定値は 120 BPM です。テンポ指定のない参照は使えません。連続的な変化もファイルに記録された階段状の指定として扱います。
+・元の時間を整数で計算し、最も近い tick に移します。等距離なら後ろの tick になります。自動では必要なテンポ位置を表せる元 PPQ の倍数を優先し、共通の解像度が上限を超える場合は必要な拍位置とテンポ位置の組み合わせを使います。異なる秒固定位置の合流や許容誤差超過を避けます。試した解像度で収まらない場合は出力を停止します。DAW 側で解像度が下がる場合があります。既存のノート切れ、音源の遅延は補正しません。
+・トラックの終端は固定方法に応じて移し、必要なら最後のイベントまで延長します。先頭トラックは全体の終端まで確保します。同じ位置の同じテンポは一つにまとめ、曲末より後の参照テンポは採用しません。先頭トラックが拍固定の場合は末尾に余白が残ることがあります。
+
+1.1 の新機能　別のソフトとの受け渡し
+
+・作例の「読み込みを試算」で 96 PPQ を選び、「要確認の最大差へ」を押します。元の 4313 tick にある照明の信号が 3.125 ms 早まり、図の 4 段目と一覧の右端に現れます。960 PPQ との違いも確認できます。テンポ無視は 120 BPM 固定、PPQ 変更は絶対位置ごとに四捨五入し、同じ tick では最後のテンポを採用する試算です。実際の DAW とは異なる場合があります。
+・PPQ は四分音符 1 個あたりの tick 数です。出力欄が空なら自動、1～32767 の整数を入れるとその値で書き出します。拍固定のイベントと終端、拍子、調号、必要なテンポの位置を正確に表せない場合や、秒固定の位置が合流または許容誤差を超える場合は出力を止めます。Auto で戻せます。04 の試算は出力 PPQ を変えません。
+・Pro は再出力したファイルを照合できます。変換結果を空のプロジェクトの先頭にテンポごと読み込み、トラック構成を保ち、クオンタイズや前置きを加えずに再出力します。「再出力 MIDI を開く」で照合してください。保存済みの MIDI 同士を比べる場合は変換元に以前のファイルを開き、「元のまま」を選んでから再出力ファイルを開きます。「元のまま」は出力 PPQ を自動に戻し、元のテンポ（指定がなければ 120 BPM）を使います。1.0 の出力もその時刻を基準に比較できます。以前の設定を復元する機能はありません。
+・照合対象はチャンネルメッセージ、テキスト 01、歌詞、マーカー、キューです。トラック数が違うと全体を照合しません。対象イベントの数、順序、内容が異なるトラックは除外します。ノートオフとベロシティ 0 のノートオンも区別します。同じ内容は出現順で比べます。同じ内容のトラックの入れ替えや音楽的な一致は判断できません。トラック名、ポート、終端、拍子、調号、機器の設定や遅延は照合しません。
+・目標は秒固定なら元時刻、拍固定なら変換後の時刻です。正の差は遅れです。許容誤差超過、拍固定の位置変化、異なる出力位置の合流に印を付けます。テンポの相違や照合対象外の表示もご確認ください。「要確認の最大差へ」で警告のある行のうち最大の差に移動します。警告がなければ照合した全件から選びます。
+・「照合表のみ保存」は時刻と差の roundtrip.csv、照合状態の roundtrip-tracks.csv、条件の roundtrip.txt のみを保存します。MIDI、ファイル名、トラック名、テキストの内容は含みません。通常の出力には変換結果の MIDI と照合表が入り、読み戻した MIDI 自体は入りません。照合で自動補正は行いません。設定やファイルを変更すると照合結果は消えます。照合用ファイルを読み込めない場合は変換結果だけ保存できます。
+
+出力 ZIP
+retimed.mid は変換後のファイルです。元ファイルは変更しません。
+events.csv にテンポと終端を除く各イベントの時刻をミリ秒で記録します。トラック番号は 1 から、時刻は 0 から始まります。
+tracks.csv は各トラックの設定、終端、補正数と最大変化量です。変換前後の tick はそれぞれの PPQ で解釈します。
+tempos.csv は変換前後のテンポ一覧です。Readme.txt に設定と秒固定の最大誤差が入ります。CSV に元の文字列は入れませんが、MIDI 内には残るため共有前にご確認ください。
+
+新規プロジェクトの先頭に、出力したテンポ情報ごと読み込みます。自動クオンタイズを切り、冒頭、テンポ変更後の合図、終端を照合してください。読み込み側でテンポが無視されたり PPQ が変わったりする場合があります。元データは保管してください。
+
+対応範囲と検証
+標準 MIDI 形式 0・1、PPQ 1～32767。入出力各 5 MiB、128 トラック、8 万イベントまで。デルタは最大 4 バイト、合計 tick は 2,147,483,647 以下。テンポは先頭トラックのみ。シーケンス番号、文字情報 01～09、チャンネル指定、ポート、終端、テンポ、拍子、調号に対応します。UTF-8 以外の文字が正しく表示できない場合も元のバイト列は保ちます。ランニングステータスはチャンネルメッセージの後のみ。形式 2、SMPTE、SysEx、シーケンサー固有データ、未対応メタ情報、同じ位置の異なるテンポ、破損ファイル等は非対応です。必要に応じて標準 MIDI のコピーを用意してください。エラー詳細と一部の項目名は英語です。
+
+Windows の Chrome 159 と合成テストデータで動作確認し、Mido 1.3.3、DryWetMIDI 8.0.3 と別計算で検証しました。960 PPQ、60 BPM の区間で意図的に扉の合図を 12 tick 遅らせ、33 件中 1 件に 12.5 ms の遅れを確認しました。市販 DAW、実機、スマホ、本番同期は未検証です。再生時のフレーム精度は保証しません。開発、画像、検証、説明文の作成に AI を使用しています。

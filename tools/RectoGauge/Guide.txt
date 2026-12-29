@@ -1,0 +1,133 @@
+Source checkout · Run python build.py RectoGauge at the repository root.
+Open tools/RectoGauge/release/RectoGauge-Pro.html or the Demo HTML. Older ZIP labels refer to the standalone distribution.
+
+RectoGauge 1.1   /   luojin
+日本語は下にあります
+
+Use this when ready-made card or flashcard sheets print slightly out of register. Pro can put whole pages into pairs and adjust the backs while preserving the sheet size and orientation. Cards within each page must already be placed for your chosen flip. It cannot reorder individual cards, add bleed, correct a different rotation for each card or stop random feed variation.
+
+01   Try it
+Extract the ZIP. Open RectoGauge-Demo.html or RectoGauge-Pro.html in desktop Chrome on Windows. Choose English or 日本語. No upload or setup is required. Keep vendor/ThirdParty.txt with the software.
+
+Start with Slanted back. Five targets show the current sheet. Orange points are measured back positions as seen through the front. Mint points show the estimate after correction. The number under each target is the original distance from center in mm. The diagram magnifies offsets and is not a print preview. Change to Feed varies. The correction is held because repeat sheets disagree. Try Uniform shift for a printer that only needs a nudge.
+
+Demo can print calibration and verification sheets, use your manual measurements, save reports and export the synthetic four-page card deck. Pro also opens your saved measurement profiles and personal print PDFs. Neither version sends the file to a printer automatically.
+
+02   Calibrate on paper
+Choose A4 or US Letter in portrait. Set long-edge or short-edge flip to match your driver. Use Calibration PDF. Print both pages on the same sheet at actual size, no fit, automatic rotation or borderless expansion. Keep paper tray, feed, alignment and paper stock identical for the tests and job.
+
+The grid goes on the face side. The dot page goes through the same paper path as the backs. For normal front-back pairs print page 1 then 2. If the back is printed first on odd pages, print both the calibration and verification files in reverse page order, 2 then 1. For separate back files, manually feed both test sheets exactly as you will feed the job. A profile is specific to that process. Never switch this sequence after measuring without making a new profile.
+
+Check the 100 mm scale with a ruler. Hold the printed grid toward you with A at top left, with light behind the sheet. The large dark dot must be in FLIP OK. If it is near WRONG FLIP, fix the duplex setting and print again. Stop if the scale is wrong, the paper is too opaque, the dot is outside its grid or you cannot see the marks clearly.
+
+03   Enter readings
+Choose Start measuring or My measurements. For A through E read the centers of the small back dots through the grid. One small square equals 0.5 mm. X is positive to the right and Y is positive down the page. Enter where each dot landed. Do not reverse the signs. Two little squares left and one down means X = −1, Y = +0.5. Enter 0 for centered axes. Each coordinate must be between −5 and +5 mm.
+
+Select a target letter or click a dial for a larger grid. Click on the grid to set both coordinates or use arrow keys in 0.1 mm steps. Escape or All points returns to the overview. The computer display is illustrative. Your measurement accuracy depends on the printed grid and your reading.
+
+Use + Sheet for fresh prints of the same uncorrected calibration PDF. Record one to five sheets. We recommend three. Repeated entries from one physical sheet do not measure feed variation. Switching workspaces, size or flip can replace your readings. Save data ZIP before leaving. Nothing is stored on a server.
+
+04   Decide whether to print
+The four corners A through D determine the transformation. Shift only corrects the average offset. Tilt & scale uses an affine transformation which may also alter skew, rotation and size. Auto favors a shift if its worst validation error is within 0.1 mm of the affine result, unless only the latter meets tolerance. Affine correction is limited for unusually large scale or skew. Point E is never fitted.
+
+Before and After show worst distances across all five points and sheets. After is an estimate using the full fit. Validation leaves one complete sheet out, estimates the correction from the others and predicts the omitted sheet, repeated in turn. The center check is the worst prediction at E. Feed spread is the largest distance between readings at the same point across sheets. With one sheet the estimate cannot test repeatability. These are model predictions and not guaranteed bounds.
+
+Enter a tolerance in mm from 0.15 to 2. The tool holds output for incomplete readings, implausible corrections, no meaningful improvement or excessive validation error. Check the reported worst sheet and point first. Offset varies from page to page on some printers. Try another paper/feed setup and repeat the raw test. Consider wider borders or a folded layout if the variation persists.
+
+Measure the minimum clear inset on ALL edges of every back design, including crop marks and bleed. Enter the smallest value as Art inset (0–45 mm). Printer margin is the largest unprintable edge of your device (0–20 mm). The tool evaluates the entered rectangle and does not detect the ink itself. Defaults are examples only. If the margin check fails, increase actual whitespace in the source. Content pushed off the printable area can be clipped. Full-bleed jobs are unsuitable.
+
+05   Verify, then export
+Print Verify PDF with the original settings. Check that the RG code printed on the sheet matches the one above Enter proof readings. It identifies the correction, paper and order. It cannot identify your printer or prove a sheet was measured. Read the five residual dots and enter them in the proof dialog. This optional check replaces the previous proof and never alters the baseline. Never use residual readings as a fresh calibration.
+
+Outside tolerance blocks personal output. Tightening or loosening the tolerance rechecks the actual recorded numbers. If the computed correction or print order is different, the old check stays in the report as stale and output waits for a new verification sheet. Return to the original correction to see its check again. Switching paper or flip starts over after confirmation. Save a data ZIP before leaving. Print a fresh calibration if the physical feed path changes. Confirm a different order for existing measurements only if you actually measured with that order.
+
+Save data ZIP contains RectoGauge.json, readings.csv and Readme.txt. A recorded check adds Proof-readings.csv and stays in the JSON. In Pro, load the extracted JSON from personal measurements. A 1.0 profile has no stored verification. Retest it. A 1.1 profile requires version 1.1 and does not contain the artwork, source names, range choices or input layout. Example profiles cannot be used for your documents. The Sample ZIP always corrects even pages of the four-page built-in deck. Use Start over to begin a separate calibration.
+
+05a   Pair whole sheets in Pro
+
+Select My measurements or load your profile. Choose the output order first. For normal duplex leave Even backs. For Odd backs, print the calibration and verification PDFs in reverse page order (dot page first) and the job in its output order. For an existing file containing only backs use Every page. Select trusted original PDFs you have permission to modify. Choose the source layout in step 04.
+
+• In print order keeps the input sequence. Complete pairs are required unless the PDF contains only backs.
+• Fronts, then backs splits one file into two equal halves. Example F1 F2 B1 B2 becomes F1 B1 F2 B2. Select Reverse back list if the back stack is B2 B1.
+• Repeat final back uses all earlier pages as fronts. A1 A2 A3 becomes A1 A3 A2 A3.
+• Pick pages in one PDF uses two lists. For a cover, three fronts and three reversed backs enter 2-4 and 7-5. To repeat one back, list only its single page number. Never list a page on both sides.
+• Two PDFs takes A for fronts and B for backs. Choose A first. Changing A clears B. Leave a list blank for all pages in that file. Select one shared back or one back per front. Lists and reverse apply to whole pages. Changing layouts resets the lists.
+
+Use physical page numbers from 1, not printed page labels. Separate entries with commas and use a hyphen for a range. No duplicates. The map uses A and B for source files. Each cell shows the original number and whether it will be printed on the front or back. Output lists the resulting PDF pages. Check the omitted pages before export. No mirrored art or imposition is created.
+
+05b   Try a sheet, then export
+
+Click a numbered sheet in the map or type a sheet number. One sheet PDF exports the selected pair at the exact same correction as the full job. A backs-only trial is just that page. Test it with the matching front. It contains your art, not the dot grid. Use Verify PDF for dot readings. Measurement requirements and print checks also apply to single-sheet export. The tool is intended for a measured, repeatable offset. If correction is on hold it does not act as a general merger.
+
+Corrected ZIP includes Corrected.pdf, Verify.pdf, pages.csv, Sheet-map.txt, measurements, profile and report. PDF matrices use points from the bottom left. Whole marked pages move, including any crop marks. Fronts receive no geometric change. Output is rewritten. Assembly and sheet trials copy pages into a new document and can discard document-level information. Existing-order output may retain source metadata. Review everything before sharing. Always keep originals and test one actual pair before printing a batch. Never correct an already corrected PDF. 1.1 detects its own marks and a specific 1.0 wrapper pattern. Other writers can remove them. If warned, start from the original.
+
+06   Limits
+Flat print PDFs only. Portrait A4 or US Letter at the selected size on all input pages, standard units, zero page origin, matching MediaBox and CropBox, no rotation. Up to 120 pages and 40 MiB across the inputs together. Up to 120 output pages (60 duplex sheets). Check that the bound edges and card positions already match. Blank pages with missing content streams may be omitted explicitly. Other incompatible features anywhere in a file can cause rejection. Annotations, links, forms, actions, layers, tagged documents, signatures, attachments, encryption and complex structures are unsupported. Documents with OutputIntents cannot be reassembled or extracted as trials. Large files may time out. Use a trusted flat print copy. Do not rely on the app to remove private data.
+
+Chrome on Windows was tested with generated PDF files, simulated printer offsets, an independent PDF parser and rendered samples. No physical duplex printer, stock or driver was tested. English labels on the print targets and CSV files. AI assisted development, tests, text, graphics and translation. See ../LICENSE and vendor/ThirdParty.txt.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+日本語
+
+面付け済みの PDF を両面印刷するとき、裏面が少しずれる場合に使います。Pro はページ単位で表裏を組み合わせ、裏のページ全体を補正します。ページ内の個々のカードの並べ替え、鏡像化、塗り足し作成、給紙のばらつきの解消はできません。とじ方向に合った配置の原稿をご用意ください。
+
+01   無料の作例
+ZIP を展開し、Windows の PC 版 Chrome で RectoGauge-Demo.html または RectoGauge-Pro.html を開きます。日本語ボタンで言語を切り替えます。インストールやアップロードは不要です。
+
+「傾きあり」を選び、橙の測定値と緑の補正後予測を見比べます。各点の下の数字は中心からの補正前の距離です。図はずれを拡大した模式図です。「給紙が不安定」では用紙ごとにずれ方が異なり出力を保留します。「平行ずれ」では全体を平行移動します。
+
+Demo は実際の測定値の手入力、測定・確認用 PDF、記録の保存、付属の幾何学模様の作例 PDF の補正が可能です。Pro はご自身の PDF と保存済み測定データも読み込めます。どちらも自動印刷は行いません。
+
+02   測定用紙
+用紙を縦向きの A4 または US Letter に設定し、プリンターと同じ長辺とじ・短辺とじを選択します。測定用 PDF の 2 ページを 1 枚に両面印刷します。実際のサイズ（100%）にし、用紙に合わせる機能、自動回転、フチなし拡大は切ってください。トレイ、向き、位置、用紙、給紙方法は本番と同じにします。
+
+格子のページが表、点のページが裏です。偶数ページが裏面なら 1 → 2 の順です。奇数ページに裏を先に印刷する場合は、測定用と確認用の両方を 2 → 1 の逆順で印刷します。裏面専用の別ファイルなら手差しの順や向きも再現します。印刷順を変えた場合は必ず測り直してください。
+
+定規で 100 mm の目盛りを確認。表の A を左上にして光に透かし、大きな黒い点が FLIP OK に入ることを確認します。WRONG FLIP 側ならとじ方向を見直します。目盛りが違う、用紙が厚く透けない、小さな点が格子の外にあるなど、読み取れない場合は使えません。
+
+03   ずれを入力
+「測定を開始」または「自分の測定値」を選びます。A～E それぞれの格子で裏の小さな点の中心を読みます。小さい 1 マスは 0.5 mm。右が X の正、下が Y の正です。点が左へ 2 マス、下へ 1 マスなら X は −1、Y は ＋0.5。符号を逆にせず、中心なら 0 を入力します。各軸の範囲は ±5 mm です。
+
+英字や図を押すと拡大できます。格子を押すと両軸をまとめて入力でき、矢印キーで 0.1 mm ずつ移動できます。全体図ボタンまたは Esc キーで戻ります。画面の刻み幅は実際の測定精度を保証しません。
+
+同じ未補正の測定用 PDF を複数枚印刷し、追加ボタンで 1～5 枚分を入力できます。3 枚を推奨します。同じ紙の値を繰り返し入力しても給紙の差は分かりません。用紙・とじ方向・作例を変更する前に記録 ZIP を保存してください。
+
+04   判定
+四隅 A～D からずれを計算します。平行移動は平均のずれだけを補います。アフィン補正は傾き・倍率・せん断も扱います。自動では検証誤差の差が 0.1 mm 以内なら、傾き補正だけが許容差を満たす場合を除き、平行移動を優先します。過大な変形は制限します。中央 E は計算に使わず別に確認します。
+
+補正前と補正後の予測は全用紙・全点での最大距離です。検証誤差は 1 枚ずつ除き、残りから推定して除いた 1 枚を予測した最大値です。中央の誤差は E の予測の最大値、用紙間の差は同じ点で観測した最大の距離です。1 枚のみでは再現性を確認できません。
+
+許容差は 0.15～2 mm。入力不足、過大な補正、改善が見込めない場合や検証誤差が許容差を超えた場合は補正を保留します。誤差の大きい用紙と点を見直してください。給紙で結果が変わる場合はトレイや紙を変更して再測定し、改善しなければ太めの枠や二つ折りの配置を検討してください。
+
+絵柄の余白（0～45 mm）はすべての裏面について、トンボや塗り足しを含む絵柄から四辺までの距離の最小値です。印刷不可幅（0～20 mm）は機器の印刷できない幅の最大値です。初期値は例です。入力された長方形を計算するため、実際の絵柄の位置はご自身で確認します。余白不足の場合は元データの余白を実際に広げてください。フチなしの原稿には不向きです。
+
+05   試し刷りと出力
+測定時と同じ設定で確認用 PDF を印刷します。確認用紙の RG 番号と入力画面の番号を目視で照合してください。この番号は補正、用紙、出力順の目印です。プリンターを識別したり、実測を証明したりするものではありません。残ったずれを 5 点分入力します。任意の記録で、直前の結果を置き換えます。確認用紙の数値を元の測定値に戻してはいけません。
+
+実測が許容差を超えると出力を保留します。許容差を変更すると記録した値で再判定します。補正内容または印刷順が変わると以前の結果は古い記録として残り、新しい確認用紙の測定が必要です。元の補正に戻すとその確認結果が再び有効になります。用紙やとじ方向の変更は確認後に測定を初期化します。切り替える前に記録 ZIP を保存してください。出力順を変更して測定値を引き継ぐのは、実際にその順序で測定した場合に限ります。紙の通り方が変わったら測り直してください。
+
+記録 ZIP には RectoGauge.json、readings.csv、Readme.txt が入ります。確認結果があれば Proof-readings.csv と JSON に記録します。Pro でご自身の測定の JSON を読み込めます。1.0 の設定は確認結果を含まないため再確認してください。1.1 の設定は 1.1 で開きます。元原稿、ファイル名、ページ番号の指定や元のページ構成は設定に含まれません。付属作例の測定値は自分の PDF に適用できません。作例 ZIP は偶数ページが裏面です。新たに測るときは「測定をやり直す」を使ってください。
+
+05a   Pro で表裏を組み合わせる
+
+「自分の測定値」を選択するか設定を読み込み、出力順を指定します。通常は偶数ページが裏。奇数ページが裏の場合、測定・確認とも 2 ページ目の点を先に印刷し、本番は出力 PDF の順に印刷します。裏専用ファイルは全ページを裏に指定。ご自身が編集する権利のある、信頼できる原稿を使います。手順 04 の「元のページ構成」を選択します。
+
+・印刷順のまま　元の順序で補正。裏面専用以外は偶数ページが必要です。
+・前半が表、後半が裏　前半と後半を交互に出力。裏が逆順になっているときは「裏の順番を反転」を選びます。
+・最後のページを共通の裏に　最終ページを各組の裏に使います。元が A1 A2 A3 なら、偶数ページが裏のとき A1 A3 A2 A3 となります。
+・1 ファイル内で番号指定　表紙 1 ページ、表 3 ページ、逆順の裏 3 ページなら表に 2-4、裏に 7-5 を入力。共通の裏は番号を一つだけ指定。表と裏で同じページは使えません。
+・表と裏で 2 ファイル　先に A（表）、次に B（裏）を選びます。A を選び直すと B は解除されます。空欄は全ページです。裏は表と同数、または 1 ページだけ指定。元のページ構成を変えると範囲は初期化されます。
+
+番号は PDF の先頭から 1、2、3… と数えます。半角カンマで区切り、範囲は半角ハイフンで指定します。重複不可。用紙ごとの表・裏にある A、B は元ファイル、その後ろは元ページ番号です。「出力」は完成した PDF のページ番号。出力しないページも確認してください。
+
+05b   1 枚分の試し刷りと出力
+
+用紙をクリックするか番号を入力して「1 枚分の PDF」を押すと、原稿の 1 組を本番と同じ補正で出力します。裏面専用の場合は裏面の 1 ページのみです。対応する表面と合わせて確認してください。点の測定には確認用 PDF を使います。1 枚分の出力も測定と判定が必要です。補正保留中に結合だけを行うことはできません。
+
+補正 ZIP には Corrected.pdf、Verify.pdf、pages.csv、Sheet-map.txt、設定と記録を収録。変換行列は原点が左下、単位は PDF ポイントです。トンボも含めた裏面全体が移動します。表面は変形しません。原稿は再構成され、組み合わせや抜き出しでは文書全体の情報が失われる場合があります。元の順序での出力ではメタデータが残ることがあります。共有前に全ページを確認してください。原稿を保管し、本番前に必ず 1 組を試し刷りしてください。二重補正は禁止です。1.1 の目印と特定の 1.0 の出力形式を検出しますが、他のソフトで再保存した際などに識別できなくなります。警告が出たら補正前の原稿を選んでください。
+
+06   制限
+印刷専用 PDF のみ。縦 A4 または US Letter、全ページ同じ用紙サイズ。入力合計 120 ページ・40 MiB、出力最大 120 ページ（両面 60 枚）。標準単位、原点ゼロ、回転なし、CropBox と MediaBox が同じもの。内容のない空白ページは番号指定で除外できます。非対応の構造は使わないページにあってもファイル全体を受け付けない場合があります。注釈、リンク、フォーム、レイヤー、タグ、電子署名、添付、暗号化などは非対応。OutputIntents がある PDF の並べ替えと抜き出しはできません。処理時間の上限があります。信頼できる印刷用コピーを使用してください。
+
+Windows 版 Chrome で自作の試験 PDF、模擬的なずれ、独立した PDF 解析と描画で検証しました。実機のプリンター、紙、ドライバーの検証は行っていません。測定用紙や CSV の表記は英語です。開発、検証、文章、翻訳、図版に AI を使用しました。../LICENSE と vendor/ThirdParty.txt をご確認ください。

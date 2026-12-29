@@ -1,0 +1,12 @@
+<dialog id="importer">
+<h2 data-k="bring"></h2><p data-k="bringHelp"></p>
+<div id="again" hidden><p id="prior" class="small"></p><button id="rescan" data-k="rescan"></button></div>
+<div class="fields">
+<label><span data-k="first"></span><input type="file" id="mainFile" accept=".wav"></label>
+<label><span data-k="second"></span><input type="file" id="secondFile" accept=".wav"></label>
+<label><span data-k="louder"></span><select id="hot"><option value="0" data-k="firstHot"></option><option value="1" data-k="secondHot"></option></select></label>
+<label><span data-k="floor"></span><select id="floor"><option value="0">0 dBFS</option><option value="-1">−1 dBFS</option><option value="-3">−3 dBFS</option><option value="-6">−6 dBFS</option><option value="-12">−12 dBFS</option></select></label>
+<label><span data-k="held"></span><select id="held"><option>3</option><option>5</option><option>8</option></select></label>
+</div>
+<p class="small" data-k="inputHelp"></p><p id="problem" role="alert" hidden></p>
+<div class="row"><button id="cancel" data-k="cancel"></button><button id="submit" class="prime" data-k="scan"></button></div></dialog>

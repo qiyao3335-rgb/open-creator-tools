@@ -1,0 +1,111 @@
+{
+  "capture": "1.1",
+  "engine": "4.5.1-stable (official)",
+  "format": "MenuMiles/1",
+  "label": "Outside",
+  "nodes": [
+    {
+      "disabled": false,
+      "focus": "all",
+      "id": "Exit",
+      "links": [
+        "Pad",
+        "Hangar",
+        "Exit",
+        "Exit"
+      ],
+      "rect": [
+        496.0,
+        122.0,
+        194.0,
+        90.0
+      ]
+    },
+    {
+      "disabled": false,
+      "focus": "all",
+      "id": "Pad",
+      "links": [
+        "Sound",
+        "Load",
+        "Exit",
+        "Pad"
+      ],
+      "rect": [
+        248.0,
+        122.0,
+        194.0,
+        90.0
+      ]
+    },
+    {
+      "disabled": false,
+      "focus": "all",
+      "id": "Sound",
+      "links": [
+        "Sound",
+        "Launch",
+        "Pad",
+        "Sound"
+      ],
+      "rect": [
+        0.0,
+        122.0,
+        194.0,
+        90.0
+      ]
+    },
+    {
+      "disabled": false,
+      "focus": "all",
+      "id": "Hangar",
+      "links": [
+        "Load",
+        "Hangar",
+        "Hangar",
+        "Exit"
+      ],
+      "rect": [
+        496.0,
+        0.0,
+        194.0,
+        90.0
+      ]
+    },
+    {
+      "disabled": false,
+      "focus": "all",
+      "id": "Load",
+      "links": [
+        "Launch",
+        "Load",
+        null,
+        "Pad"
+      ],
+      "rect": [
+        248.0,
+        0.0,
+        194.0,
+        90.0
+      ]
+    },
+    {
+      "disabled": false,
+      "focus": "all",
+      "id": "Launch",
+      "links": [
+        "Launch",
+        "Launch",
+        "Load",
+        "Sound"
+      ],
+      "rect": [
+        0.0,
+        0.0,
+        194.0,
+        90.0
+      ]
+    }
+  ],
+  "start": "Launch"
+}

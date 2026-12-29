@@ -1,0 +1,34 @@
+const enc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]))
+function claim(m,id){return id===null?'—':id===0?'Absent':'P'+id+' · '+m.packs[id-1].name}
+function handoff(m,a,practice){
+  const code=id=>id===null?'':id===0?'absent':'P'+id
+  const path=k=>'res://'+k
+  const plan={schema:'packaccord/1',practice,scope:'Standalone, unencrypted Godot PCK. Raw directory paths only. No resource resolution, UID, cache or content checks.',
+    packs:m.packs.map((p,i)=>({id:code(i+1),name:p.name,engine:p.version,format:p.format,entries:p.entries.size,whenAddon:m.keep.has(i+1)?'keep':'replace',mode:m.order[0]===i+1?'base':m.keep.has(i+1)?'keep':'replace'})),
+    current:m.order.map(code),proposed:a.best?.map(code)??null,
+    pins:[...m.pins].map(([k,id])=>({path:path(k),want:code(id)})),
+    priority:a.priority,chosenTie:a.ties.length>1?a.best.map(code):null,
+    otherMissing:a.best?a.lost:null,alternativePaths:a.best?a.varied:null,minimumSwapChangeRange:a.range,
+    comparisons:Object.entries(a.choices).map(([goal,c])=>({goal,order:c.order.map(code),swaps:c.swaps,otherChanges:c.side,otherMissing:c.lost,tied:c.tied})),
+    tested:a.total,compatible:a.count,adjacentSwaps:a.swaps,oneMinimumConflict:a.blockers.map(path),
+    paths:a.rows.length,shared:a.shared,absentNow:a.removed,similarNames:a.near,changed:a.best?a.changed:null,unpinnedChanges:a.best?a.side:null}
+  const walk=(r,order)=>{
+    if(!order)return ''
+    const trace=[];Accord.owner(r,order,m.keep,trace)
+    return trace.map(([id,op])=>code(id)+' '+op).join(' > ')
+  }
+  const csv=v=>'"'+String(v).replace(/"/g,'""')+'"'
+  const rows=['path,now,proposed,requested,blocking,provider_changed,near_name,current_trace,proposed_trace,unpinned_newly_missing,by_moves,by_changes,by_disappearances']
+  for(const {r,current,next,pinned,diff,options} of a.rows)rows.push([path(r.path),code(current),code(next),pinned?code(m.pins.get(r.path)):'',Number(a.blockers.includes(r.path)),a.best?Number(diff):'',Number(!!r.near),walk(r,m.order),walk(r,a.best),a.best?Number(!pinned&&!!current&&!next):'',...(options||[null,null,null]).map(code)].map(csv).join(','))
+  const badge=practice?'Practice':'Local files'
+  const chain=arr=>arr?arr.map(id=>enc(claim(m,id))).join(' &nbsp; → &nbsp; '):'No order fits all pins'
+  const changes=a.rows.filter(x=>x.diff&&!x.pinned)
+  const titles={moves:'Fewest swaps',paths:'Fewest other changes',missing:'Fewest disappearances'}
+  const compare=a.best?'<h2>Compare priorities</h2><p>Other changes include every unpinned path whose final provider changes. Lost counts the subset that would become absent. The current order stays untouched until you apply a proposal in the preview.</p><table class="ranks"><thead><tr><th>Priority</th><th>Order</th><th>Swaps</th><th>Other changes</th><th>Lost</th><th>Equal scores</th></tr></thead><tbody>'+plan.comparisons.map(x=>'<tr><td>'+titles[x.goal]+(x.goal===plan.priority?' (selected)':'')+'</td><td>'+x.order.join(' → ')+'</td><td>'+x.swaps+'</td><td>'+x.otherChanges+'</td><td>'+x.otherMissing+'</td><td>'+x.tied+'</td></tr>').join('')+'</tbody></table><p>'+(a.range[0]===a.range[1]?'Every minimum-swap order changes '+a.range[0]+(a.range[0]===1?' unpinned path.':' unpinned paths.'):'At the minimum swap count, other changes range from '+a.range[0]+' to '+a.range[1]+'.')+'</p>':''
+  const show=r=>'<tr><td>'+enc(path(r.r.path))+'</td><td>'+enc(claim(m,r.current))+'</td><td>'+enc(claim(m,r.next))+'</td><td>'+(r.pinned?enc(claim(m,m.pins.get(r.r.path))):'—')+(a.blockers.includes(r.r.path)?' • conflict':'')+'</td></tr>'
+  const section=(title,v)=>'<h2>'+title+' · '+v.length+'</h2>'+(v.length?'<table><thead><tr><th>Path</th><th>Now</th><th>Proposed</th><th>Pinned</th></tr></thead><tbody>'+v.slice(0,80).map(show).join('')+'</tbody></table>':'')+(v.length>80?'<p>First 80 shown. The CSV contains every path.</p>':'')
+  const delta=a.rows.filter(v=>v.varies)
+  const altTable=delta.length?'<h2>Where the orders differ · '+a.varied+'</h2><table class="delta"><thead><tr><th>Path</th><th>Now</th><th>By swaps</th><th>By changes</th><th>By losses</th></tr></thead><tbody>'+delta.slice(0,80).map(v=>'<tr><td>'+enc(path(v.r.path))+'</td>'+[v.current,...v.options].map(id=>id?'<td>'+code(id)+'</td>':'<td class="out">Absent</td>').join('')+'</tr>').join('')+'</tbody></table>'+(delta.length>80?'<p>First 80 of '+delta.length+' paths shown. See paths.csv for the complete list.</p>':''):''
+  const html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><title>PackAccord • Order review</title><style>body{font:16px/1.6 system-ui;max-width:960px;color:#1f2740;margin:4% auto;padding:24px;overflow-wrap:anywhere}b{color:#0b6d62}h1{line-height:1.2;font-size:34px}h2{margin:30px 0 8px;font-size:19px}table{border-collapse:collapse;font-size:14px;width:100%;table-layout:fixed}td,th{text-align:left;padding:10px;border-bottom:1px solid #d4d9e4}th{background:#edf3f4}td:first-child,th:first-child{width:35%}table.ranks td:first-child,table.ranks th:first-child{width:25%}.ranks td:nth-child(2){width:23%}small{display:block;margin:28px 0;color:#50596c}article{padding:18px;background:#e5f8f0;border-left:4px solid #168878}.out{background:#fff3ef;color:#953017;font-weight:bold}.delta td{font-family:Consolas,monospace}@media print{tr{break-inside:avoid}h2{break-after:avoid}body{margin:auto;padding:0}}@media(max-width:650px){body{padding:10px;font-size:14px}td,th{font-size:12px;padding:5px}td:first-child,th:first-child{width:25%}}</style><body><b>PackAccord 1.1 / '+badge+'</b><h1>'+a.count+' of '+a.total+' orders '+(a.count===1?'fits':'fit')+'</h1><p>'+enc(plan.scope)+'</p><article>Current &nbsp; '+chain(m.order)+'<br><strong>Proposed &nbsp; '+chain(a.best)+'</strong></article><p>'+plan.packs.map(p=>enc(p.id+' '+p.mode+(p.mode==='base'?' (as add-on: '+p.whenAddon+')':''))).join(' &nbsp; / &nbsp; ')+'</p><p>Replace overwrites a prior file. Keep only adds a missing path. Removal always clears it. All packs are assumed to load in full, starting with an empty map. Test changes in a fresh game process.</p>'+compare+altTable+section('Pins',a.rows.filter(x=>x.pinned))+(a.best?(a.lost?section('Newly missing unpinned paths',changes.filter(x=>x.missing)):'')+section('Other provider changes',changes):'<p>The rows marked conflict form one smallest incompatible set. No proposal was generated.</p>')+'<small>In paths.csv the action kept means that the previous provider stayed. Near names are an advisory only. plan.json contains pack IDs and order. This report includes private path and pack names.</small></body></html>'
+  return new Map([['review.html',utf.encode(html)],['paths.csv',utf.encode('\ufeff'+rows.join('\r\n')+'\r\n')],['plan.json',utf.encode(JSON.stringify(plan,null,2)+'\n')]])
+}

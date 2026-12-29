@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>CutFerry · @@MODE@@</title><style>@@CSS@@</style></head>
+<body><main>
+<header><div class="brand"><svg width="39" height="34" viewBox="0 0 39 34" aria-hidden="true"><path fill="#153dcd" d="M0 3h31l-9 11H0zM8 20h31v11H0z"/><path fill="#ec6428" d="M26 14l9-11h4v11z"/></svg>CutFerry <small>@@MODE@@</small></div><div class="row"><button id="lang" data-t="lang"></button><button id="reset" data-t="reset"></button>@@OPEN@@</div></header>
+<section class="lead"><div><div class="kicker" id="context"></div><h1 data-t="lead"></h1><p data-t="sub"></p></div><div class="row"><button id="report" data-t="report"></button><button class="primary" id="save" data-t="save"></button></div></section>
+<div id="msg" role="status" hidden></div>
+<section id="deck">
+<div class="top"><strong id="stats"></strong><select id="stem" aria-label="Listen to stem"></select></div>
+<div class="track" id="aTrack"><div><small>A</small><span data-t="old"></span></div><div class="lane" id="aLane"></div></div>
+<div class="track" id="bTrack"><div><small>B</small><span data-t="new"></span></div><div class="lane" id="bLane"></div></div>
+<div class="bottom"><span id="source"></span><div class="row"><span><i class="dot ok"></i><span data-t="placed"></span></span><span><i class="dot dup"></i><span data-t="repeat"></span></span><span><i class="dot no"></i><span data-t="unseen"></span></span><span><i class="dot silent"></i><span data-t="mute"></span></span></div></div>
+</section>
+<details id="timing" hidden><summary id="timingTitle"></summary><div id="timingData"></div></details>
+<div class="controls"><div class="row"><strong id="counts"></strong><button id="unplaced" data-t="unplaced"></button></div><label><input type="checkbox" id="named"> <span data-t="named"></span></label><label><input type="checkbox" id="seams"> <span data-t="audit"></span></label><label id="stampLabel"><input type="checkbox" id="stamp"> <span data-t="stamp"></span></label><label><span id="localCount" hidden></span><span data-t="fade"></span> <select id="fade"><option value="0" data-t="hard"></option><option value="2">2 ms</option><option value="5">5 ms</option><option value="10">10 ms</option></select></label></div>
+<p id="stampMeta" hidden></p>
+@@CHECK@@
+<div class="columns">
+<article class="editor"><div class="head"><h2 data-t="map"></h2><div class="row"><button data-t="pending" id="pending"></button><button id="next" data-t="next"></button></div></div>
+<div class="strip"><span data-t="newIn"></span><span data-t="key"></span><span data-t="length"></span><span data-t="state"></span></div>
+<div id="list"></div></article>
+<article class="inspect"><div class="head"><h2 id="focus"></h2><span id="span"></span></div>
+<p id="emptyNote" class="nothing" data-t="switchBack" hidden></p>
+<div id="detail"><div class="clip" id="clip"></div><p id="hint"></p><div id="choices"></div>
+<div class="row" id="actions"><button id="silence" data-t="silence"></button><button id="undo" data-t="undo"></button></div>
+<div class="scope">
+<div class="scopeHead"><b id="seamTitle"></b><strong id="jump"></strong></div>
+<canvas id="zoom" aria-label="Join waveform"></canvas>
+<div id="zoomKey"><span><i class="dry"></i><span data-t="dryStep"></span> → <i class="processed"></i><span data-t="wetStep"></span></span><span> ±25 ms</span></div>
+<div class="row seamControls"><label><span data-t="here"></span> <select id="localRamp"><option value="auto" data-t="automatic"></option><option value="0" data-t="hard"></option><option value="2">2 ms</option><option value="5">5 ms</option><option value="10">10 ms</option></select></label><button id="peak" data-t="largest"></button><button id="forward"></button></div>
+<div class="small" data-t="scopeInfo"></div>
+</div>
+<div class="aud"><button id="listen" data-t="listen"></button><button id="dry" data-t="dryHear"></button><button id="stop" data-t="stop"></button><small id="playing" role="status"></small></div>
+<p class="small" data-t="preview"></p></div></article>
+</div>
+<details><summary data-t="help"></summary><p data-t="how"></p></details>
+<footer><b>LUOJIN / 1.1</b> <span data-t="foot"></span></footer>
+</main>
+@@FORM@@
+<dialog id="decide"><h2 id="question"></h2><p id="why"></p><div class="row"><button data-t="back" id="back"></button><button data-t="yes" id="yes" class="primary"></button></div></dialog>
+<script>@@SOURCE@@</script></body></html>

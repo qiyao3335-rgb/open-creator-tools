@@ -1,0 +1,47 @@
+Source checkout · Run python build.py PaceParcel at the repository root.
+Open tools/PaceParcel/release/PaceParcel-Pro.html or the Demo HTML. Older ZIP labels refer to the standalone distribution.
+
+PaceParcel 1.0   |   動くスタンプの入稿準備   |   日本語 / English
+luojin    •    Windows 11 / Chrome    •    オフライン HTML
+
+はじめに
+ZIP をすべて展開し、PaceParcel-Demo.html または PaceParcel-Pro.html を Chrome で開きます。インストール・ログインは不要です。言語は右上で切り替えます。再読込・終了で編集中の内容は消えます。
+
+3 分の練習
+1. 01 の配達ねこは 83 ms × 12 コマ。1 周は 996 ms です。出力案では 83、84、83 ms を 4 回繰り返し、1,000 ms × 3 回にします。再生ボタンで動きを確認し、元画像と出力を比較します。画面上は確認用に繰り返し再生します。
+2. 02 は無限ループです。ループ数を選び直せます。03 を開き、秒数を変更すると選べる回数が変わります。1 周 1〜4 秒の整数、合計 4 秒以内です。
+3. 05 で一番左の空白コマを選択。先頭が透明になり、画像 ZIP が止まります。見える絵を選ぶとそのコマを先頭に回転し、絵と表示時間の組を保ちます。下のサムネイルは元の並び順です。スライダーは表示中の動画の順番です。
+4. 下部の main と tab に別の番号を選び、確認用 ZIP を保存します。画像 ZIP は画像だけです。付属の猫は練習用です。販売・申請・配布しないでください。
+
+Pro で自分のファイルを処理
+・APNG を開く、またはウィンドウにドロップ。スタンプ本体だけをまとめて指定します。main.png と tab.png は入力不要です。開くと置き換え、追加では末尾に加えます。ファイル名の自然順。矢印で順番を変えられます。読込エラーのときは前のセットを保持します。
+・入力は 1〜24 点、各 16 MB 以内、1 辺 2048 px 以内、全コマのキャンバス面積合計 4200 万画素まで。各 5〜20 コマの .png / .apng。非インターレース 8 bit の RGB、RGBA、グレー、グレー＋アルファ、インデックス 1/2/4/8 bit。別の静止ポスターは破棄し、動画の描画結果を使います。GIF、連番静止画、ZIP、動画ファイルは対象外です。
+・元の分数から 1 周を計算。選んだ整数秒に合わせて表示時間をミリ秒単位に配分します。最低 10 ms、元の 0 秒は重み 10 ms として扱います。ブラウザや端末によって再生の速さ、色、合成が異なる場合があります。比率を保つか、等間隔を選択。全点への適用は秒数・ループ数・コマ割りだけを変更します。初期設定で選択中の提案に戻します。
+・320 × 270 px 以内で幅または高さが 270 px 以上なら通常は寸法を保持します。規定外は自動調整。全コマの余白を一括調整すると、全コマに共通する外周の透明部分を除き、同じ基準で拡大縮小します。背景の切り抜きは行いません。
+・画像は再エンコードし、メタ情報・カラープロファイル・完全透明画素の隠れた RGB を保持しません。sRGB 前提です。減色を選ぶと全コマで共通のパレットを使います。細線や半透明部分を拡大して確認してください。出力サイズが増える場合もあります。
+・下部で選んだ画像から main.png（240 × 240 の APNG）と tab.png（96 × 74 の静止画）を生成します。メインは選択した元データと設定から再計算、タブは選んだ出力の先頭コマを縮小。文字や細部を確認し、必要なら入稿前に専用画像に置き換えます。
+・「この APNG を保存」で 1 点だけ保存できます。確認用 ZIP には元ファイル名を含む AUDIT.json、TIMELINE.csv、先頭絵の一覧、問題の残った画像も入ります。共有や申請の前に内容を確認してください。確認用 ZIP をそのまま入稿しないでください。
+・画像 ZIP は 8・16・24 点で、検査通過時のみ。01.png からの連番＋main.png＋tab.png。1 点 1,000,000 バイト、画像 ZIP 60,000,000 バイトを上限にしています。先頭が透明、絵がすべて同じ、完全透明な画素のないコマ、容量超過などを止めます。背景や権利、余白、審査条件の全項目は判定できません。
+
+独立した補助ツールです。LINE への自動送信・申請は行いません。公式サービスでの申請・審査・端末表示は未検証。最新の制作ガイドラインをご確認ください。
+https://creator.line.me/ja/guideline/animationsticker/
+https://creator.line.me/ja/guideline/animationsticker/detail/
+
+English   /   Get a sticker set ready
+
+Extract the ZIP first. Open the included HTML in Chrome on Windows 11. Use the language button in the top bar. No install, login, server or external assets. The session lives in the tab. Reloading clears edits.
+
+Try the eight practice cats
+01 takes 996 ms per cycle. Four groups of 83, 84 and 83 ms make exactly one second without cutting frames. Compare Before / After. The preview repeats for inspection, independent of saved plays. On 02, replace infinite playback. On 05, click the blank pose and see Image ZIP lock. Pick a visible first pose to restore it. Clicking the source-order strip rotates the animation with its delays. The scrubber follows the active preview. Select different main and tab numbers and inspect Proof ZIP. Keep the practice cats local. Do not submit, sell or redistribute them.
+
+Pro
+Open or drop sticker APNGs together. Leave main.png and tab.png out. A new selection replaces current work. Add appends to your local set. Each batch is sorted naturally by filename. Use the arrows to reorder. An import error leaves the last set in place. Source files stay untouched.
+1–24 animated PNGs, 5–20 frames each, .png / .apng, up to 16 MB each, 2048 px per side, 42 million total canvas pixels across all frames. Supports non-interlaced 8-bit RGB, RGBA, gray and gray + alpha, and 1/2/4/8-bit indexed PNG. A separate default poster is dropped. No GIF, still sequence, ZIP or video import.
+The plan uses whole seconds per loop (1 to 4), up to four seconds overall. Delays are apportioned in integer milliseconds using rounded boundaries, with a 10 ms minimum. A zero delay gets a weight of 10 ms. Choose ratio or even mode. Copy timing to all changes only seconds, plays and rhythm. Reset restores the proposal for one file.
+Valid canvases fit within 320 × 270 px with at least one side of 270 px or larger. Others are fitted automatically. Trim fits the union of visible content across all poses. It does not remove a background. Compare light and dark views. Re-encoding strips metadata, profiles and hidden RGB of transparent pixels. Use sRGB. Optional color reduction uses one shared palette per animation. Inspect thin strokes and translucent edges. Some results may be larger than the original.
+Main is a 240 × 240 APNG derived from the selected input and plan. Tab is a 96 × 74 still made from the first output pose of the selected sticker. Inspect text and padding. Replace them with custom artwork before submission if needed.
+Save this APNG exports one passing file. Proof ZIP includes original names in AUDIT.json, timing CSV, a first-frame sheet and images even with warnings or blocks. Do not submit the review archive. Image ZIP requires 8, 16 or 24 stickers with no blocks. It contains 01.png onward, main.png and tab.png. Conservative limits of 1,000,000 bytes per image and 60,000,000 bytes per image archive. Blocks include an invisible first frame, all-identical poses, frames without fully transparent pixels and oversized outputs. You must check backgrounds, margins, readability, content, licensing and current platform rules yourself.
+Independent software. No upload or affiliation. No live LINE submission, review or mobile display testing. Decoders may differ in compositing and timing. Test playback before delivery.
+https://creator.line.me/en/guideline/animationsticker/
+
+Built and tested with AI assistance. Original sample artwork drawn procedurally for this tool. See ../LICENSE.

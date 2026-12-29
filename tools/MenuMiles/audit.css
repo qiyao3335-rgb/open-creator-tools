@@ -1,0 +1,21 @@
+.proof{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,39%);gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:11px}
+.proof strong{display:block;font:700 18px var(--code);color:var(--a);margin:4px 0;overflow-wrap:anywhere}
+.proof .warn{color:var(--b)}.proof.risk .eyeline{color:#ffd684}
+.eyeline{letter-spacing:1.25px;color:var(--dim);font-size:11px;font-weight:650}
+#details,#auditNote,#impact{font-size:13px;line-height:1.5;overflow-wrap:anywhere;color:#c1cce2}
+#details{font-family:var(--code);font-size:12px;margin-top:4px;max-height:62px;overflow:auto}
+#endpoint{width:100%;padding:7px 9px;font-size:13px}
+#witness{width:100%;margin-top:6px;padding:7px 9px;font-size:13px;border-color:#526288;color:#bcd4fa}
+#witness[aria-pressed=true],#replayPin[aria-pressed=true]{color:#142537;background:var(--a);border-color:var(--a)}
+#showRisk{display:flex;align-items:center;gap:13px;justify-content:space-between;text-align:left;background:#28263b;border-color:#594152;padding:11px 13px;margin-bottom:14px}
+#showRisk b{font:700 26px var(--code);color:var(--b)}#showRisk span{flex:1;line-height:1.35;font-size:13px;color:#ffcad5}#showRisk small{display:block;color:#cfbfcf;font-size:12px}
+#showRisk:disabled{opacity:1;background:var(--navy);border-color:var(--line)}
+#showRisk:disabled b,#showRisk:disabled span{color:var(--a)}
+#showRisk:not(:disabled):hover{border-color:#fdb39f}.savedWalk{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:11px}
+.savedWalk button{font-size:12px;padding:5px 9px}.savedWalk button:first-child{color:var(--a)}
+#impact{display:flex;align-items:flex-start;gap:6px 13px;flex-wrap:wrap}
+#impact:not(:empty){margin:10px 0;border-top:1px solid var(--line);padding-top:10px}
+#impact span{max-width:100%;overflow-wrap:anywhere}.better{color:var(--a)}.delta{font-weight:650}
+#results .record small{white-space:normal;line-height:1.35;overflow-wrap:anywhere}
+#results{max-height:560px}.foot b{overflow-wrap:anywhere}
+@media(max-width:620px){.proof{grid-template-columns:100%}.proof strong{font-size:16px}.savedWalk button{font-size:12px}#impact{display:grid;grid-template-columns:100%}}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>SlotSurvey · @@MODE@@</title><style>@@CSS@@</style></head>
+<body><header><div class="bound bar"><div class="brand"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path fill="#81efe1" d="M2 3h27l9 9v25H2z"/><path fill="#10253a" d="M9 3h15v12H9zm2 19h4v4h10v-4h4v-4h4v6h-4v4h-4v4h-9v-4h-5z"/></svg>SlotSurvey<span>@@MODE@@</span></div>
+<div class="right"><button id="lang">日本語</button><button id="help" data-t="help"></button><button id="reset" data-t="reset"></button>@@OPEN@@</div></div></header>
+<main class="bound">
+<section class="title"><div><div class="eyebrow" id="source"></div><h1 data-t="question"></h1><p data-t="subtitle"></p></div><div class="export"><button id="matrix" data-t="matrix"></button><button id="plan" data-t="plan" class="ink"></button></div></section>
+<section class="route"><div class="summary"><small data-t="min"></small><div id="answer"></div><div id="picked"></div></div>
+<div class="rack"><div id="cards"></div><p data-t="how"></p></div></section>
+<div id="passage"></div><div id="retests" hidden></div>
+<section class="workspace"><article><div class="filters"><h2 data-t="find"></h2><span id="numbers"></span><select id="filter" aria-label="Filter"></select><select id="slot" aria-label="Save slot"></select></div>
+<div id="list"></div><div class="bottom"><span id="counts"></span><span data-t="note"></span></div></article>
+<aside><div class="eyebrow" data-t="inspect"></div><div id="detail"></div></aside></section>
+@@SESSION@@<footer><span data-t="caution"></span><strong>luojin / 1.1</strong></footer><div role="status" id="message"></div>
+</main>
+<dialog id="atlas" aria-labelledby="walkTitle"><div id="maps"></div></dialog>
+<dialog id="guide"><button class="close" aria-label="Close" onclick="this.parentNode.close()">×</button><h2 data-t="help"></h2><div id="guideText"></div></dialog>
+<dialog id="confirm"><h2 id="resetTitle" data-t="reset"></h2><p data-t="confirm"></p><div class="right"><button data-t="cancel" onclick="this.closest('dialog').close()"></button><button data-t="reset" class="ink" id="yes"></button></div></dialog>
+@@DIALOG@@
+<script>
+@@SOURCE@@
+</script></body></html>

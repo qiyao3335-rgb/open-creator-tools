@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MuxLetters 1.1 · %%ED%%</title>
+<style>%%CSS%%</style>
+</head>
+<body>
+<header>
+ <nav class="wide flex">
+  <strong class="brand"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" fill="#ef6840" rx="9"/><path fill="none" stroke="white" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" d="M7 24 13 9l6 15m-9-5h7M22 10h5m-5 6h5m-4 6h4"/></svg> MuxLetters <em>%%ED%%</em></strong>
+  <div class="flex menu"><button id="lang">日本語</button><button id="guide" data-l="Guide|使い方"></button><button id="demo" data-l="Practice|練習"></button>%%OPEN%%</div>
+ </nav>
+</header>
+<main class="wide">
+ <div class="flex hero">
+  <div><small id="source"></small><h1 data-l="Check the delivery fonts|納品用フォントを照合"></h1><p id="caption"></p></div>
+  <div class="flex exports"><button id="desk" data-l="Font desk|書体一覧"></button><button id="srt" data-l="Review SRT ↓|確認用 SRT ↓"></button><button class="hot" id="save" data-l="Review ZIP ↓|確認表 ZIP ↓"></button></div>
+ </div>
+ <div class="flex sets" id="sets"></div>
+ <div class="focusLine flex" id="focusLine" hidden><b id="focusName"></b><button id="clearFocus" data-l="Show all|解除"></button></div>
+ <div id="note" role="status" hidden></div>
+ <section id="counts"></section>
+ <section id="grid">
+  <div class="panel queue"><div class="flex tools"><select id="filter" aria-label="Filter"></select><input id="find" type="search" aria-label="Find"></div>
+   <div id="rows"></div>
+   <div class="flex pages"><button id="prev" aria-label="Previous">‹</button><small id="page"></small><button id="next" aria-label="Next">›</button></div>
+  </div>
+  <div class="panel inspector" id="inspect"></div>
+ </section>
+ <footer class="flex"><span data-l="One external ASS script · Attachments only in MKV / MKS · No installed fonts checked|外部 ASS 1 件を照合。MKV・MKS は添付ファイルのみ。システムフォントは照合しません。"></span><span>MUXLETTERS / 1.1</span></footer>
+</main>
+<dialog id="cabinet" aria-labelledby="cabTitle">
+ <div class="flex deskTop"><h2 id="cabTitle" data-l="Font desk|書体一覧"></h2><button id="deskClose" data-l="Close|閉じる"></button></div>
+ <div class="flex deskTabs"><button id="fixes" data-l="Fix in B|納品側の修正"></button><button id="inventory" data-l="All faces|書体を確認"></button><button id="exampleMime" data-l="Try MKV types|MKV の形式を試す"></button><button id="exampleTtc" data-l="Try TTC example|TTC を試す"></button></div>
+ <label id="consent" hidden><input type="checkbox" id="confirmSample"><span data-l="Replace this view with a practice example. Select the example again.|今の結果を作例に切り替えます。もう一度作例を選択してください。"></span></label>
+ <p id="deskHelp"></p>
+ <div class="flex deskActions"><input id="query" type="search" aria-label="Find fonts"><select id="deskSide" aria-label="Set"><option value="both">A + B</option><option>A</option><option>B</option></select><button id="repair" class="main" data-l="Fix list CSV ↓|修正一覧 CSV ↓"></button></div>
+ <div id="deskRows"></div>
+ <div class="flex deskFoot"><span id="deskStatus" role="status"></span><button id="deskPrev" aria-label="Previous page">‹</button><button id="deskNext" aria-label="Next page">›</button></div>
+ <p id="privacy" class="fine"></p>
+</dialog>
+<dialog id="help"><h2 data-l="A quick rehearsal|練習の手順"></h2><div id="helpBody"></div><form method="dialog"><button class="main" data-l="Close|閉じる"></button></form></dialog>
+%%INPUT%%
+<script>%%JS%%</script>
+</body>
+</html>

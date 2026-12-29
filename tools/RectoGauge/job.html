@@ -1,0 +1,26 @@
+<section id="jobs" class="card"><div class="row"><h2><b>04</b><span data-t="mine"></span></h2><span id="lock"></span></div>
+<p data-t="proHint"></p>
+<div class="jobForm">
+<label><span data-t="layout"></span><select id="layout"><option value="paired" data-t="layoutKeep"></option><option value="halves" data-t="layoutStack"></option><option value="last" data-t="layoutLast"></option><option value="manual" data-t="layoutManual"></option><option value="two" data-t="layoutTwo"></option></select></label>
+<div class="pickFile"><button id="browse" data-t="upload"></button><input type="file" id="pdf" accept=".pdf,application/pdf" hidden><span id="file"></span></div>
+<div class="pickFile" hidden id="pickerB"><button id="browseB" data-t="uploadB"></button><input type="file" id="pdfB" accept=".pdf,application/pdf" hidden><span id="fileB"></span></div>
+</div>
+<div id="sequence">
+<div id="pageInputs" hidden>
+ <label><span data-t="frontRange"></span><input id="frontPages" maxlength="700" autocomplete="off" placeholder="2-4, 7"></label>
+ <label><span data-t="backRange"></span><input id="backPages" maxlength="700" autocomplete="off" placeholder="8"></label>
+</div>
+<label id="reverseLabel" hidden><input type="checkbox" id="reverse"><span data-t="reverse"></span></label></div>
+<p id="layoutHelp"></p>
+<div class="orderRow"><strong id="sourceOrder"></strong><button id="changeOrder" data-t="editOrder"></button></div>
+<div id="pageList" role="status"></div>
+<div id="sheetArea" hidden><div class="row">
+ <strong id="queueCount"></strong>
+ <div class="miniLegend"><span data-t="face"></span><span data-t="back"></span></div>
+</div><div id="sheetMap" role="group" aria-label="Sheet map"></div>
+<p id="omissions"></p>
+</div>
+<div class="proofActions">
+<div class="sheetPick"><label for="trialIndex" data-t="whichSheet"></label><input type="number" min="1" max="120" id="trialIndex" value="1"><button id="trial" data-t="trial"></button></div>
+<button class="blue" id="job" data-t="job"></button></div>
+<p id="jobNote"></p><p data-t="caution"></p></section>

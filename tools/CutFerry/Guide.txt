@@ -1,0 +1,114 @@
+Source checkout · Run python build.py CutFerry at the repository root.
+Open tools/CutFerry/release/CutFerry-Pro.html or the Demo HTML. Older ZIP labels refer to the standalone distribution.
+
+CutFerry 1.1  /  luojin                                 EN · 日本語は下へ
+
+Start here
+Extract the ZIP and open the included HTML in current desktop Chrome on Windows. No account, internet connection or DAW plug-in is needed. Audio and edit lists stay in the tab. Keep backups. Loading a project or closing the tab replaces your choices. Pro has a manual review file, with no autosave.
+
+First try the Tide station example
+A is the previous edit. B is the new edit. The gate shot appears twice in A with different sound. In B, click the amber GATE span. Compare the old positions with Listen, then select Use on either one. Select the other stem above the lanes to check the same edits in another file. The choice applies to every stem.
+The red areas are a new buoy shot and an extension to the lift shot. Fill unmatched with silence handles those two areas together. This leaves the repeated shot for you to decide. You can undo individual decisions. Join preview starts up to one second before the selected span and runs up to three seconds into it. Pending spans play as silence. Listen previews up to four seconds from the old position. Playback level is reduced. Start with your output volume low.
+With a gate take chosen and the red spans muted, 192 of 252 picture frames have source sound. The remaining 60 frames are silent. Export guide ZIP. At 24 fps each guide lasts 10.5 seconds. Demo is only for evaluating these two generated sound effects tracks and the example edits.
+To try 1.1, set Default ramps to 5 ms. Click Largest hard step or Next join, then compare Hear join with Hard cut on the selected stem. Set Here to a different length for just this join. Include joins.csv to check each channel. The Demo also lets you test a guide stamp.
+
+Prepare your project in Pro
+1   Export one flattened, cuts-only video track from each edit as a UTF-8 CMX 3600 EDL. Use the same source media, timebase and source timecodes. Remove audio tracks, transitions and retimes in a separate reference sequence. Confirm the simplified list still represents your picture. Only V C events are supported. Check metadata and comments yourself. Hidden effects in comments cannot be evaluated.
+2   Bounce the old mix or up to four old stems. All need the same sample rate and full A coverage through the last record Out. With ordinary WAV files use aligned heads and identical lengths. For time-stamped stems with different leaders use Align by bext, described below.
+3   Open EDLs + WAV. Pick A, B and the old audio together. Select the shared frame rate and numbering. Use FROM CLIP NAME if every source event has an exact, stable, case-sensitive name in its comment. Use unique reel IDs only if they actually identify the same media in both lists. A generic AX reel is insufficient in reel mode. Do not reuse IDs for different recordings. Inconsistent secondary names or reels can block a match.
+4   B starts at the new edit's first record In unless you enter an earlier start for a leader. The leader needs explicit silence. Output stops at the last B record Out. All out points are exclusive. A uses the first record In unless you specify an earlier start for an aligned set. Use HH:MM:SS:FF or the drop-frame notation below. A late start, overlapping records, a short WAV or no source overlap stops import. Verify sync at a known visual hit near both ends.
+
+Input WAV positioning
+
+• Check timestamps is the default. Supply pre-aligned stems with one shared head and length. If any WAV carries a bext chunk, every stem must have a valid reference matching the selected A start exactly. For example, if one file starts 2,400 samples earlier at 48 kHz, simply lining up file heads can displace its content by 50 ms.
+• Align by bext is for Broadcast Wave stems on a known common sample clock. It allows different starts and lengths. The tool reads the 64-bit time reference in a bext v0–2 chunk as a count of samples since midnight. The first A record In is the anchor. Each file must begin on or before this instant, and each one must cover the full A record range. Earlier audio is skipped with sample precision. The table shows how many samples were skipped and how many remain after A. Check these counts before export.
+• Manual ignores the recorded positions. Select it only if you independently verified identical, already aligned heads and lengths, for example when the stamps are placeholders. It cannot repair a clock mismatch. Do not bypass a real offset this way.
+
+Use the clock mode actually used by the source system. A valid header alone cannot establish a shared clock. The tool does not infer timezones, pull-ups, pull-downs, iXML, LTC audio, drift, dates or midnight rollover. It never matches waveforms by ear. Time references use actual frame number multiplied by the exact sample-to-frame ratio, rounded to the nearest sample. In Align by bext, boundaries are measured on that absolute clock. In Check and Manual, each timeline rounds from its own origin to match version 1.0. The two rounding conventions can differ by one sample, even for the same first frame.
+
+Drop-frame EDLs
+
+Select 29.97 DF or 59.94 DF explicitly. Both lists must start with FCM: DROP FRAME before their events. Use HH:MM:SS;FF or HH:MM:SS:FF consistently with the header. At a non-tenth minute, the first valid label after 00:00:59;29 is 00:01:00;02 for 29.97 DF. At 59.94 DF it is 00:01:00;04 after 00:00:59;59. Picture frames are never removed. These rates are 30000/1001 and 60000/1001. Exported DF labels use a semicolon at the last separator. For NDF use colons throughout and either FCM: NON-DROP FRAME or no FCM header. A mixed source/record clock inside a list is unsupported.
+
+Review the transfer
+Source IDs and source-frame positions determine the available sections of A. A new shot may split into several spans as it crosses old handles, repeats or gaps. White outlines in A show the chosen region. Other eligible occurrences are outlined in amber. Timecodes next to the file name refer to the source. A times on the choices are old record positions. Click anywhere on the lower lane or use the list to move between spans. Waveforms are sampled visual summaries.
+Matched means one available occurrence. Repeated means you need to pick which occurrence of the same source range to use. No match, black and gap need a decision to use silence. BL, BLK and BLACK are treated as black picture. If the old soundtrack carried over those spans, rebuild it separately. Select Use silence to mute even a matched span. Reset decision restores the automatic state. Next issue cycles through pending spans. A CSV is available while choices are pending. Audio export requires a decision on every span.
+Save review stores decisions, cursor, default and local ramps, plus an input identity check, in JSON. It contains no filenames, EDL text or audio. To restore, open the same files in the same order with the same rate, ID mode, positioning and timecodes. A change to a single byte invalidates the review. Older 1.0 reviews work on matching files with aligned-head timing. Align by bext uses a separate input identity to prevent accidental reuse after a timing change. Reviews with local ramps require 1.1. Restore replaces current decisions after confirmation. The export checkboxes and listening stem are separate from the review. Use only your own files.
+
+Hear the joins
+
+Click a new span. The small display at its start compares the untouched and exported waveform within 25 ms on each side. When both adjacent choices are set, the numbers compare the absolute difference between the last sample on the left and the first on the right, using the larger channel on the selected stem. A full-scale change from negative to positive can approach 200%. Larger steps suggest places to listen. Small or zero values do not rule out an audible gap, damaged transient or change of ambience.
+
+Next join and Largest hard step navigate decided changes of old sound position, including cuts to and from silence. Continuous runs, silence to silence and undecided edges are skipped. Try a 2, 5 or 10 ms default, then compare Hear join and Hard cut. Here sets an override at the selected span's left boundary across all stems, including a hard cut. A dot marks a custom boundary. Choose Default to remove that override. Changing a source decision clears overrides touching that span. Saving a review retains the remaining overrides.
+
+Delivery
+Each guide-NN.wav follows the input stem order in the menu. Place it at the output start shown in Readme.txt. Open cut-map.csv to review the old and new timecodes and the exact output sample boundaries. Sample counts are per channel, starting at zero. Import regions.txt as Audacity labels at the start of the guide. Labels are relative to zero, not absolute picture timecode. The optional sources.txt includes WAV filenames and source IDs, which can be private. Leave the checkbox clear to omit it.
+Hard cut copies PCM without processing. Continuous old sound is kept together, even across picture edits. Rounding uses the positioning mode above. If a continuous run is one sample short or long, its end is padded by one silent sample or trimmed by one. The sample_adjust_at_run_end column records the change. Optional 2, 5 or 10 ms ramps fade toward silence at discontinuities without overlapping, moving or stretching the audio. They can soften attacks. Each side is limited to half its run. See the sample counts in cut-map.csv. Source WAV metadata and cue points are not copied into the audio.
+
+Stamp guide WAVs writes a new, minimal version 0 bext chunk with the B start sample. It is off by default. Time reference alone is not a full broadcast delivery certification. No source creation dates, take IDs, iXML or loudness metadata are cloned. Check the sample count and the DAW's clock before spotting. If the new interval would go past midnight, leave the stamp off. A fractional NDF timecode can be later in real time than its displayed hour suggests.
+
+alignment.csv is included for timestamped inputs, manual positioning, DF or stamped output. It records numeric timing, trim amounts and references, even if you leave source names off. joins.csv is optional. It contains one row per boundary and channel, hard and rendered PCM steps, old file sample positions counting original leaders and any selected local ramp. Blank positions mean silence or padding. Both reports may contain production timing details. Share them only when appropriate.
+These are review guides. Rebuild music phrasing, dialogue overlaps, tails, room tone and effects at the joins in the original mix session. CutFerry does not edit a DAW project, separate sounds, compare pictures or synthesize missing sound.
+
+Limits and tests
+• NDF 23.976, 24, 25, 29.97, 30, 50, 59.94 or 60. DF 29.97 and 59.94 with explicit headers. Fractional rates use 24000/1001, 30000/1001 or 60000/1001. No midnight rollover, retimes, nested edits or mixed rates.
+• Up to 2 MiB and 1,500 events per EDL. At most 5,000 spans and 32 matches per span. Fewer than 40,000 total options.
+• Standard little-endian RIFF integer PCM WAV, mono or stereo, 16 or 24 bits at 44.1, 48 or 96 kHz. Includes matching full-width PCM extensible files with standard or unspecified speaker masks. No float, RF64, compressed, or surround audio. Up to 256 MiB total input WAV files and 256 MiB of output PCM. Allow memory for both input and output copies. Try a short excerpt first.
+• Tested in Windows Chrome with original effects and synthetic inputs. Cross-checked edit lists and drop-frame labels with OpenTimelineIO, decoded guides with FFmpeg and read timestamps with ffprobe. No production edit, commercial NLE or DAW, Audacity application, full broadcast validation or maximum memory test. AI assisted with development, examples, tests, writing and design. See ../LICENSE.
+
+──────────────────────────────────────────────────────────────
+
+CutFerry 1.1  /  日本語ガイド
+
+はじめに
+ZIP を展開し、付属 HTML を Windows のデスクトップ版 Chrome で開きます。アカウント・通信・プラグインは不要です。音声や編集リストの外部送信はありません。原本を保管してください。別のデータの読込やタブを閉じる操作で作業状態は消えます。Pro は手動で進捗を保存できます。
+
+潮位観測所の作例
+上の A は旧版、下の B は新版です。GATE は旧版に 2 回登場し、音が違います。新版のオレンジの区間を選び、候補を試聴して片方を採用します。上のメニューで別のステムも確認できます。選択は全ステム共通です。
+赤は新しい BUOY と LIFT の延長部分です。「候補なしを無音に」でまとめて無音にできます。複数候補は自分で選んでください。個別に選択を戻すこともできます。接続の試聴は選択区間の先頭 1 秒前から最大 3 秒後まで。未決定部分は無音です。各候補の試聴は旧位置から最大 4 秒。試聴の音量は下げてあります。小さな音量から確認してください。
+GATE を選んで赤い区間を無音にすると全 252 フレーム中 192 フレームを配置し、60 フレームが無音になります。ガイド ZIP を出力してください。24 fps で各 WAV は 10.5 秒です。Demo は付属の編集例と自作効果音 2 本の評価用です。
+1.1 の練習では「既定のフェード」を 5 ms にし、「最大の段差へ」または「次の接続」を押します。「接続を試聴」と「処理前」を聴き比べ、「ここだけ」で長さを変えます。「接続表 CSV を同梱」で各チャンネルの値を確認できます。Demo でもガイドに時刻を付けられます。
+
+Pro で自分の編集を開く
+1   新旧の映像を、同じ素材・タイムベース・素材タイムコードで用意します。参照用の複製を作り、単純カットの映像 1 トラックだけを UTF-8 の CMX 3600 EDL として書き出してください。V C イベントのみ対応。音声トラック、トランジション、速度変更は除き、元の映像と対応が取れているか確認してください。コメントに記録された効果は判定できません。
+2   旧ミックス 1 本または最大 4 本のステムを準備します。サンプルレートは統一し、A の最終 OUT まで音声を用意します。通常の WAV は先頭と長さを揃えます。リーダーの長さが異なる場合は、後述の bext による配置を検討してください。
+3   「EDL と WAV を開く」で A、B と旧音声を選択。共通のレートと TC 方式を指定します。全クリップに安定した名前がある場合は FROM CLIP NAME を大文字・小文字も含め完全一致で照合します。リール ID を選ぶ場合は、両版で同じ素材を示す一意の ID が必要です。共通名 AX は使えません。同じ名前を別素材に流用しないでください。補助的な名前・リールに矛盾がある場合も停止します。
+4   A の WAV 先頭時刻と B の出力開始時刻を入力します。空欄なら各 EDL の最初の配置 IN です。リーダーがある場合は早い時刻を入力してください。B のリーダーは無音指定が必要です。出力は B の最終 OUT まで。終了位置は含みません。開始が遅い、配置が重複する、音声が短い、一致箇所が全くない場合は停止します。必ず冒頭と終盤で映像の目印を使い、同期を確認してください。
+
+旧 WAV の配置方法
+
+・初期設定では先頭と長さの揃った WAV を照合します。1 本でも bext があれば、全 WAV に A の開始 TC と一致する有効な時刻情報が必要です。48 kHz で 2,400 サンプル早く始まる音声の先頭を他の音声とそのまま揃えると、内容が 50 ms ずれる場合があります。
+・「bext の時刻で揃える」は、同じサンプル時計で作成された Broadcast Wave 用です。開始位置と長さが異なっても、全ての音声が A の先頭 IN から最終 OUT を含む場合は利用できます。bext v0～2 の 64 ビット値を午前 0 時からのサンプル数として読みます。A の先頭 IN を基準に手前をサンプル単位で読み飛ばします。先頭で除外した量と末尾の余りを表で確認してください。
+・「手動」は時刻情報を無視します。実際の先頭と長さが全て揃っていて、時刻欄がダミーである場合などに限って利用してください。実際のずれを修正する機能はありません。
+
+共通時計の確認はご自身で行ってください。日付、時差、プルアップ・プルダウン、iXML、音声 LTC、時計のドリフト、日をまたぐ時刻、波形からの同期推測には対応していません。実フレーム番号を正確なレートでサンプル位置に換算し、最も近い整数に丸めます。bext 整列時は午前 0 時からの絶対位置、先頭揃えと手動では 1.0 と同じく各先頭からの相対位置です。両方式で最大 1 サンプルの差が出ることがあります。
+
+ドロップフレーム
+
+29.97 DF または 59.94 DF を明示的に選び、両 EDL に FCM: DROP FRAME をイベントより前に記載してください。HH:MM:SS;FF またはヘッダーに従った HH:MM:SS:FF を使用します。10 分の倍数を除き、29.97 DF では各分の冒頭 2 番号、59.94 DF では 4 番号を飛ばします。映像のフレーム自体は削除しません。出力は最後の区切りをセミコロンにします。NDF はコロンのみで、FCM: NON-DROP FRAME またはヘッダーなし。素材と配置で TC 方式が混在するリストは対象外です。
+
+判断と進捗
+素材 ID と素材内のフレーム位置で旧版の候補を探します。1 カットの途中で旧版の素材範囲や重複が変われば、区間を分割します。A の白枠が採用位置、オレンジ枠が別候補です。素材名横の時刻は素材内 IN、候補の A は旧版の配置時刻です。下の帯または一覧から区間を選びます。波形は間引き表示です。
+「一致」は候補 1 件。「複数候補」は試聴して選択。「候補なし」「黒味」「空き」は無音指定が必要です。BL、BLK、BLACK を黒味として扱います。元の音が続いていた部分は後で再構成してください。一致箇所でも無音に変更できます。「選択を戻す」で初期判定へ。「次の未決定」で未決定区間を巡回します。途中でも CSV を保存できます。音声出力は全区間決定後です。
+「進捗を保存」は選択、表示位置、既定・個別フェード、照合用の SHA-256 を JSON に保存します。素材名、音声、EDL 本文は含みません。同一のファイル、順序、レート、照合キー、配置方法と開始時刻で開いてから、ご自身の進捗を復元してください。1.0 の進捗は同じ先頭揃え条件で復元できます。bext による整列は別扱いです。個別設定を含む進捗は 1.1 が必要です。書き出し用のチェックと試聴トラックは進捗に含まれません。
+
+接続を聴く
+
+各区間の先頭で前後 25 ms の波形を比較します。前後が決定済みの場合、切れ目の直前と直後の 1 サンプルの差をフルスケール比で表示します。ステレオでは差が大きい側を採用。負の最大値から正の最大値に移ると約 200％ になることがあります。大きな段差は試聴する場所の目安です。ゼロでも音の途切れや環境音の変化は残り得ます。
+
+「次の接続」と「最大の段差へ」は、旧音声の位置が変わる接続、無音への切替や復帰を対象にします。連続している音、無音同士、未決定は除きます。2 / 5 / 10 ms を試し、処理前と聴き比べてください。「ここだけ」で選択区間の左側の接続を全トラック共通で個別設定できます。個別設定は一覧の点が目印です。「既定」で個別指定を解除します。音の選択を変えると、その区間の両側の個別設定は解除されます。
+
+書き出し
+guide-NN.wav は入力メニューの順番です。Readme.txt の出力開始時刻に配置します。cut-map.csv に新旧時刻と出力サンプル位置を記録します。サンプル番号はチャンネルごとに 0 始まりです。regions.txt はガイド先頭が 0 の Audacity 用ラベル。任意の sources.txt には WAV 名と素材 ID が入ります。共有時に名前を伏せたい場合はチェックを外してください。
+フェードなしは PCM をそのまま使います。連続した旧音声はカットをまたいでもまとめます。上記の配置方法に従いサンプルに丸め、長さの端数は連続区間の末尾で最大 1 サンプル削除または無音追加します。CSV の sample_adjust_at_run_end 列で確認できます。2 / 5 / 10 ms のフェードは非連続点で音量をゼロに向けて下げます。音の重ね合わせ・時間伸縮はしません。音の立ち上がりが弱くなることがあります。各側の長さは連続区間の半分まで。元 WAV のメタデータとキューは音声にコピーしません。
+
+「ガイド WAV に時刻を付ける」は B の出力先頭を示す最小限の bext v0 を新たに付けます。初期状態はオフです。作成日時、素材の識別情報、iXML、ラウドネス情報は引き継ぎません。完全な放送納品規格の認証は行いません。DAW の時計と照合して使用してください。日をまたぐ場合は時刻を付けられません。小数レートの NDF では表示時刻と実時間はずれることがあります。
+
+時刻情報のある入力、手動、DF、時刻付き出力では alignment.csv を同梱します。素材名を省いても元の時刻や除外量は記録します。任意の joins.csv は接続・チャンネルごとの処理前後の段差、元音声先頭からのサンプル位置、フェード設定を記録します。無音や補ったサンプルの位置は空欄です。制作時刻を含むため共有範囲にご注意ください。
+確認用ガイドです。音楽の流れ、会話の先行・延長、残響、環境音、効果音は元のミックス側で調整してください。DAW プロジェクトの編集、音源分離、映像解析、音の自動生成は行いません。
+
+制限と確認環境
+・NDF 23.976 / 24 / 25 / 29.97 / 30 / 50 / 59.94 / 60。DF 29.97 / 59.94 は両方のヘッダーが必須です。小数レートは 24000/1001、30000/1001、60000/1001。日をまたぐ TC、速度変更、入れ子、異なるレートの混在は非対応。
+・EDL ごとに最大 2 MiB、1,500 イベント。最大 5,000 区間、各候補 32 件、候補合計 40,000 件未満。
+・リトルエンディアン RIFF WAV の整数 PCM。モノラル・ステレオ、16 / 24 bit、44.1 / 48 / 96 kHz。標準または未指定のチャンネルマスクで格納ビット数と有効ビット数が一致する PCM 拡張形式も対応。浮動小数、RF64、圧縮、サラウンドは非対応。入力 WAV 合計・出力 PCM 合計それぞれ 256 MiB まで。入出力のコピー用メモリが必要です。短い区間でお試しください。
+・Windows 版 Chrome と自作テストデータを使用。OpenTimelineIO で EDL と DF 番号を照合し、FFmpeg で WAV、ffprobe で時刻を検証しました。実制作案件、市販映像編集ソフト、DAW、Audacity 本体、完全な放送納品規格や最大メモリ負荷は未検証です。開発・作例・テスト・デザイン・説明文に AI を使用しました。../LICENSE をご確認ください。

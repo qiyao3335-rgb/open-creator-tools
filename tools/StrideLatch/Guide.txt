@@ -1,0 +1,79 @@
+StrideLatch 1.0     /     luojin                              日本語は下へ
+
+A first measurement
+Extract the ZIP. Open the HTML in current desktop Chrome on Windows. No installation, account or connection is required. The view is a diagram of joint origins. The built-in rig has a stylized drawing. Your own clips appear as connected points without surfaces.
+
+1. Play the Walk example at Original. The grid moves at the 2.4 m/s game speed while the joints play at 1×. Watch a planted foot move away from its cross. Switch to Matched to see the difference.
+2. Press Trim edges. For this designed example the result is 1.500 m/s. At 2.4 m/s the playback multiplier is 1.600×. The peak displacement on each marked stance rounds to 0.0 mm. This is an analytic example, not an accuracy promise for captured motion.
+3. Pin it. Choose Diagonal run and press Trim edges. Its expected speed is 3.200 m/s with motion on both X and Z. Switch to Uneven stride and read the warnings. The two legs disagree. One multiplier cannot make both match.
+4. Export ZIP includes the current valid clip first, then the other pinned clips. The Demo evaluates the three examples. Pro also opens a local GLB.
+
+Your motion in Pro
+Use a single biped doing a steady, straight, in-place walk, strafe or run on level ground. Export a full cycle with matching endpoints and no root travel or turn. If you supply a moving-root clip, a transition or an incomplete cycle, the result may be meaningless even if no warning appears. This tool does not remove root motion. A rig in centimetres needs a 0.01 correction only if the exporter did not already apply it. Include your extra uniform game scale once. Apply the game speed separately in metres per second.
+
+Open GLB. The first supported animation among the first twelve opens initially. The index is the zero-based position in the source animations array. A failed load or switch keeps the previous data. Check the selected animation and file status. Check both joints on every clip. The first visit to another clip carries over the point choices, scale and game speed. Settings are then independent. Common node names are suggested. For other naming systems rotate or zoom, choose Pick L or Pick R and click the corresponding joint. Esc exits picking. Use the list to separate overlapping nodes. Pick matching ankle or toe joints on the same character. A rolling ankle is not a flat sole. Try a toe node if the ankle pivots. The viewer draws up to 360 nearby nodes, including selected feet. All node positions used for measurement include ancestor transforms.
+
+Contact editing
+The horizontal axis is seconds. The ruler uses approximately 120 intervals per second, rounded to make an integer number per cycle. The vertical line shows the playhead. The curve in each lane is that joint's relative height. Mint and orange intervals are treated as planted. A filled triangle marks a start. The first estimate uses each foot's low height range and vertical movement. Changing the band, changing points or rebuilding replaces both mark lanes. Trim edges tests each interval's horizontal velocities against its component medians. It removes inconsistent ends only if enough of the stance remains. A roll, pause or limp may still need hand editing.
+
+Drag from blank to paint or from color to erase. Select an interval button to jump and fill From and To. Enter ticks, not frames. From is included, To excluded. A smaller To goes through the loop. To replace one interval, erase it, then mark the new one. The end of a loop is also the start of the next one. Shorter than 40 ms or three ticks is ignored and shown grey. At least one usable stance per foot is required. Undo remembers up to 60 changes within the current visit. Pins update with edits. An invalid result removes that pin. Switching clips clears undo history but keeps clip settings until the file is replaced. There is no autosave.
+
+Interpreting the estimate
+For each marked interval we fit horizontal point position against time, with a separate starting offset for each plant and one shared velocity. Negating that slope gives the estimated native XZ travel vector at normal playback. Longer intervals have more influence. Multiply the native speed by clip duration for travel per loop. Divide game speed by native speed to get playback. Example, 2.4 divided by 1.5 is 1.6×. The prediction moves in the fitted direction. Coordinate conventions in your engine may differ.
+
+The drift numbers show the largest horizontal distance from the beginning of a marked stance at 1× and at the proposed rate, for the same game speed. They do not measure mesh contact, live controller motion or the effect of blending. Watch the motion. The chart is a timing guide. Footstep times are the starts you marked, not audio detections. The visual preview may slow down at high rates or under load. Measurements use sampled clip time.
+
+Warnings
+gap means the foot does not close closely at the seam. tiny indicates ignored marks. odd means many or unusually long marks. uneven means different left/right velocities. wobble means residual horizontal drift. lift means vertical motion during contact. ratio indicates a large speed change. step marks discontinuous interpolation. Review flagged clips individually. Very open cycles, conflicting estimates, no motion, excessive speed, identical joints or missing contacts can stop export. A triangle in the pinned list indicates a warning. No warning guarantees correct contact.
+
+Files
+clips.csv lists speeds, direction components in m/s, settings, drift and flags. contacts.csv lists marks per foot, including phase, wrap and adjusted timing. CSV numbers use a decimal point and six-place rounding. profiles.json retains calculation precision. current.png summarizes the active clip. Indices start at zero. 0 is left and 1 is right for foot IDs. Clip names, paths and mesh data are omitted. Extract all files to use them.
+
+In Pro, exporting your material adds review.json with a source fingerprint, settings and marks for the exported clips. Keep it private. Reopen the exact same GLB, then load that JSON and confirm replacement. Re-exporting a model normally changes its bytes. A different file cannot reuse the review. Unpinned clips other than the current clip are not saved.
+
+Godot 4.5
+Copy stride.gd into the project. See the example in the exported Readme.txt. Map the GLB index to your AnimationPlayer loop manually. Supply positive horizontal speed after collision handling. Start at phase zero and custom speed 1. Keep phase unwrapped. Reset on a seek or clip change. The helper reports foot indices over [old phase, new phase) and suppresses backwards or greater than eight-cycle skips. It does not install nodes, sounds, IK or an AnimationTree. Blends, retargeting, moving platforms and slopes can change the effective stride. Check in your game.
+
+Limits
+Binary glTF 2.0 with one embedded buffer, no external images or required extensions. Default glTF Y-up. Translation, rotation and scale on nodes, including LINEAR, STEP and CUBICSPLINE. Dense float animation data only. Weights do not move measured nodes. Excludes FBX, separate .gltf, compressed animation buffers, sparse tracks, live constraints and mesh rendering. This is not a general glTF validator.
+128 MiB per GLB, JSON chunk up to 12 MiB. 2,048 nodes, 256 animations, duration 0.1–12 s each. One of the first 12 must be readable. Per clip up to 4,096 channels and 1.1 million node samples. Very deep hierarchies or dense streams may hit additional limits. Scale 0.001–100, target 0.01–100 m/s. At most 32 clips and six million node intervals per ZIP. Review input up to 1 MiB.
+Tested on Windows with desktop Chrome, generated rigs and one public test GLB. Compared synthetic joint positions with Three.js. Headless Godot 4.5.1 checked numeric and timing functions. No full game, commercial rig library, max-load, mobile or plug-in testing.
+
+────────────────────────────────────────────
+日本語     /     StrideLatch 1.0
+
+最初の計測
+ZIP を展開し、Windows のデスクトップ版 Chrome で HTML を開きます。インストール、ログイン、通信は不要です。表示は関節の位置を示す図です。内蔵作例は見やすく装飾しています。自分の GLB はメッシュやテクスチャを表示しません。
+
+1. Walk を「元の速さ」で再生します。床はゲーム内速度 2.4 m/s で流れ、関節は等倍で動きます。足が接地開始の十字から離れる様子を「調整後」と比べます。
+2. 「端を絞る」を押すと、作例では基準速度 1.500 m/s、倍率 1.600 倍になります。接地開始からの最大ずれは丸めると 0.0 mm です。設計した作例の結果であり、実データでの精度保証ではありません。
+3. 「固定する」を押し、Diagonal run に切り替えて端を絞ります。斜め方向の基準速度は 3.200 m/s。Uneven stride では左右の足の推定が異なり、一つの倍率では両方を合わせられません。
+4. ZIP には計測可能な現在のクリップと固定中の他のクリップが入ります。Demo は内蔵 3 例の評価用です。Pro は自分の GLB も開けます。
+
+Pro での準備
+平らな床で一定方向に歩く、横移動する、または走る二足キャラクターを想定しています。移動なしのその場ループを 1 周、先頭と末尾の姿勢を合わせて書き出します。ルート移動を含むもの、旋回、遷移、途中で切れた動作は、警告がなくても正しく計測できないことがあります。ルート移動は除去しません。モデル倍率はゲーム内で追加する一様な拡縮です。書き出し時に単位換算済みなら重ねて換算しないでください。ゲーム内の水平速度は m/s で入力します。
+
+「GLB を開く」で先頭 12 本以内の最初に読める動作を開きます。番号は元 GLB の animations 配列の 0 始まりです。読み込みや切替失敗時には元のデータを保持します。画面上部の表示を確認してください。別の動作を初めて開くと現在の計測点、倍率、速度を引き継ぎ、以降は別々に保持します。
+
+左右の足首かつま先を同じキャラクターから選びます。一部の名前は自動選択します。視点を回転、拡大して図で選ぶボタンから関節をクリックできます。Esc で解除。重なる点はリストで選びます。足首が回る場合はつま先でも試してください。描画は選択した足を含む周辺 360 ノードまでです。位置の計算には親の変換も含みます。
+
+接地の調整
+横軸は秒です。1 秒あたり約 120 目盛で、1 周を等分します。曲線は足の高さ、色は接地扱いの区間、三角は開始です。初期候補は低い位置と上下の動きから求めます。高さ、計測点を変えるか「自動判定に戻す」を押すと左右の候補を作り直します。「端を絞る」は水平速度が区間の中央値から外れる端を短くします。残りが短くなりすぎる場合は変更しません。
+
+空白からドラッグして追加、色の上からドラッグして消去します。区間ボタンでその位置に移動し、開始と終了が入力されます。入力はフレームではなく目盛番号です。開始を含み、終了を含みません。終了を小さくすると周回をまたぎます。直すときは元の区間を消して新しい範囲を追加します。40 ms または 3 目盛に満たない区間は灰色で除外します。左右に最低 1 区間ずつ必要です。元に戻せるのは切替前の 60 操作までです。固定中も編集が反映されます。計測不能になった固定は解除されます。クリップごとの設定はファイルを入れ替えるまで残ります。自動保存はありません。
+
+読み方
+各区間に別々の開始位置を設け、全区間に共通の水平速度を最小二乗法で推定します。長い区間の影響が大きくなります。足の移動速度を反転したものが基準の XZ 速度です。基準速度 × 周期が 1 周の移動距離、ゲーム内速度 ÷ 基準速度が再生倍率です。エンジン側で座標の向きを確認してください。
+ずれは同じゲーム内速度で、足が接地開始位置から水平にどれだけ動いたかの最大値です。元の等倍と調整後を比べます。メッシュの接触や実際のゲームを計測する機能ではありません。足音の時刻は指定した接地開始です。負荷が大きいと画面再生が遅れる場合があります。計算はクリップ時刻を使用します。
+
+gap はループ境界の差、tiny は短すぎる区間、odd は長すぎるか数が多い区間、uneven は左右差、wobble は残る水平ずれ、lift は接地中の上下移動、ratio は極端な倍率、step はステップ補間です。固定欄の △ は注意事項ありの印です。大きな周回ずれ、左右の矛盾、静止、極端な速度、計測点の重複や接地なしでは出力できない場合があります。警告の有無によらず目視してください。
+
+書き出し
+clips.csv は速度、倍率、ずれと注意事項、contacts.csv は接地時刻と周回の情報です。CSV は小数点以下 6 桁で丸めます。profiles.json は計算精度を保持し、current.png は現在の図版です。足の番号は左 0、右 1。名前やモデルは保存しません。Pro で自分の素材を書き出すと、原本の識別値と出力対象の設定を含む review.json が入ります。外部共有にご注意ください。全く同じ GLB を開いてから読み込み、設定の置き換えを確認します。再出力したモデルなど別のファイルには使えません。
+
+Godot 4.5 では stride.gd をプロジェクトに入れ、ZIP 内の Readme.txt の例を参照します。元の番号と AnimationPlayer のループを手動で対応させ、衝突を反映した水平速度を渡します。先頭から個別の再生倍率 1 で使います。phase は周回ごとに丸めず、シークや切替時に再同期します。前回以上、今回未満の接地開始を返し、逆方向と 8 周を超える飛びは除外します。ノードや音の追加、IK 補正、ブレンド設定はありません。ゲーム内でも必ず確認してください。
+
+対応範囲と試験
+単一バッファ内蔵 GLB 2.0、Y 軸が上、ノードの移動、回転、拡縮。LINEAR、STEP、CUBICSPLINE に対応。外部参照、必須拡張、FBX、分離 glTF、圧縮・スパース動作、ライブ制約は対象外です。モーフやメッシュ表面は計測しません。
+128 MiB、JSON 部分 12 MiB、2,048 ノード、256 動作、各 0.1～12 秒。先頭 12 本に読める動作が必要です。1 本 4,096 チャンネル、ノードとサンプル数の積 110 万まで。非常に深い階層や密なキーにも制限があります。倍率 0.001～100、ゲーム内速度 0.01～100 m/s。1 ZIP は 32 本かつ延べ 600 万ノード目盛まで。設定の読込は 1 MiB まで。
+Windows 版 Chrome と自作素材、公開サンプル GLB 1 本で試験。自作素材の位置は Three.js と照合しました。Godot 4.5.1 の画面なし実行で補助関数を確認しました。実ゲーム、市販モデル集、最大負荷、スマートフォンは未検証です。

@@ -1,0 +1,87 @@
+Source checkout · Run python build.py ChromaFork at the repository root.
+Open tools/ChromaFork/release/ChromaFork-Pro.html or the Demo HTML. Older ZIP labels refer to the standalone distribution.
+
+ChromaFork 1.1   /   luojin                    EN   ·   日本語は下へ
+
+Unzip the 1.1 delivery. Open ChromaFork-Pro.html or ChromaFork-Demo.html in current desktop Chrome. No account, server or installation needed. Offline processing, no autosave. Back up before testing any game integration. The language button switches between English and Japanese.
+
+A one-minute test
+01   Scroll below the courier and choose Try six pixels. The beaks and feet share slot 08. The gold marks the three beaks, two pixels each. The six mint pixels stay in the original slot. Create slot moves the gold pixels into slot 11 while preserving every original color.
+02   Type 2AF1A9 into the hex field and press Enter or Set. A Remix appears with mint beaks and unchanged red feet. A slot color affects every pixel in that slot, including other frames. Undo an edit with Ctrl+Z. Redo with Ctrl+Y or Ctrl+Shift+Z outside text fields.
+03   Export a Skin PNG, a Slot mask for just the beaks, or a Godot kit ZIP. The Demo is for evaluation with the built-in example only. Do not redistribute practice art.
+04   Reset with Load example. The default row is Monsoon. In Daybreak the hat and feathers share two colors. In 1:1 swap, a simple swap turns the hat blue too. Misses highlights 135 incorrect pixels on Monsoon. Rebuilt shows the intended colors.
+
+Start with your own sheets in Pro
+• Open one PNG and divide colors yourself. Or select 2–16 skins together for automatic separation. Use matching positions, frame order, dimensions and alpha. A shift within an opaque area is not reliably detectable. The first row is the base. Check the order. Make base moves the selected numbered row to the top and recomputes comparisons. Keep or clear any Remix first.
+• Static non-interlaced PNG only. 8-bit channels, plus 1/2/4-bit indexed color. Up to 4096 px on either side, 16 MiB per input PNG, 16,777,216 combined pixels. Large images use additional memory. No APNG, layers or color profile conversion. Use consistent sRGB. Fully transparent RGB is ignored. Other pixels use straight RGBA and their alpha is locked. The preview can round partially transparent colors. Exports use the underlying values.
+• Automatic grouping compares the full sequence of RGBA values at each pixel. Slot 0 is transparent. Up to 255 visible slots. A base color can split into several slots. The 1:1 swap picks the most frequent target for each base RGBA on the selected row. Ties favor the first pixel in reading order. The error count is the minimum number of mismatches with this method.
+• Check groups of four pixels or fewer for paint errors. Filtering selects an eligible slot. If the list is empty the swatch, mask and selection controls are disabled. Return to All slots, or select a visible pixel on the sheet. Zoom for fine selections. Fit gives extremely thin sheets a minimum display thickness of one screen pixel.
+• Error file numbers start at 1. Coordinates, skin numbers and CSV row IDs start at 0. The origin is the top left. If import fails, the prior set stays loaded.
+
+Split this slot
+Select a pixel on the main sheet, then Split this slot. Only the selected slot can change. Mint stays. Gold will go to a new slot. Both groups must contain at least one pixel. No split can be added at 255 slots.
+• One patch toggles a whole four-connected area. Diagonal contact alone does not join areas.
+• Same shape adds all four-connected patches of the same slot whose coordinates match the clicked patch after translation. Scan covers the entire sheet. Identical dots in unrelated parts match too. There is no object detection, rotation, reflection or tolerance. Adjacent frames touching edge to edge may form a single area.
+• Drag Box + or Box − for rectangular adjustments, or click a single pixel. Clear or invert the marks. Use the zoom menu and scroll bars for close work. Close without applying to cancel.
+• Create slot appends a new ID and initially copies the original color in every row, including a Remix. No original row is recolored. The new ID becomes selected. The old slot keeps the unmarked pixels. Undo returns to the previous grouping.
+
+Make and keep colors
+• Choose a swatch or enter six hexadecimal digits and press Set. Editing a numbered row makes a new temporary Remix. Editing that Remix continues the same row. Another numbered row can replace an existing Remix after confirmation.
+• Keep Remix assigns the temporary row its own skin number. Start another from any row. Up to 16 numbered rows, including your inputs, and one temporary Remix. Each numbered row counts as one sheet against the combined pixel budget. When Keep is disabled you can still export the temporary row.
+• Undo and redo cover color, row and slot edits in this tab. History is bounded to 40 edits and fewer for large maps. A new load resets it. Keeping a row does not write to disk.
+
+Save and resume
+• Skin PNG always saves the exact selected row, even in comparison views. Slot mask is a white binary selection on transparency. The Godot kit contains every row and any Remix. Check your downloads before closing the tab.
+• In Pro, use Open kit with an original unmodified ChromaFork 1.0 or 1.1 Godot kit ZIP, up to 68 MiB. Use the ZIP exported from the editor, not the program archive, a folder, a modified kit or a re-compressed archive. Slot IDs, marked divisions already applied, row order, color values and any Remix are recovered. Original file names, view settings and undo history are not included. Scene and shader files are regenerated from local templates. Keep an untouched copy of your exports.
+• A new PNG import can renumber slots. Do not mix files from different exports. Old versions cannot open new kits. Kit data can reconstruct your art. Do not share it with anyone lacking permission.
+
+Godot 4.5
+Extract the full kit into a fresh folder in a copy of the project. Keep indices.png, swatches.png, Skin.tscn and swap.gdshader together. Keep report/.gdignore with the CSV or keep report outside Godot to prevent translation import. Import losslessly, at native size with no mipmaps or premultiplied alpha. Open Skin.tscn and change Material > Shader Parameters > Skin. For sprite sheets, set Hframes/Vframes and choose a frame. The generated Sprite2D uses a local unshaded material. No custom UVs, 3D, rotated atlases or automatic animation setup.
+indices.png looks nearly blank because alpha stores the slot ID. swatches.png stores opaque RGB in columns by slot and rows by skin. The last row stores shared opacity separately to preserve translucent colors during import. Keep it intact. report/slots.csv lists RGBA, area, first coordinates and split status without source names.
+The native Sprite2D.is_pixel_opaque() tests the index texture. For pixel clicks, see the optional companion SlotPicker.gd and the example in Setup.txt. Pass coordinates in the Sprite2D's local space. The helper uses source opacity and raw sRGB values, before tint, visibility or occlusion. It supports whole-pixel frame grids, in-bounds integer regions and horizontal/vertical flips. It holds CPU copies of two textures. Call clear() after editing texture data in place. This is independent of collision physics.
+
+Test coverage
+Verified with original art and synthetic fixtures on Windows Chrome, Godot 4.5.1 headless scene import and local point queries, and a separate WebGL2 harness for the fragment body. Godot's actual graphical output, other platforms and production games are untested. Test the Demo in a copy of your project. AI assisted development, art, tests, design and writing. See ../LICENSE.
+
+──────────────────────────────────────
+
+ChromaFork 1.1   /   日本語
+
+1.1 の ZIP を展開し、ChromaFork-Pro.html または ChromaFork-Demo.html を PC 版 Chrome で開きます。インストール、通信、ログインは不要です。自動保存はありません。大切な素材とゲームのバックアップを取ってください。
+
+まずは 1 分で確認
+01   小鳥の下にある「6 画素を試す」を押します。08 番のくちばしと足のうち、黄色は 3 コマのくちばし各 2 画素、緑は元に残す足 6 画素です。「新規スロットを作成」でくちばしが 11 番になります。この時点では元の色をすべて保ちます。
+02   RGB 欄に 2AF1A9 と入力し「適用」または Enter。Remix 行ができて、くちばしだけがミント色に変わります。足は赤いままです。入力欄の外では Ctrl+Z で元に戻し、Ctrl+Y または Ctrl+Shift+Z でやり直せます。
+03   「スキン PNG」で選択行、「選択マスク」でくちばしの白いマスク、「Godot 用 ZIP を保存」で全体を出力できます。Demo は付属の作例で評価するためのものです。練習用素材の再配布は禁止です。
+04   「作例に戻る」を押します。00 行では帽子と羽に共通の色があります。01 行の「単純置換」では帽子も青くなります。「誤差」で再現できない 135 画素を確認し、「復元」で意図した配色に戻せます。
+
+自作の画像を使う   /   Pro
+・PNG 1 枚から手動で分割できます。色違いがあれば 2～16 枚をまとめて選択。寸法、配置、コマ順、アルファをそろえます。不透明な範囲内でのずれは判別できません。先頭が基準です。Remix を確定または破棄してから「基準にする」で選択行を先頭に移動できます。
+・非インターレース静止 PNG、各チャンネル 8 bit、パレット PNG は 1/2/4 bit も対応。各辺 4096 px、1 枚 16 MiB、合計 16,777,216 画素まで。大きな画像では追加のメモリを使います。APNG、レイヤー、プロファイル変換は非対応です。同じ sRGB で書き出してください。完全透明部分の RGB は無視します。半透明は乗算前の RGBA として扱い、アルファは固定します。表示の丸めにかかわらず元の数値から出力します。
+・各画素で、すべての行の RGBA が同じものをひとつの枠にまとめます。透明は 0 番、可視枠は最大 255 個。「単純置換」は基準色ごとに最も多い変換先を採用し、同数なら上から左順で最初の画素を優先します。誤差はこの方式で再現できない最少画素数です。
+・「4 px 以下」は細かな塗り残しの確認用。絞り込むと対象の枠を選択します。一覧が空なら色の編集とマスク出力は無効になります。「すべて」に戻すか画像の画素を選んでください。細長い画像は「全体」で最小 1 画素の太さで表示します。拡大して選択してください。
+・エラー時は直前の結果を維持します。ファイル番号は 1 始まり、座標とスキン番号は 0 始まり。原点は左上です。
+
+この色を分割
+画像の画素を選び「この色を分割」を押します。緑は元のまま、黄色は新しい枠に移す部分です。両方に 1 画素以上残してください。255 枠のときは追加できません。
+・「ひとつずつ」で上下左右につながる部分を選択、再度クリックで解除します。斜めだけの接触ではつながりません。
+・「同じ形」は選択枠内で、平行移動すると完全に重なる領域をシート全体から追加します。関係のない部位でも形が同じなら対象になります。確定前に必ず確認してください。回転・反転・変形は追跡しません。コマ同士が接していると一続きになる場合があります。
+・「矩形 ＋」「矩形 −」で範囲を調整します。1 画素だけのクリックも可能。拡大時にはスクロールバーを使えます。確定せずに閉じるとキャンセルです。
+・新しい枠は末尾に追加され、選択状態になります。すべての行と Remix の色を維持します。「元に戻す」で分割前に戻せます。
+
+配色を作成
+・色見本または 6 桁の RGB で変更します。番号付きの行から編集すると一時的な Remix ができます。続けて変更するときはその行で編集してください。別の行から変更すると、確認後に Remix が入れ替わります。
+・「配色を追加」で Remix に番号を付けて確定します。元の画像を含む最大 16 行と編集中の Remix 1 行まで。番号付きの行は各 1 枚分を合計画素数に数えます。上限でも最後の Remix は書き出せます。
+・元に戻せる操作は最大 40 件で、大きな画像では少なくなります。別の画像を読み込むと履歴は消えます。配色を追加しただけではファイルに保存されません。
+
+保存と再編集
+・「スキン PNG」は表示モードに関係なく選択中の行を復元。「選択マスク」は対象を白、他を透明にします。Godot 用 ZIP にはすべての行と Remix が入ります。閉じる前にダウンロード先を確認してください。
+・Pro は「ZIP を再編集」で、1.0 と 1.1 から出力した未変更の Godot 用 ZIP を読み込めます。上限 68 MiB。ソフト本体の ZIP、展開済みフォルダー、再圧縮した ZIP は対象外です。番号、確定済みの分割、配色、行順、Remix が復元されます。元のファイル名、表示状態、操作履歴は含みません。シーンとシェーダーは内蔵テンプレートから生成し直します。
+・PNG から読み直すと枠番号が変わることがあります。出力の異なるファイルを混ぜないでください。ZIP から元絵を復元できるため、共有には注意してください。
+
+Godot 4.5 で使う
+プロジェクトのコピー内の新規フォルダーに一式を展開します。indices.png、swatches.png、Skin.tscn、swap.gdshader を同じ場所に置きます。CSV が翻訳扱いにならないように report/.gdignore を残すか、report をプロジェクト外に移動します。ロスレス、原寸、ミップマップなし、乗算済みアルファなしで取り込みます。Skin.tscn を開き、マテリアルの Skin 番号を変更。連番は Hframes/Vframes とコマ番号を設定します。通常の Sprite2D を想定し、独自 UV、3D、回転アトラス、アニメーションの自動設定には対応しません。
+indices.png はアルファに番号を格納するため、ほぼ透明です。swatches.png は列が枠番号、行が配色。半透明色を守るため、末尾の 1 行に共通アルファを分けてあります。report/slots.csv は RGBA、面積、最初の座標、分割情報を収録します。
+Sprite2D.is_pixel_opaque() は番号画像のアルファを参照します。元絵のアルファで調べたい場合は、付属の SlotPicker.gd と Setup.txt の使用例をご覧ください。Sprite2D のローカル座標で番号、色、しきい値による判定を取得できます。原色は変調・遮蔽前の値です。整数単位のコマ分割、画像内の整数領域、上下左右反転に対応。2 枚の画像をメモリに保持します。画像を更新したら clear() を呼びます。物理判定は含みません。
+
+Windows の Chrome、自作・合成画像、Godot 4.5.1 の画面なし実行でシーン、テクスチャ、座標判定を確認。フラグメント処理を別途 WebGL2 で照合しました。Godot の画面描画、製品ゲーム、他環境は未検証です。コード、練習素材、テスト、デザイン、文章に生成 AI を使用しています。利用条件は ../LICENSE をご覧ください。

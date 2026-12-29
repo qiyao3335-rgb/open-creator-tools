@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:">
+<title>MaskQuay 1.1 · %%ED%%</title>
+<style>%%CSS%%</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 42 42" width="40" height="40" aria-hidden="true"><rect x="1" y="1" width="40" height="40" rx="13" fill="#ffc771"/><circle cx="20" cy="20" r="11" stroke="#122536" stroke-width="4" fill="none"/><path d="M20 17l16 7 -7 3 5 6 -3 2 -5 -6 -3 6Z" stroke="#ffc771" stroke-width="2" fill="#122536"/></svg> MaskQuay <small>%%ED%%</small></div>
+ <span class="tagline" data-t="tag"></span>
+ <div class="actions">
+  <button id="help" data-t="help"></button>
+  <button id="lang">日本語</button>
+  <button id="reset" data-t="reset"></button>
+  %%OPEN%%
+ </div>
+</header>
+<main>
+ <section id="work">
+  <nav id="tools">
+   <button data-tool="test" class="on" data-t="test"></button><button data-tool="select" data-t="select"></button>
+   <span class="rule"></span><button data-tool="paint" data-t="paint"></button><button data-tool="poly" data-t="poly"></button><button data-tool="erase" data-t="erase"></button><button data-tool="fill" data-t="fill"></button>
+   <span class="grow"></span><button id="undo" data-t="undo"></button><button id="redo" data-t="redo"></button>
+  </nav>
+  <div class="mode" id="hints">
+   <span id="hint"></span>
+   <label id="radiusRow" hidden><span data-t="diam"></span> <input type="range" id="radius" min="0" max="60" value="9"><output id="diam"></output></label>
+   <button id="back" data-t="back" hidden></button><button id="seal" data-t="seal" hidden></button><button id="discardPoly" data-t="discardPoly" hidden></button>
+   <label id="lockRow" hidden><input type="checkbox" checked id="lock"> <span data-t="lock"></span></label>
+  </div>
+  <div id="viewport"><div id="board"><canvas width="960" height="540" id="canvas"></canvas><div id="brush" hidden></div></div></div>
+  <div id="statusline">
+   <span id="size"></span><span class="rule"></span><span id="coord">x — y —</span><b id="readout"></b>
+   <span class="grow"></span><button id="fit" data-t="fit"></button><button id="less" aria-label="−">−</button><button id="ratio">100%</button><button id="more" aria-label="+">+</button>
+  </div>
+  <div id="report"><div><h2 data-t="last"></h2><b id="result">—</b></div><div id="tip" data-t="tip"></div></div>
+ </section>
+ <aside>
+  <div id="top"><h2><span data-t="zones"></span> <span id="count"></span></h2><button id="add" data-t="add"></button></div>
+  <div id="list"></div>
+  <div id="inspect">
+   <div class="row"><label for="key" data-t="id"></label><span id="bbox"></span></div>
+   <div class="row"><input id="key" maxlength="31" spellcheck="false" autocomplete="off"><button id="rename" data-t="apply"></button></div>
+   <div id="inspectTools"><div id="area"></div><button id="island" data-t="island" hidden></button></div>
+   <div class="row"><select id="merge" aria-label="Merge into"></select><button id="join" data-t="join"></button><button class="danger" id="delete" data-t="delete"></button></div>
+  </div>
+  <div id="deliver">
+   <div class="row"><label for="prefix" data-t="scene"></label><label for="target" data-t="target"></label></div>
+   <div class="row"><input id="prefix" maxlength="31" autocomplete="off" spellcheck="false"><select id="target"><option value="godot">Godot 4</option><option value="renpy">Ren’Py 8</option></select></div>
+   <button id="export" class="primary" data-t="export"></button><div id="state" role="status"></div>
+  </div>
+ </aside>
+</main>
+<dialog id="guide"><h1 data-t="guide"></h1><div id="steps"></div><button class="primary" id="done" data-t="done"></button></dialog>
+%%DIALOG%%
+<script>%%JS%%</script>
+</body></html>
+

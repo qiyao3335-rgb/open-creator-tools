@@ -1,0 +1,41 @@
+InkQuota 1.0    /    luojin    /    English below
+
+【はじめに】
+ZIP を展開し、InkQuota-Demo.html または InkQuota-Pro.html を Windows 11 の PC 版 Chrome か Edge で開きます。日本語と英語は右上で切替。インストール、ネット接続、ログインは不要です。画像を外部へ送信しません。ウィンドウを閉じたり新しい原稿を読み込むと以前の配分は失われます。自動保存はありません。
+
+【無料で練習】
+1. Night Post 全6枚が開きます。容量は画像のみで数えます。1 kB は 1,000 バイト。初期の合計上限は 450 kB です。
+2. 2枚目を選び、比較の線を左右に動かします。「＋ 重点範囲」でセリフを囲みます。16 px 単位で外側にそろえた範囲の誤差に12倍の重みが付きます。1枚につき1か所。新たに囲むと置き換えます。別のページから容量が移ることがあります。領域だけを再圧縮する機能ではありません。
+3. 「誤差 ×6」は縮小・白背景化した基準画像との RGB 差の絶対値を6倍で表示。黒い部分は差がありません。「最大誤差を拡大」は輪郭を重視した誤差が最も大きい16 pxセルの付近へ移動します。領域指定やページ優先の倍率はこの位置の判定に含みません。拡大中にドラッグで移動。倍率は1・2・4倍に切替可能。表示単位は CSS ピクセルです。画面にフォーカスして矢印キーでも移動できます。
+4. 条件を満たす一律 JPEG があれば左側の比較対象を切り替えられます。全候補の実測表では番号から該当ページを開けます。合計を 1 kB にして超過時の停止を試し、元に戻して書き出します。練習画像とその出力は公開できません。
+
+【Pro で制作】
+1. 「画像を選んで新規作成」で最大幅・高さを指定。原稿をまとめて選びます。幅が上限を超えた場合のみ縦横比を保って縮小し、必要な場合は縦に分割。ファイル名の数字順で並べます。成功時に合計 20000 kB、各 2000 kB、JPEG 下限 Q64 に戻ります。投稿先の現行値を必ず入力してください。合計の範囲は 1〜200000 kB、各画像は 1〜10000 kB です。
+2. 単色部の探索は分割上限に近い範囲で行い、適切な位置がなければ高さ上限で切ります。コマや文字を認識しないため、手作業での継ぎ目確認が必要です。単色部を探さない場合は高さで分割します。個別の画像を前後に移動できます。分割後の一部を移動すると原稿のつながりも変わります。
+3. 各画像に PNG と JPEG 8段階を実際に生成し、復号後の加重二乗誤差を比較します。輪郭の強い画素を4倍、指定範囲を12倍、画像全体の優先度を4倍で評価。倍率は乗算です。JPEG 下限は設定値の下限です。個別指定は全体の下限を上げる方向にのみ働きます。PNG 固定は白背景化と縮小後の追加劣化を避けます。最小容量でも超過する場合は画像単位の指定や下限を緩めるか、原稿サイズを見直してください。
+4. ZIP を展開し、reader.html で順序、文字、継ぎ目、余白を確認します。投稿に使うのは upload 内の連番画像です。全ファイルを投稿する必要はありません。sizes.csv は容量表、plan.json は元画像の番号、切り出し位置、設定、誤差などの記録です。再編集用ファイルではありません。原稿のファイル名は書き出しません。
+
+【仕様】
+静止 PNG（8ビット以下）と標準・プログレッシブ JPEG（8ビット、RGB またはグレー）に対応。APNG、CMYK、レイヤー、16ビット PNG は対象外です。透明部分は白。ブラウザで画素を描画してから再生成するため、原稿の JPEG、メタデータ、色情報はそのまま保持されません。完成画像は目視確認してください。
+入力1～100枚、合計 200 MiB・6000万画素、各 8192 × 16000 px・3200万画素まで。最大幅は 128〜1200、最大高さは 128〜2400 px から指定。分割後100枚・候補合計 350 MiB まで。大きい原稿には十分なメモリが必要です。処理中の中止は次の区切りで反映されます。
+容量は連番画像のみの合計で、ZIP 自体の容量とは異なります。配分探索は候補を限定し、大きな容量範囲では追加サイズを切り上げて探索後に余りを再配分します。厳密な最適解や読みやすさは保証しません。投稿先での再圧縮や受理は未確認です。企画、実装、検証、文書、図案に生成 AI を使用。練習画像は本作向けにプログラムで描画しました。
+
+ENGLISH    /    Getting started
+
+Extract the ZIP first. Open InkQuota-Demo.html or InkQuota-Pro.html in desktop Chrome or Edge on Windows 11. Switch languages at the top. No installer, account or network is needed. Processing stays on device. There is no autosave. Reopening or replacing a plan discards its edits.
+
+Try Night Post
+• Use the six practice images at 450 kB. Select 002 and drag Compare across the lettering. Draw a Protect box over the bubble. The one region per slice snaps outward to 16 px blocks. A new box replaces it. Errors there count 12× as much. This may shift bytes from another image. The entire slice receives a single encoding.
+• Error ×6 shows absolute RGB differences from the resized, white-backed reference. Black means unchanged. Inspect peak jumps to the 16 px cell with the most edge-weighted error before region and slice multipliers. Drag the paired loupe to pan. Click its scale to cycle 1×, 2× and 4× in CSS pixels. With the canvas focused, arrow keys move the wipe or pan.
+• When a single tested JPEG setting fits, compare that result on the left instead of the reference. Check the exact-size table and click a number to jump to a slice. Set Total to 1 kB to see why export is blocked, then restore 450. Keep practice images and exports private.
+
+Pro workflow
+1. Open new episode. Pick max dimensions and select your static images together. Only sources wider than your cap are scaled down, with proportions preserved. Files sort by name with numeric ordering. Successful import resets total to 20000 kB, individual cap to 2000 kB and floor to Q64. Replace these examples with the uploader's current limits. Use whole decimal kB, 1000 bytes each. Total 1–200000 kB and individual cap 1–10000 kB.
+2. Tall images are split in order. Optional gutter search favors plain bands near the height cap while keeping slice count minimal. Otherwise the cut uses the height cap. No OCR or panel detection. Check seams. Earlier and Later move individual output slices, even those from a single tall source.
+3. We encode PNG and JPEG at hints 40, 52, 64, 74, 82, 88, 93 and 97, then decode every candidate. The error score sums 2R² + 4G² + B² for channel differences. Strong source edges count 4×. Box weight 12× and slice priority 4× stack multiplicatively. Overrides can raise the JPEG floor or force PNG. PNG avoids added compression loss after normalization. A constrained search rounds up extra bytes on larger budgets and reclaims slack, then checks the best fitting uniform JPEG setting. Neither global optimality nor legibility is guaranteed. When blocked, lower a floor, remove a lock or prepare smaller masters.
+4. Extract the exported ZIP. Open reader.html locally to check order and seams. Submit just the numbered images in upload. The budget covers those images, excluding ZIP overhead, viewer and reports. sizes.csv lists bytes. plan.json records settings, source ordinals, y offsets, cut type, CRC32, error and aligned regions. Q100 denotes PNG. Original filenames are omitted. The reports cannot reopen a session. Check platform recompression in the uploader.
+
+Limits
+Static PNG up to 8-bit and 8-bit baseline or progressive RGB or grayscale JPEG. No APNG, CMYK, layers or 16-bit PNG. Transparency becomes white. Everything is re-encoded from browser-rendered pixels. Original JPEG streams, metadata and profiles are not preserved. Use sRGB masters. Browser encoding and colors may vary.
+1–100 sources up to 200 MiB and 60 MP combined. Each at most 8192 × 16000 px and 32 MP. Choose a width cap of 128–1200 px and height cap of 128–2400 px. Up to 100 outputs and 350 MiB of trial encodings. Large inputs need sufficient memory. Cancellation takes effect at a processing boundary.
+Tested with local samples on Windows 11 Chrome and Edge, including a 100-slice Chrome run. No live platform submission, mobile device or macOS testing. Generative AI helped with planning, code, tests, documentation and the design of the programmatically drawn practice comic. See ../LICENSE.

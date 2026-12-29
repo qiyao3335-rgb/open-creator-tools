@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name=viewport content="width=device-width, initial-scale=1"><title>MenuMiles — %%ED%%</title><style>%%CSS%%</style>
+<body><main>
+<header><div class=brand><span class=mark><svg viewBox="0 0 42 42"><path d="M9 31V11L21 23L33 11V31" stroke="currentColor" fill="none" stroke-width="5" stroke-linejoin="round"/><circle cx="21" cy="31" r="3" fill="currentColor"/></svg></span>MenuMiles <em>%%ED%%</em></div><div class=bar><button id=lang>日本語</button><button id=help data-l="How to capture|取得手順"></button>%%IMPORT%%<button id=export class=sun data-l="Export kit ↓|一式を保存 ↓"></button></div></header>
+<section class=setup><div><span class=tag id=type></span><h1 data-l="Same keys, different stop?|同じ入力で、着く先は？"></h1></div>
+<div class=pick><label><small data-l="PRACTICE PAIR|練習用のペア"></small><select id=sample><option value=1 data-l="01 · Detour|01 · 遠回り"></option><option value=2 data-l="02 · One way|02 · 一方通行"></option><option value=3 data-l="03 · Out of scope|03 · 範囲外"></option><option value=4 data-l="+ Lab · Tied routes|＋ 実験 · 同じ手数"></option></select></label>
+<label><small data-l="START FROM|出発点"></small><select id=start></select></label><label><small data-l="REACH|目的地"></small><select id=target></select></label></div></section>
+<div id=message role=status hidden></div><div class=soft id=owner></div>
+<div class=dashboard>
+<div class=playfield>
+<div id=panels><section class="tile mint"><div class=cap><b>A</b><strong id=titleA></strong><span id=countA></span></div><div class=plot id=canvasA></div><div class=foot><small data-l="LANDS AT|到着"></small><b id=landA></b><i id=returnA></i></div></section>
+<section class="tile rose"><div class=cap><b>B</b><strong id=titleB></strong><span id=countB></span></div><div class=plot id=canvasB></div><div class=foot><small data-l="LANDS AT|到着"></small><b id=landB></b><i id=returnB></i></div></section></div>
+<section class=player><div class=proof id=proof>
+<div><div class=eyeline data-l="ALL SHORTEST INPUTS IN A|A の全最短入力"></div><strong id=hit></strong><div id=auditNote></div><div id=details></div></div>
+<div><select id=endpoint aria-label="B endpoints"></select><button id=witness></button></div></div>
+<div class=mode><button id=ref data-l="Replay A|A を再現"></button><button id=sync data-l="Shared route|共通ルート"></button><button id=other data-l="Replay B|B を再現"></button><button id=manual data-l="Try keys|手動操作"></button></div>
+<div class=control><div class=actions><button id=rew title="Restart" aria-label="Restart">↤</button><button id=prev title="Previous" aria-label="Previous">‹</button><button id=next class=sun title="Next" aria-label="Next">›</button><button id=end title="Last" aria-label="Last">↦</button></div><div id=keys></div><b id=tick></b></div>
+<div id=verdict aria-live=polite></div>
+<div class=savedWalk><button id=pinKeys data-l="Pin through this step|ここまで固定"></button><button id=replayPin hidden></button><button id=dropPin hidden data-l="Clear pin|固定を解除"></button><small data-l="1–64 keys · included in ZIP|1〜64 手 · ZIP に収録"></small></div>
+</section>
+<section class=work><div class=join><h2 data-l="Try a change in B|B の変更を試す"></h2><span id=editCount></span><button id=reset data-l="Reset all|全て戻す"></button></div>
+<div class=patch><label><small data-l="CONTROL|対象"></small><select id=origin></select></label><label><small data-l="PRESS|方向"></small><select id=dir></select></label><label><small data-l="SEND TO|移動先"></small><select id=dest></select></label><button id=preview data-l="Preview|試す"></button></div>
+<div id=oldLink class=soft></div><div id=impact aria-live=polite></div><div id=edits></div></section>
+</div>
+<aside class=board><div class=join><h2 data-l="Route board|経路一覧"></h2><small id=total></small></div>
+<div id=meters></div>
+<button id=showRisk><b id=riskValue></b><span><span data-l="Targets with a failing route|失敗する経路がある目的地"></span><small id=riskNote></small></span>↗</button>
+<div class=search><input id=find type=search aria-label="Find a control" placeholder="Filter paths"><button id=flag aria-pressed=false data-l="Issues|要確認"></button></div>
+<div class=headrow><span data-l="DESTINATION|目的地"></span><b>A</b><b>B</b><b>A+B</b></div>
+<div id=results></div><div class=tail data-l="Shortest presses from the start. A+B uses one identical sequence. A dash means no route inside the capture.|数値は最短入力回数。A+B は両方に通じる同一の入力列。横線は取得範囲内に経路なし。"></div></aside>
+</div>
+<footer><span data-l="Static snapshot · No game input · No scene writes|静的な記録 · ゲーム操作やシーン変更なし"></span><span>MenuMiles 1.1 / luojin</span></footer>
+<dialog id=dialog><form method=dialog><button aria-label="Close">×</button></form><h2 data-l="From a running menu|実行中のメニューから"></h2><div id=how></div></dialog>
+</main><script>%%JS%%</script></body></html>

@@ -1,0 +1,33 @@
+#retests:not([hidden]){display:flex;align-items:center;gap:8px 11px;flex-wrap:wrap;margin-top:10px;padding:9px 14px;background:#fff0e5;border-radius:10px;color:#8b3319;border:1px solid #fed9bc}
+#retests div{margin-right:auto}#retests span{display:inline-block;margin-inline:10px;font-size:12px}#retests button{font-size:12px;padding:7px 10px;color:#783611;border-color:#e5bb9d}
+.diagnosis{color:#923413;font-weight:600;overflow-wrap:anywhere}
+#passage,.quick,.walkActions,.mapHead,.tabs,.mapIntro,.mapCaption,.keyMap,.jumpMap,.cutInfo,.brief,.keyMap span{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#passage{background:#e6eeef;border:1px solid #d8e5e4;padding:9px 14px;border-radius:12px;justify-content:space-between;margin-top:12px}
+.quick{flex-wrap:nowrap}.tagPath{background:#0e6358;color:#a6fff3;border-radius:7px;font:700 23px/32px Consolas;text-align:center;flex:0 0 32px}.quick span{margin-left:16px;color:#395a65;font-size:13px}.walkActions button,.brief button,.chips button{padding:7px 11px}
+.chips button[aria-pressed=true]{box-shadow:0 0 0 2px #0d5757;border-color:white}
+.chips{margin:7px 1px}.chips button{font:600 13px Consolas,monospace}
+.dot.needs,.pending{color:#a73317!important}.dot.passed{color:#00695c}.detailnote{font-size:12px;line-height:1.6}.warning{margin-top:12px;background:#ffede3;color:#982b10;padding:8px 11px;border-radius:6px;font-weight:600}
+.brief{margin-top:15px;background:#e7f1f1;padding:11px 12px;border-radius:9px;font-size:13px;justify-content:space-between}.brief span,.brief b{width:100%}
+#atlas{width:min(960px,96vw);padding:24px 28px 18px;max-height:96dvh;border-radius:17px;box-shadow:0 24px 80px #09192849}
+#atlas::backdrop{background:#061c30b5}
+.mapHead>div{margin-right:auto}.mapHead h2{margin:1px 0 0;font-size:22px;line-height:1.2}
+#shut{font-size:21px;padding:3px 11px}.tabs{gap:6px;border-bottom:1px solid var(--line);margin:18px 0 12px;padding-bottom:14px}.tabs button{padding:7px 11px;font:600 14px/1.1 Consolas,monospace}.tabs .hasLoss{color:#983616;background:#fff5e9;border-color:#efc4a8}.tabs button[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:white}
+.mapIntro{font-size:13px;min-height:33px;gap:10px 16px}.mapIntro>b{font:700 15px Consolas,'Yu Gothic UI',monospace}.mapIntro .flag:not(.f2){background:#e7f2f0;color:var(--sea)}.mapIntro button{margin-left:auto;font-size:12px;padding:7px 10px;color:#006354}
+.mapDuo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.mapDuo>div{background:#102c3d;border-radius:11px;color:white;padding:12px 16px 9px;min-width:0}
+.mapCaption{font-size:12px;justify-content:space-between;color:#b7d3e0;gap:4px;margin:0 0 10px}.mapCaption b{color:#f1fbff;font-size:14px}.mapCaption span:last-child{color:#82e8d4;font-weight:bold;font-size:16px}.reading{font:500 12px/1.5 Consolas,'Yu Gothic UI',monospace;color:#daebef;margin-top:9px}
+.board{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));gap:2px;aspect-ratio:13/8;max-width:100%;margin:auto}
+.board .sq{display:grid;place-content:center;border-color:#092438;border-radius:3px;color:#073337;padding:0;font:700 16px/1 'Segoe UI Symbol',sans-serif;position:relative;min-width:0;transition:none}.board .void{background:#143345;border-radius:3px}
+#atlas .can{background:#66dbc2}#atlas .far{background:#7092a8}#atlas .blocked{background:#3f596d}#atlas .lost{background:#ff906e}#atlas .trail{background:#ffe297}
+#atlas .sq.goal{color:#062f40;box-shadow:inset 0 0 0 2px #ffde88}#atlas .sq.start{background:white;color:#103448}#atlas .sq.crack{color:#842609;background:#ffc356}
+#atlas .sq[aria-pressed=true]{outline:2px solid white;outline-offset:1px;z-index:1}
+#atlas .sq:hover,#atlas .sq:focus-visible{outline:2px solid #ffb228;outline-offset:1px;z-index:2;filter:brightness(1.12)}
+.keyMap{gap:7px 15px;margin:10px 0 12px;font-size:12px;color:var(--muted)}.keyMap span{gap:6px}.keyMap i{width:11px;height:11px;border-radius:3px}
+.jumpMap{gap:6px}.jumpMap button{padding:7px 11px;font-size:12px}.jumpMap button[aria-pressed=true]{color:var(--sea);background:var(--pale);border-color:#6bd6c0}.jumpMap span{margin-left:auto;font:600 13px Consolas,'Yu Gothic UI',monospace}
+.cutInfo{padding:9px 14px;border-radius:8px;margin-top:11px;background:#fff1de;color:#7c370a;font-size:13px;justify-content:space-between}
+#atlas .hintMap,#atlas .mapLimit{color:#435b6a;font-size:12px;line-height:1.5;margin:10px 0 0}
+#atlas .mapLimit{margin-top:3px}
+.skipped{padding:24px;background:#f4f7f9;text-align:center;border-radius:10px}.skipped p{margin:6px 0 0}
+@media(max-width:1050px){.quick span{display:block;margin-left:0}.board .sq{font-size:14px}}
+@media(max-width:780px){#atlas{padding:16px}.mapDuo>div{padding:9px}.mapDuo{gap:8px}.mapCaption{font-size:11px}.mapCaption b{font-size:13px}.tabs{margin-top:11px}.mapIntro button{margin-left:0}.board .sq{font-size:12px}.reading{font-size:11px}}
+@media(max-width:640px){#retests span{display:block;margin:3px 0 0}.mapDuo{grid-template-columns:100%}.mapHead{gap:6px}.mapHead h2{font-size:17px}#atlas{padding:12px;border-radius:11px}.mapHead>div{order:1;flex:1}.mapHead #shut{order:2}.mapHead #walkingCSV{order:3;font-size:11px;padding:8px}.mapIntro{font-size:12px;gap:7px}.mapIntro>b{font-size:13px}.mapDuo .board{width:min(100%,365px)}.tabs button,.jumpMap button{padding:7px 8px}.tabs{padding-bottom:10px}#passage{padding:11px}.quick span{font-size:12px}.walkActions{gap:6px}.walkActions button{font-size:12px;padding:8px}.jumpMap span{margin-left:0}.board{gap:1px}}

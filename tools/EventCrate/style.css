@@ -1,0 +1,90 @@
+*{box-sizing:border-box}
+:root{--navy:#182b37;--text:#1c2d3a;--muted:#536774;--paper:#eef2f3;--line:#d7e0e4;--rust:#b44916;--apricot:#ffae6c;--blue:#2858ac;--mono:Consolas,"Courier New",monospace}
+body{font:15px/1.48 "Segoe UI","Yu Gothic UI",sans-serif;color:var(--text);background:var(--paper);margin:0}
+.wrap{width:min(1250px,94%);margin:auto}
+header{background:var(--navy);color:#fff}
+.nav,.brand,.actions,.hero,.ports,.port,.bar,.page,.tabs,#explain,.name,.edge,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nav,.hero,.port,.bar,.page,footer{justify-content:space-between}
+.nav{padding:15px 0}.brand{font-weight:750;font-size:25px;letter-spacing:-.7px}
+small,.badge,code,.page span,.port span,footer{font:600 13px/1.5 var(--mono)}
+.badge{color:#ffbf82;border:1px solid #956340;padding:2px 9px;font-size:12px;border-radius:5px;text-transform:uppercase;letter-spacing:.5px}
+button,input,select{font:inherit;font-size:14px;color:var(--text);border:1px solid #c8d2d8;border-radius:7px;padding:9px 13px;background:white;max-width:100%;min-width:0;cursor:pointer;font-weight:600}
+button:hover:not(:disabled),select:hover{border-color:#5a7bac;background:#f1f6ff;color:#194e8b}
+button:disabled,select:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e39751;outline-offset:2px}
+header button{background:#243e4d;border-color:#456271;color:#fff}
+small{font:700 12px/1.5 var(--mono);color:#667984;letter-spacing:.8px;text-transform:uppercase}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,2.6vw,38px);letter-spacing:-1px;line-height:1.25;margin:3px 0}
+h2{line-height:1.28;font-size:21px;letter-spacing:-.4px;margin:4px 0}
+p{font-size:14px;color:var(--muted)}
+.hero{padding:22px 0 17px;align-items:end}
+.hero small{color:var(--rust)}
+.hero label{display:grid;gap:5px;min-width:min(250px,100%);max-width:100%}
+.ports{gap:0;align-items:stretch;display:grid;grid-template-columns:1fr 55px 1fr}
+.port{min-width:0;background:white;border:1px solid var(--line);border-radius:12px;padding:14px 20px;box-shadow:0 2px 1px #2a425106;border-left:5px solid #ff8f50}
+.port>div{min-width:0}.port strong{display:block;font-size:19px;overflow-wrap:anywhere}
+.port span{color:var(--muted);font-weight:500}
+#from small{color:var(--rust)}#to{border-left-color:#598ade}#to small{color:#275797}
+.link{align-self:center;text-align:center;font-size:25px;color:#59748a}
+#fileHint{margin:10px 0 17px;font-size:13px}
+.workspace{display:grid;grid-template-columns:minmax(245px,26%) minmax(0,1fr);align-items:start;gap:17px}
+aside,.report,dialog,#ready{border:1px solid var(--line);border-radius:13px;background:white;min-width:0;box-shadow:0 3px 6px #192c3a04}
+.block{padding:16px 17px}.block:last-child{border-top:1px solid var(--line)}
+#query{font-weight:400;width:100%;background:#f4f7fa;cursor:text;margin-top:12px}
+.sourceRow{min-height:49px;display:flex;align-items:center;padding:8px 15px;border-top:1px solid #e9eef1;gap:8px;cursor:pointer}
+.sourceRow span,.edge span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sourceRow input{width:17px;height:17px;flex:none;accent-color:#b74812;margin:0 3px 0 0}
+.sourceRow code{font-size:13px;color:var(--muted)}.sourceRow em{margin-left:auto;padding:2px 6px;background:#e5eeff;color:#345597;flex:none;font:600 12px "Segoe UI","Yu Gothic UI",sans-serif;border-radius:4px}
+.sourceRow.checked,.sourceRow:hover{background:#fff2e6;color:#963910;font-weight:600}
+.sourceRow.checked code{color:#963910}.edge{margin-top:10px;font-size:13px;flex-wrap:nowrap;gap:8px}
+.edge code{background:#e8eef4;padding:3px 6px;color:#244979;border-radius:5px}
+.page{border-top:1px solid var(--line);padding:8px 14px}
+.page span{color:#5a717f;font-weight:400}
+.page button{padding:0 10px;min-height:28px;font-size:18px}
+.bar{padding:14px 20px;background:#203746;color:white;border-radius:12px 12px 0 0}
+.bar small{color:#aecbdf}.bar button{border-color:#d3dce2}
+.cta{background:var(--apricot);color:#351d0a;border-color:var(--apricot)!important}
+.cta:hover:not(:disabled){background:#ffc78e;color:#1f2030}
+#status,#error{padding:11px 19px;font-size:14px;line-height:1.45;font-weight:600}
+.caution{color:#74431b;background:#fff1d9}.pass{background:#dff2ec;color:#186149}.blocked,#error{color:#903733;background:#ffe1df}
+#error{margin-bottom:12px;border-radius:9px}
+.tabs{padding:0 13px;gap:3px;border-bottom:1px solid var(--line)}
+.tab{padding:13px 12px 10px;border:none;border-bottom:3px solid transparent;border-radius:0;color:var(--muted);font-size:15px;white-space:pre-wrap}
+.tab.now{border-color:#2858ac;color:#214e97}
+#explain{padding:11px 16px;gap:6px}#explain p{font-size:13px}
+.chip{padding:4px 11px;line-height:1.45;border-radius:6px;font-size:13px}
+.chip.active{color:#fff;background:#29455a;border-color:#29455a}
+#panel{overflow:auto}table{border-collapse:collapse;width:100%;min-width:465px;font-size:14px}
+td,th{padding:8px 18px;text-align:left;border-top:1px solid #e5ebee;overflow-wrap:anywhere;max-width:285px}
+th{font-size:12px;font-weight:700;color:var(--muted);background:#f5f8fb;text-transform:uppercase;white-space:nowrap}
+.ids tr{cursor:pointer}tbody tr:hover{background:#f7faff}
+td code{font-size:14px;white-space:nowrap}
+.label{border-radius:5px;padding:2px 7px;font:600 12px "Segoe UI","Yu Gothic UI",sans-serif}
+.label.E{background:#ede8ff;color:#593e9c}.label.V{background:#d9f3ee;color:#17614d}.label.S{background:#e1ecfd;color:#204f95}
+.prior{color:var(--rust);font-weight:550}.muted{color:#6d7b83;font-size:13px}
+.fresh{color:#215697;background:#eff5ff;border-radius:6px;padding:3px 8px}.look{color:#233748;border:none;background:transparent;padding:2px 0;font-family:var(--mono);text-decoration:underline dotted #89a7b7;text-underline-offset:3px}
+.name{gap:9px}.danger{color:#aa3123}#pad{padding:10px 18px 14px;border-top:1px solid var(--line);font-size:12px}
+.blank,#ready{padding:18px;font-size:14px}
+#download{padding:9px 0;min-height:30px;color:#155c46}
+footer{border-top:1px solid #cfdbdf;font-size:12px;padding:14px 0;font-weight:400;color:var(--muted)}
+dialog{padding:24px;width:min(580px,94vw)}dialog form{float:right}dialog p{margin-top:14px;line-height:1.7}
+dialog::backdrop{background:#11243591}
+[hidden]{display:none!important}
+@media(max-width:1070px){.workspace{grid-template-columns:245px minmax(0,1fr)}.bar,.block{padding:12px}.bar h2{font-size:18px}td,th{padding:8px 10px}.sourceRow{padding:9px;font-size:14px}.hero h1{font-size:26px}.tab{padding:10px 8px;font-size:14px}.port{padding:11px 13px}.port button{font-size:13px;padding:8px}.edge{gap:6px}}
+@media(max-width:810px){.workspace{grid-template-columns:minmax(0,1fr)}#eventList{max-height:185px;overflow:auto}.ports{grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr)}.port{align-content:space-between}.hero label{width:100%}.hero{padding-top:17px}.hero h1{font-size:25px}.block:last-child{display:none}.nav{padding:11px 0}.bar .actions{width:100%}.bar button{flex:1}.port strong{font-size:16px}}
+@media(max-width:485px){.brand{font-size:19px;gap:5px}.brand svg{width:32px}.ports{grid-template-columns:1fr;gap:8px}.link{display:none}.port button{font-size:12px}.tabs{padding:2px}.tab{font-size:13px;padding:8px 5px}.hero h1{font-size:23px}.bar button{padding:8px}.bar{padding:12px}.nav button{font-size:12px;padding:7px}.nav,.actions{gap:5px}}
+#status{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.visit,.findEntry{background:transparent;color:inherit;border:1px solid currentColor;padding:3px 9px;font-size:13px}
+.findEntry{color:#245593;font-size:12px;white-space:nowrap}
+.sourceRow:focus-within{outline:2px solid #31619c;outline-offset:-2px;background:#edf4ff}
+#explain .tipLine{width:100%;line-height:1.55}
+.outside .location{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px}
+.location span{font-size:13px;color:#496273;overflow-wrap:anywhere}
+.outside .role{display:grid;gap:2px}
+.outside .role small{font-size:12px}
+.outside td:first-child{max-width:250px}
+.outside tr:nth-child(even){background:#f7f9fb}
+@media(max-width:1190px){.tab{padding:11px 8px;font-size:14px}.outside td{padding:8px 9px}}
+#explain .legend{color:#536774;font-size:12px}
+.outside .location code{white-space:normal}
+.port span{overflow-wrap:anywhere}

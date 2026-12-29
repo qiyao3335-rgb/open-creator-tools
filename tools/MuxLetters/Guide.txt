@@ -1,0 +1,92 @@
+MuxLetters 1.1   /   luojin   /   English + 日本語
+
+WHAT IT CHECKS
+Compare two font sets against the SAME external ASS script. Use the final script that you control. No embedded subtitle tracks are extracted, verified or synchronized. The application reads font attachments from a finalized Matroska file, or standalone font files you supply. There is no installation, project write or network request.
+
+GET STARTED
+Extract the ZIP and open the HTML in a current desktop Chrome browser with JavaScript and downloads enabled. 日本語 changes the UI. CSV and report headings are in English. Reloading clears your work.
+Both editions start with original test data. Each mock MKV carries small synthetic fonts for measurement only. The example outlines are not typefaces for typesetting. No fonts are installed or provided for reuse.
+
+1. Select WAVE, WAIT at 0:02. Both sets have regular Pier Sans. Each W advances by 0.72 em in A and 0.94 in B. With two W's that adds 0.44 em. Check line breaks in your player.
+2. At 0:04 the new Beacon East subset lacks two code points, 潮 and the crab. The font family is still present.
+3. Try New gaps. NOW requests a missing bold face and GRAND a missing family. The =42 line has an existing issue in both sets. It is under Delivery issues and does not count as a new gap.
+4. Select Review ZIP. Extract the resulting ZIP. Use Review.html to jump to the right times in your player manually. Do not share it without checking the contents.
+
+YOUR DATA   /   PRO
+Select Open files. Choose one UTF-8 ASS v4+ file, including explicit Format lines in the [V4+ Styles] and [Events] sections. Each font set can be a single finalized .mkv or .mks file or a multi-selection of loose static .ttf, .otf, .ttc or .otc files. A is your reference, B is your proposed delivery. For example, select your production fonts for A and the final MKV for B. No installed fonts are searched. The same script is used for both sides even if you selected two different videos. The demo is limited to the included exercise.
+Check which files are on each side before comparing. A Matroska file without detected font attachments is a valid empty set. If an input fails, the earlier comparison remains on screen. Close the dialog, or choose new inputs and try again. On long scans Cancel stops the next read and discards that run. Use your own files or get permission to process them. Check font licenses separately.
+
+NEW IN 1.1   /   FONT DESK
+Open Font desk, then Try TTC example. The first run contains W and Cyrillic Ф. In A, W maps to the regular face in Dock.ttc, but Ф was already unavailable. In B, only a bold Pier Sans remains. Version 1.0 could omit this run from New gaps. It now flags the lost exact match even when the original run was partially covered. Unresolved means the requested face cannot be selected. Newly unmapped requires a known face on both sides. Neither predicts the final player's fallback. If you used 1.0, rerun the comparison from the original files.
+
+Open All faces to inspect each supplied file. Within A or B the file numbers start at 1. For a collection, #0 is the first face. Two faces can share the same internal name. A duplicate exact match is left unresolved. Click the run count to see only that face's requests. Counts are based on exact name or alias and style matches before checking coverage. A zero-use face may still be needed by a player. Do not remove fonts based on this number. Show all clears the focus.
+
+Fix in B groups missing names, styles, duplicate matches, unmapped characters, changed advances and attachment type warnings. Search for a requested name or a code such as U+6F6E. Select the run count to jump to those cues. The list covers the whole script even when a filter is active. To recheck a delivery, keep the script and A and choose a replacement B via Open files. Choosing a practice example replaces the current view.
+
+Fix list CSV exports every B group. It omits raw dialogue, line numbers, times, source paths and attachment filenames. It retains requested font names, style settings, character codes and counts. Review this information before sharing. Character codes may identify the script. Code points are sorted. More than 512 per group produces numbered parts with repeated group counts. The unresolved count is the number of distinct previously mapped code points whose B face cannot be selected. The full private ZIP also includes this table as FixList.csv.
+
+WHY THE SAME FILE CAN LOOK DIFFERENT
+In Font desk, choose Try MKV types. Two test MKVs carry identical Dock.ttc bytes. B uses the standard font/collection media type. The tested FFmpeg subtitles filter skipped this attachment, while it selected all four faces for A. The images differed in 20 of 21 synthetic frames. This is a compatibility warning about the filter. It does not mean font/collection is invalid, and a recognized type does not establish that the font will load. Do not change metadata blindly. Render a short section with the intended playback or burn-in pipeline and check font selection.
+
+TYPE in the review track points to a matched font with a media type outside the list observed in that test. Either A or B can trigger Manual review. FixList.csv includes B only. Fonts.csv records the attachment media type, the review flag and exact-run counts by face. Loose files have no attachment media type. Runs.csv adds source and face numbers, unresolved_from_a and the warnings on each side. Both manual flags and attachment findings can overlap other counts.
+
+READING THE RESULTS
+A run is a consecutive piece of text with one requested family, weight and italic flag. A cue can contain several runs. The top row counts distinct dialogue lines in each category. A line can count in several categories. Select a count to filter the list. Search by text, style, font, source filename or ASS time. Top counts and exports always cover all runs.
+Name absent means no matching internal family or alias in the supplied set. Style absent means the family exists but the requested weight and slant do not match. Multiple matches are left unresolved. Mapped only checks for a nonzero glyph ID. It does not guarantee a useful outline. Unmapped lists code points with no mapping in that face. New gaps counts distinct lines where a mapped character is no longer verifiably covered, including an unavailable or ambiguous exact face. Check B also includes pre-existing issues. Recovered requires complete coverage in B where A had an issue.
+Width change compares nominal horizontal advances in units per em for code points mapped on both sides. It can flag changes even if the total width is unchanged. A run total is blank when any required glyph is missing. This is not a measurement of the shaped or rendered line. The visible text uses your browser's UI fonts. Check the final video in the intended player. Styling, kerning, ligatures, script shaping, font synthesis, wrapping, variation sequences, font substitution, effects and player settings can all affect the result.
+
+CHECKPOINTS FOR THE PLAYER
+Review SRT saves a separate timing track. Load it as external subtitles for a review pass. Use the original ASS in another pass to see its actual presentation. QC flags use script times and source line numbers such as L18. GAP means newly missing coverage, CHECK means a delivery issue, WIDTH means a changed advance, RESTORED means the run regained coverage, MANUAL calls for visual review. These are English codes in both UI languages.
+All flagged lines are included regardless of filters. Simultaneous problems are split into non-overlapping windows showing the active flags and up to four line numbers, then the extra count. Zero-duration cues are skipped. If there is no flagged time range, the SRT button is disabled and there is no track in the ZIP. Otherwise the same file is in the ZIP as Checkpoints.srt. There is no dialogue or filename in the SRT. Its timing and line numbers can still be sensitive. This track is for checking only. Keep it out of your finished release.
+
+PRIVATE EXPORT
+Review.html lists flagged runs. Runs.csv includes every measured run, text, source line, requested font, timing, side-by-side measurements and check flags. Widths.csv records both advance values, units per em and the change per occurrence. Issues.csv groups misses by set, requested font, style and code point with a first example. Fonts.csv inventories the selected fonts by internal name and filename. No video, font binaries or script file are copied into the report, but dialogue and names are present. Import CSV as UTF-8 text. Formula-like values are prefixed with an apostrophe. L identifies a source line, # a run. Times come from the supplied ASS script.
+
+LIMITS
+Windows desktop Chrome 159 tested. ASS v4+ only, UTF-8 up to 2 MiB, 1,024 styles, 20,000 Dialogue events, 40,000 runs and 400,000 visible UTF-16 units. Standard timestamps use H:MM:SS.cc. Comment events and drawing commands are excluded. Common overrides \fn, \b, \i, \r, \p, \q and breaks \N, \n, \h are handled. Embedded ASS fonts are ignored. Check transformations, vertical text, unusual overrides, bidirectional controls and complex scripts manually. A manual flag is a prompt, not exhaustive coverage.
+Static Unicode TTF/OTF fonts with standard name records, OS/2, hmtx and Unicode cmap format 4 or 12. Static TTC/OTC versions 1 and 2 are supported, including shared tables. All members must be readable. Up to 128 files and 128 faces per set. Individual TTF/OTF files up to 32 MiB, collections up to 128 MiB, total 128 MiB per set. Decoded name records are limited to 8 MiB and cmap tables to 64 MiB per set counting each face. No variable fonts, WOFF, WOFF2 or system fallback. Collection signatures and font licenses are not validated. A recognized unsupported font can stop the comparison. Use loose supported fonts in that case. Matroska input must have a single segment and known-size child elements. Up to 1 TiB per container, 512 attachments and 150,000 visited headers. The reader seeks over media clusters. It does not verify media integrity, decode video, compare embedded subtitle tracks, extract or redistribute fonts, or modify any source.
+Checked 42 faces in 16 local system collections against fontTools. Tested synthetic files with FFmpeg n8.1.3 and libass API 0x1705000. The application does not include these tools or any system fonts. No production player, commercial font collection or actual delivery has been verified.
+
+日本語
+
+■ 1.1 の使い方
+
+「書体一覧」から「TTC を試す」を選ぶと、W とキリル文字の Ф が並ぶ例を確認できます。A には W があり、Ф は元からありません。B では太字しかないため、標準書体の W も確認できません。1.0 では元から一部の文字がない場合に、新たな不足を見落とすことがありました。元のファイルでもう一度照合してください。
+
+「書体を確認」にはコレクション内の各書体が並びます。A・B 内のファイル番号は 1 から、コレクション内の番号は #0 から始まります。同名・同じ太さ・同じ斜体設定の候補が複数ある場合は判定を保留します。右の件数を選ぶと、その書体に一致した区間を開けます。使用数が 0 でもプレーヤーが使う可能性があるため、これだけで削除を判断しないでください。
+
+「納品側の修正」には B の不足、候補の重複、字送りの差、添付形式の注意をまとめます。要求書体名や U+6F6E のような文字コードで検索できます。右側の件数から該当する区間に絞り込み、「解除」で全件に戻せます。再確認は同じ字幕と A を使って B を差し替えます。作例を開くと現在の表示が切り替わります。
+
+「修正一覧 CSV」は絞り込みに関係なく B の全グループを書き出します。台詞、時刻、行番号、元のファイル名は出力しません。指定書体名、文字コード、件数などは残るため、共有前に確認してください。文字コードが 512 個を超えるグループは分割し、同じ件数を各行に記載します。合計時の重複にご注意ください。確認表 ZIP にも FixList.csv が入ります。
+
+「MKV の形式を試す」の A と B に入っている TTC の中身は同一です。検証環境の FFmpeg 字幕フィルターは A の 4 書体すべてを使い、標準の font/collection を指定した B の添付を読み飛ばしました。合成テストの 21 フレーム中 20 フレームに差が出ました。この形式自体は有効です。別の環境でも同じ挙動になるとは限りません。形式を安易に変更せず、本番と同じ環境で短い映像の再生や字幕の焼き付けを確認してください。
+
+確認用 SRT の TYPE は、検証したフィルターが認識した一覧にない形式を示します。A または B の一致書体で該当した行は目視確認になります。認識される形式でも読み込みに成功する保証はありません。Fonts.csv には添付形式と書体ごとの一致数、Runs.csv には出所、書体番号、形式の注意、A で対応し B で判定できない文字コードが追加されます。B の書体がない場合や複数候補の場合には、文字の収録有無までは断定できません。
+
+■ 目的と練習
+同じ外部 ASS 字幕に対し、制作用 A と納品用 B の 2 組のフォントを比較します。動画内の字幕トラックは読み取りません。映像と字幕の同期や再生結果は別途ご確認ください。
+ZIP を展開し、PC 版 Chrome で HTML を開きます。JavaScript とダウンロードを有効にしてください。「日本語」で画面を切り替えます。出力の見出しは英語です。通信、インストール、元ファイルの変更は行いません。再読み込みで結果は消えます。
+練習用データはオリジナルの測定用フォントを含む模擬 MKV です。実際の組版に使うフォントではありません。
+0:02 の WAVE, WAIT では、W の字送りが 0.72 em から 0.94 em に変わり、2 文字で 0.44 em 増えます。0:04 ではフォント名が同じでも「潮」とカニの絵文字が B にありません。「新たな不足」では太字がない NOW や、ファミリー名が見つからない GRAND も確認できます。=42 は元から不足している例です。
+「確認表を保存」で ZIP を保存し、展開した Review.html で時刻を確認します。実際の映像はプレーヤーで再生してください。
+
+■ Pro で自分のデータを比較
+「ファイルを開く」で UTF-8 の ASS v4+ 字幕を 1 件選択します。[V4+ Styles] と [Events] の Format 行が必要です。A と B にはそれぞれ完成した MKV・MKS 1 本または静的 TTF・OTF・TTC・OTC を複数選択できます。例えば A を制作時のフォント一式、B を納品用 MKV にします。Demo は付属の練習専用です。
+両方に同じ外部字幕を使います。システムのフォントは検索しません。フォント添付のない MKV は空の組として扱います。失敗時は前の結果を保持します。読み込みのキャンセルは次の読み取りで停止し、今回の結果を破棄します。利用権限のあるデータでご使用ください。フォントのライセンスは別途ご確認ください。
+
+■ 結果
+フォント名、太さ、斜体の指定が共通する連続した文字を 1 区間とします。上部は項目ごとの字幕行数で、重複があります。件数を押すと絞り込めます。文字・スタイル・フォント・ファイル名・時刻で検索できます。集計と出力は常に全件です。
+内部名または別名を照合し、太さと斜体が一致する候補を使います。候補が複数ある場合は断定しません。未収録は Unicode の割り当てがない文字です。割り当てがあっても字形の見た目は保証できません。新たな不足は A で対応できた区間や文字が B で欠けた場合です。納品側の要確認には以前からの問題も含みます。
+字幅の変化は両方で対応する文字の字送りを em 単位で比較します。合計が同じでも文字ごとに変化があれば表示します。欠けた文字のある区間は幅を空欄にします。画面の文字はブラウザーの書体です。カーニング、合字、代替フォント、複雑な組版、改行、効果などを含む実際の表示はプレーヤーで確認してください。
+
+■ 確認用 SRT
+「確認用 SRT」を押し、外部字幕として読み込むと、字幕の時刻に指摘と元の行番号（例 L18）を表示します。本来の表示は元の ASS に切り替えて別途ご確認ください。GAP は新たな不足、CHECK は納品側の問題、WIDTH は字幅の差、RESTORED は改善、MANUAL は目視確認です。コードは英語です。
+絞り込みにかかわらず対象の全行を使います。同時に発生する項目は重ならない時間区間に分け、最大 4 行の番号と残り件数を表示します。長さが 0 の区間は除きます。対象がないときはボタンが無効になり、ZIP に SRT は入りません。対象があれば ZIP にも同じ Checkpoints.srt が入ります。台詞やファイル名は含みません。時刻と行番号の取り扱いにご注意ください。納品物には入れないでください。
+
+■ 非公開の確認表
+Review.html は要確認の区間、Runs.csv は全区間の台詞と時刻、Widths.csv は字送りの差、Issues.csv は不足項目別の最初の例、Fonts.csv はフォント一覧です。映像やフォント本体は収録しませんが、台詞やファイル名を含みます。共有前に内容を確認してください。CSV は UTF-8 の文字列として取り込みます。数式に見える値には先頭にアポストロフィを付けます。
+
+■ 制限
+外部 ASS v4+ は 2 MiB、1,024 スタイル、台詞 2 万行、4 万区間、表示テキスト 40 万 UTF-16 単位まで。時刻は H:MM:SS.cc です。主な \fn、\b、\i、\r、\p、\q と改行・空白を扱います。コメント行と描画命令は除外します。ASS 内の埋め込みフォントは使いません。変形、縦書き、特殊タグ、複雑な文字の組み合わせなどは目視確認してください。
+標準的な内部名、OS/2、hmtx、Unicode cmap 形式 4 または 12 を持つ静的 TTF・OTF が対象です。全書体が読み取れる静的 TTC・OTC 形式 1 と 2 にも対応。1 組 128 ファイル・128 書体、TTF・OTF は各 32 MiB、コレクションは各 128 MiB、合計 128 MiB まで。各書体の名前レコードの合算上限は 8 MiB、cmap は 64 MiB です。可変フォント、WOFF・WOFF2 は非対応。署名や利用許諾は確認しません。非対応の添付で処理できない場合は対応する単体ファイルを選んでください。
+Matroska は 1 セグメント、子要素のサイズが確定したファイルが対象です。各 1 TiB、添付 512 件、処理対象のヘッダー 15 万件までです。動画の完全性や字幕トラックの検証は行いません。Windows 版 Chrome 159、自作サンプルと FFmpeg で検証。商用フォント一式や実際の納品先プレーヤーでの再生は未検証です。

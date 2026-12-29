@@ -1,0 +1,92 @@
+BezelFold 1.1   /   luojin
+
+01   Start with the practice button
+Extract the ZIP and open its HTML file in desktop Chrome on Windows. All processing is local. The four original pixel buttons share a 112 × 44 canvas. The compact PNGs are 46 × 34 with a 6 × 4 repeating center. A separately drawn Hover at 178 × 56 checks the new size. Try a 3 px fault. Pink marks every changed pixel and export pauses. Restore clean art to continue. Demo works only with this example.
+
+02   Prepare your set in Pro
+Use my PNGs starts a blank set. Add Normal first, then up to three optional states with identical canvas dimensions and alignment. Use a single unlabelled button per file. Remove text, cursors and focus rings. Replacing Normal clears all states, references and cut settings after confirmation. Replacing another state retains its reference so you can retry a revision. Close or reload discards everything.
+
+Static PNG only, 4 MiB per file. Source width and height 8–512 px, reference width 3–1024 px and height 3–512 px. Non-interlaced 8-bit grayscale, grayscale-alpha, RGB, RGBA or 1/2/4/8-bit indexed. No APNG. Output is RGBA8 without profiles, DPI, palette or metadata. Work in sRGB. Transparent RGB is compared too. Rendering and color management in other apps can differ.
+
+03   Read the measurements
+Each border is the minimum number of pixels to protect, starting at one. Increase it to hold an ornament intact. Each axis is searched independently for a central band shared by every state. It must span the middle and contain at least two exact repeats. Periods from 1 to 32 px are tested. The smallest exact retained length wins, then the shorter period, then balanced edges. Matching colors can hide an unintended break. Inspect the seams.
+
+Fixed means no qualifying band or a manual lock. That dimension must stay at the source size. At least one axis must compress. Photography, gradients, labels, centrally placed badges, noisy or misaligned states may prevent folding. Try isolating an overlay or separating incompatible states. Percent saved measures pixel area, not compressed bytes or runtime performance.
+
+04   Test a second size
+Original size reconstructs every loaded state and compares raw RGBA. This alone cannot prove other sizes. A new edge can end mid-repeat. Snap chooses the nearest size that reaches the opposite border at the original pattern phase. Aligned min. is the smallest such size with room for one tile. Sizes below it are excluded. Guides are screen overlays only. The displayed zoom may be reduced to fit.
+
+In Pro select a state and add an optional second drawing of it, with matching pixel scale, using Choose reference PNG. It never participates in finding the cuts. Difference shows changes against this reference at its size. The four numbers are inclusive left, top, right, bottom coordinates starting at zero. A mismatched, too small or locked-axis reference blocks the entire set until corrected or explicitly removed. Proof size selects the corresponding output dimensions. Any size lacking its own reference is a prediction.
+
+05   Fit captions separately
+The scene button.tscn keeps texture borders, artwork minimum and caption padding independent. In 1.0 the content margins already used the artwork minimum before you typed. Adding PLAY to a 131 × 36 button with fixed height made it 59 pixels high in Godot 4.5.1 with the default 16 px font. In the 1.1 button scene it stays 36 pixels high. Use this scene for text. The existing buttons.tres theme remains available for empty controls.
+
+Enable Label fit to check your captions. The three built-in readings are PLAY, SETTINGS and CONTINUE in our Godot 4.5.1 setup. They are examples. Enter 1 to 32 measurements, one width × height per line, in whole logical pixels. Use the size of the text on a plain Button without margins, including line height. Do not type the words in this box. Manual dimensions use a 16 px font override in the scene. To specify a different size use the meter header described below.
+
+Pro includes a separate optional Godot meter. Download Get Godot meter from the Label fit section. Unzip in a new directory outside your game. Review the included meter.gd script before running it. The meter uses a plain, unwrapped Button with empty styles and no icon. To use a font you are licensed to test, place one font.ttf or font.otf beside the meter's project.godot before import. Default font is used if neither is present. In Godot 4.5.1 import the meter project, wait for import to finish and run the main scene. Enter one complete caption per line, 1–180 characters, no blank lines or tabs, up to 32 lines. Choose a size from 6–128 px. Press Measure all lines and copy the entire result, including the first line, to Label fit. The numbers are rounded up. The first line uses BF1, font size and either DEFAULT or CUSTOM. Example
+
+BF1 16 DEFAULT
+39x23
+74x23
+83x23
+
+The meter does not send messages, modify a game, write results to a file or automatically access the clipboard. Neither the meter nor a font is included in a theme ZIP. If you use CUSTOM, apply the same font to your final Button yourself. The font size is set in button.tscn. Translation, locale, fallback, outlines, font import options, icons, wrapping, clipping and container layout can affect text. Check real glyphs and all states. This compares minimum sizes only.
+
+Adjust the four text paddings separately from the border cuts. In Resized view, the white dashed rectangle is the available area. The gold rectangle spans the largest measured width and height, possibly from different lines. Pink flags overflow. This overlay is not part of the exported textures. Too-large rows block export. Fit + align grows to the next matching repeat size without shrinking either dimension. If the letters fit but padding prevents placement, Trim padding reduces the affected pair proportionally. Inspect the new outline for overlap with decoration. A locked axis stays at the source size. You may need smaller type or a shorter caption. Switching off Label fit removes both custom padding and checks. Replacing Normal resets the label settings.
+
+06   Take it to Godot
+Save theme ZIP and unpack into a fresh directory. Open preview/project.godot in Godot 4.5.1, wait for PNG import and run the preview scene. The top button reacts to input. Other rows are static style swatches. Window scaling can alter the view.
+
+For your own project, copy only the bf_ folder under preview to res:// without renaming it. Choose a unique name before export to avoid collisions. Do not overwrite project.godot. For a caption, instantiate bf_…/button.tscn and set the Button text. It has its own theme, Nearest filter and custom minimum size. It starts blank and contains no script. Applying buttons.tres over it would replace the label settings. Use buttons.tres and individual StyleBoxTexture files for plain art. A fixed axis must still be held to its original size by your layout. A minimum size cannot prevent a parent from making the button larger.
+
+Pressed handles hover_pressed. Missing states use Normal. A separate focus outline remains visible. renders holds requested-size PNGs, originals holds re-encoded source PNGs. References and actual captions are excluded. layout.json records cuts, checks, fallback roles and dimensions. phase-sizes.csv lists independent aligned sizes meeting both minima. A list can be empty if your exact requested dimension fits only off-phase near the size limit. With checks enabled, label-fit.csv lists space remaining for each measurement. Protect any private artwork.
+
+Tested on Windows desktop Chrome, including independent pixel reconstruction, headless import and text-size checks on Godot 4.5.1. No GPU screen comparison, console or commercial game test. Independent utility. AI assisted development, translation, testing, writing and visuals. See ../LICENSE.
+
+--- JP ---
+BezelFold 1.1   /   luojin
+
+01   作例で試す
+ZIP を展開し、Windows のデスクトップ版 Chrome で HTML を開きます。オフラインで動作します。4 状態の元絵は 112 × 44 px。中央の 6 × 4 px を繰り返すことで 46 × 34 px の素材にまとめます。ホバーには別途描いた 178 × 56 px の比較画像があります。「3 px の差を試す」で異なる画素がピンクになり、出力を停止します。「正しい絵に戻す」で解除できます。Demo はこの作例専用です。
+
+02   Pro に自分の PNG を読み込む
+「自分の PNG を使う」で空のセットを開始します。通常を先に読み込み、同じ寸法・位置合わせのホバー、押下、無効を任意で追加します。1 ファイルにボタン 1 個。文字、カーソル、フォーカス枠はあらかじめ外してください。通常を変更すると、確認後に他の状態・比較画像・保護設定を消去します。他の状態を差し替えると比較画像は残ります。ページを閉じたり再読み込みしたりすると作業内容は消えます。
+
+静止 PNG、各 4 MiB 以内。元絵は各辺 8～512 px。比較画像は幅 3～1024 px、高さ 3～512 px。非インターレースで、8 ビットのグレースケール、グレー＋アルファ、RGB、RGBA および 1・2・4・8 ビットのインデックス画像に対応。APNG は非対応です。出力は RGBA8。プロファイル、解像度情報、パレット等は保持しません。sRGB を推奨。透明画素の RGB も比較します。描画環境によって色が変わることがあります。
+
+03   結果を読む
+縁の最小幅は各 1 px 以上。飾りを残すには値を増やします。全状態で共通して使える中央の帯を縦横別に探します。中央を含み、同じ模様が少なくとも 2 回続くことが条件です。周期は 1～32 px で、最も小さくなる素材を優先します。同点時は短い周期、次に左右または上下の均等さを優先します。意図しない境界が同色に隠れる場合もあるため、必ず絵を見てください。
+
+「固定」は手動で固定したか、繰り返しが見つからなかった軸です。ゲーム内でも元寸法を守ってください。両軸とも固定なら出力しません。中央の文字、飾り、グラデーション、写真、ノイズ、位置ずれがある絵には向かない場合があります。装飾を別レイヤーに分けるか、状態の組み合わせを見直してください。削減率は画素数の比較で、ファイル容量や処理速度の保証はありません。
+
+04   別サイズで検証
+元寸法への再構成は全状態で RGBA を比較します。別のサイズでは端に模様の一部だけが残ることがあります。「周期に合わせる」で元絵と同じ位置で模様が終わる最寄りのサイズを選べます。周期一致の最小値は模様 1 個以上が入る最小の整合サイズで、それ未満は指定できません。境界線は出力に含まれません。画面幅により縮小表示します。
+
+Pro では状態を選び、同じボタンを同じ画素スケールで別サイズに描いた PNG を「比較 PNG を選択」で追加できます。比較画像は境界の計算には使いません。「差分」は比較画像の寸法で検査します。座標は左、上、右、下の順で、0 から始まり両端を含みます。不一致、寸法不足、固定軸の変更があれば修正または明示的に比較を解除するまでセット全体の出力を止めます。「照合サイズ」でその寸法に戻ります。比較画像がないサイズは推定です。
+
+05   ボタンの文字枠
+1.0 では絵の最小寸法を余白だけで確保していたため、文字を入れるとボタンが大きくなる場合がありました。Godot 4.5.1 の標準フォント 16 px で、高さ固定の 131 × 36 に PLAY を入れると高さが 59 px になりました。1.1 の button.tscn では絵の最小寸法と文字の余白を別に管理し、この例は高さ 36 px のままです。従来の buttons.tres は文字なし用に残しています。
+
+「文字枠の確認」で「寸法を確認」をオンにします。初期の 3 行は PLAY、SETTINGS、CONTINUE を Godot 4.5.1 で測った見本です。ご自身のボタン名の実測値に置き換えてください。余白なしの Button で文字と行の高さに必要な最小寸法を、幅×高さ、論理 px の整数で 1 行 1 件、最大 32 件入力します。ここには単語を入力しません。寸法だけを入力した場合は 16 px を指定したシーンになります。
+
+Pro では任意の計測用プロジェクトも利用できます。「計測用 ZIP」を保存し、ゲームとは別の新規フォルダに展開してください。同梱の meter.gd を確認してから実行します。アイコン、折り返し、余白のない Button で計測します。別のフォントを使う場合は利用権を確認し、font.ttf または font.otf のどちらか 1 つを計測用 project.godot の横に置きます。どちらもなければ標準フォントを使用します。
+
+Godot 4.5.1 にインポートし、処理完了後にメインシーンを実行。ボタン名を 1 行 1 件で入力します。空行やタブを除き、1 行 180 文字、32 行までです。文字サイズは 6〜128 px。「全行を計測」を押して、出力された数値を先頭行ごと文字枠の欄に貼り付けます。寸法は切り上げ。先頭行は BF1、サイズ、DEFAULT または CUSTOM です。例
+
+BF1 16 DEFAULT
+39x23
+74x23
+83x23
+
+計測用スクリプトは通信、ゲームの変更、結果のファイル保存、クリップボードの自動処理を行いません。計測ツールとフォントはテーマ ZIP に入りません。CUSTOM はゲーム側の Button に同じフォントを別途指定してください。文字サイズは button.tscn に設定されます。翻訳、言語、代替フォント、縁取り、インポート設定、アイコン、折り返し、切り詰め、コンテナで結果が変わります。判定は最小寸法だけです。実際の字形や枠との重なりも確認してください。
+
+文字の余白は絵の縁と別に指定します。変更後の表示では白い破線が内側、黄色は全候補の最大幅と最大高を合わせた枠、ピンクは超過です。線や文字は PNG に入りません。超過時は出力を停止します。「拡大して周期を合わせる」で縮小せずに収まる寸法を選びます。余白だけが原因なら「余白を縮める」で該当する組の比率を保ちながら調整し、飾りとの重なりを確認してください。固定軸は元の長さを維持します。必要なら文字を短くするか小さくします。確認をオフにすると文字余白は 0 になり、寸法の検査が外れます。通常の絵を変更すると文字設定も初期化されます。
+
+06   Godot で使う
+テーマ ZIP は新規フォルダに展開。Godot 4.5.1 で preview/project.godot を開き、PNG のインポート完了後にメインシーンを実行します。上段が操作用、下段は各状態の見本です。ウィンドウ倍率によって見え方が変わります。
+
+自分のゲームには preview 内の bf_ から始まるフォルダだけを、名前を変えずに res:// 直下へコピー。事前に重複しないフォルダ名を指定してください。既存の project.godot は上書きしません。文字入りには bf_…/button.tscn をインスタンス化し、Button の text を指定してください。専用テーマ、Nearest、最小寸法を設定済みです。初期状態は文字なし、スクリプトなし。上から buttons.tres を割り当てると文字設定が置き換わります。文字のない用途には buttons.tres や個別の StyleBoxTexture を使用できます。最小寸法だけでは親による拡大を防げないため、固定軸はレイアウト側でも元の長さを維持してください。
+
+hover_pressed は押下、未指定の状態は通常で代用。フォーカス枠は別です。renders は指定寸法の PNG、originals は再出力した元絵です。比較画像や実際の文字列は含みません。layout.json に境界や設定、phase-sizes.csv に最小寸法を満たす周期一致の幅と高さを記録します。上限付近で周期に合う寸法がなければ候補欄は空です。文字確認時は label-fit.csv に各行の余りも記録します。私有素材の共有にご注意ください。
+
+Windows 版 Chrome での操作、独立した画素復元、Godot 4.5.1 のヘッドレス読み込み・文字寸法を確認しました。GPU での画面比較、家庭用ゲーム機、商用ゲーム本体では未検証です。非公式ツールです。開発、翻訳、テスト、文章、図版に AI を使用しました。../LICENSE をご確認ください。

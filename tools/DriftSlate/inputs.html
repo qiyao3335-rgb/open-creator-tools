@@ -1,0 +1,9 @@
+<dialog id="importer"><div class="bar"><h2 data-k="open"></h2><button id="cancel" data-k="close"></button></div>
+<p data-k="limits"></p>
+<fieldset><legend data-k="reference"></legend><div class="bar"><input type="file" id="a" accept=".wav" aria-label="A"><select id="ca" aria-label="A channel"><option value="0">L / Mono</option><option value="1">R</option></select></div></fieldset>
+<fieldset><legend data-k="guideB"></legend><div class="bar"><input type="file" id="b" accept=".wav" aria-label="B"><select id="cb" aria-label="B channel"><option value="0">L / Mono</option><option value="1">R</option></select></div></fieldset>
+<label class="row hint"><span data-k="hintLabel"></span><input type="number" step="0.001" value="0" id="hint" min="-3600" max="3600"> s</label><p data-k="hintTip"></p>
+<fieldset><legend data-k="extras"></legend><input type="file" multiple id="extra" accept=".wav"><p data-k="companion"></p><label class="tick"><input type="checkbox" id="confirm"><span data-k="confirm"></span></label></fieldset>
+<p class="alert" role="alert" id="problem"></p>
+<div class="bar"><button id="clear" data-k="clear"></button><button class="accent" id="scan" data-k="scan"></button></div>
+</dialog>

@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+*.exe
+*.zip
+.DS_Store
+Thumbs.db
+/tools/*/release/

@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>CelTether %ED% 1.1</title><style>%STYLE%</style></head>
+<body><header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 50 47" aria-hidden="true"><path d="m6 2h27v9H15v18H6Z" fill="#c6fb79"/><path d="M43 44H16v-9h18V17h9Z" fill="#a599ff"/><path d="M19 15h11v16H19Z" fill="#fc8e76"/></svg>CelTether<em>%ED%</em></div>
+<nav class="flow"><button id="guide" data-t="guide"></button><button id="lang"></button><button id="demo" data-t="demo"></button>%OPEN%</nav>
+</div></header>
+<main class="wrap">
+ <div id="problem" role="alert" hidden></div>
+ <section class="bar heading"><div><small>ASEPRITE &nbsp; / &nbsp; WAV</small><h1 data-t="headline"></h1></div><div class="flow"><button id="undo" data-t="undo"></button><button id="redo" data-t="redo"></button><button id="export" class="primary" data-t="export"></button></div></section>
+ <div class="bar context"><div><b id="case"></b> <span id="lesson"></span></div><button id="reset" data-t="reset"></button></div>
+ <div class="bar passBar"><div class="flow"><button id="range" data-t="rangeBtn"></button><strong id="pass"></strong></div><i id="impact"></i><span id="shared"></span></div>
+ <section class="work">
+  <article class="stage block">
+    <div class="bar"><span id="frame" class="mono"></span><span id="view" class="tag"></span></div>
+    <div id="board"><canvas id="pose"></canvas></div>
+    <div class="bar bottom"><div id="ab" class="group"><button data-t="before" id="before"></button><button data-t="after" id="after"></button></div><label class="tick"><input type="checkbox" id="loop"><span data-t="loop"></span></label></div>
+  </article>
+  <article class="wave block">
+    <div class="bar"><h2 data-t="audio"></h2><div class="flow"><label class="field"><span data-t="in"></span><input type="number" id="in" min="0"></label><label class="field"><span data-t="out"></span><input type="number" id="out" min="1"></label><i>ms</i></div></div>
+    <div id="scope"><canvas id="wave"></canvas></div>
+    <div class="bar legend"><div><span class="lime">◆</span> <span data-t="pins"></span><span class="peach"> ●</span> <span id="hits"></span></div><div class="flow"><button id="fit" data-t="fit"></button><button id="plus">＋</button><button id="minus">−</button></div></div>
+    <div class="bar transport"><div class="flow"><button id="play" class="primary"></button><button id="listen" data-t="listen"></button></div>
+    <div class="flow"><button id="back">−1</button><label class="field"><input type="number" id="time" min="0" aria-label="WAV ms"><i>ms</i></label><button id="step">+1</button><button id="snap" data-t="snap"></button></div></div>
+    <p id="info"></p>
+  </article>
+ </section>
+ <section class="block reel">
+   <div class="bar"><h2 data-t="strip"></h2><div class="flow"><span id="summary"></span><label class="field"><span data-t="min"></span><input id="min" type="number" min="1" max="1000"><i>ms</i></label></div></div>
+   <div class="slide"><button id="left" aria-label="Previous">‹</button><div id="film"></div><button id="right" aria-label="Next">›</button></div>
+   <div class="bar frameEdit"><div><span id="selection"></span><span id="delta"></span></div>
+    <div class="flow"><button id="jump" data-t="jump"></button><button id="lock"></button><button id="drop" data-t="drop"></button><button id="pin" class="primary"></button></div>
+   </div>
+ </section>
+ <section class="block slots"><div class="bar"><h2 data-t="landing"></h2><i id="span"></i></div><div id="pins" class="flow"></div></section>
+ <footer class="bar"><span data-t="footer"></span><i>CelTether &nbsp; 1.1 &nbsp; / &nbsp; luojin</i></footer>
+</main>
+<dialog id="actions">
+ <small>CELTETHER   /   1.1</small>
+ <h2 data-t="rangeBtn"></h2>
+ <p id="rangeNote"></p>
+ <label><span data-t="tagLabel"></span><select id="tagList"></select></label>
+ <div class="flow"><label class="field"><span data-t="from"></span><input type="number" min="1" id="first"></label>
+ <button id="flip" data-t="flip"></button>
+ <label class="field"><span data-t="through"></span><input type="number" min="1" id="last"></label></div>
+ <label class="tick keep"><input id="keep" type="checkbox"><span data-t="keep"></span></label>
+ <div id="keepHint"></div>
+ <p id="sample" class="mono"></p><p id="overlap"></p>
+ <p data-t="scopeTip"></p>
+ <p id="rangeError" role="alert"></p>
+ <div class="bar"><button id="noRange" data-t="cancelRange"></button><button id="apply" data-t="apply" class="primary"></button></div>
+</dialog>
+<dialog id="help"><div class="bar"><h2 data-t="guide"></h2><button id="done" data-t="close"></button></div><div id="body"></div></dialog>
+<dialog id="wait"><h2 data-t="loading"></h2></dialog>
+%IMPORT%
+<script>%SCRIPT%</script></body></html>

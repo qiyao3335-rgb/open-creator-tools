@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>TempoBerth · @ED@</title><style>@CSS@</style>
+</head><body>
+<header><div class="mark"><i></i><i></i><i></i><i></i><i></i></div><strong>TempoBerth</strong><small>@ED@ 1.1</small>
+<div class="space"></div><span id="local" data-t="local"></span><button id="practice" data-t="practice"></button><button id="lang"></button></header>
+<main>
+<section class="intro"><div><h1 data-t="headline"></h1><p data-t="lead"></p></div><button id="export" class="cta" data-t="export"></button></section>
+<div class="layout">
+<aside>
+<section class="card settings">
+<div class="eyebrow" data-t="inputs"></div>
+<div class="row"><span data-t="source"></span>@PICK1@</div>
+<strong id="srcFile"></strong><div class="minor" id="fileInfo"></div>
+<hr><div class="row"><span data-t="target"></span>@PICK2@</div>
+<div class="switch"><button id="fromMap" data-t="map"></button><button id="fromBpm" data-t="fixed"></button><button id="fromSource" data-t="self"></button></div>
+<div id="mapInfo"></div>
+<label id="bpmField">BPM <input id="bpm" inputmode="decimal" value="90" maxlength="9"></label>
+<div class="row tolerance"><label for="limit" data-t="tolerance"></label><select id="limit"><option>1 ms</option><option>0.5 ms</option><option>0.1 ms</option></select></div>
+<div class="row ppChoice"><label for="desired" data-t="writePP"></label><div><input type="text" inputmode="numeric" spellcheck="false" id="desired" placeholder="Auto" autocomplete="off" aria-describedby="ppHint" list="presets"><datalist id="presets"><option value="96"><option value="120"><option value="240"><option value="480"><option value="960"><option value="1920"><option value="3840"></datalist><button class="link" id="ppAuto">Auto</button></div></div><div class="minor" id="ppHint" data-t="ppNote"></div>
+<details id="compare"><summary data-t="compare"></summary><div id="maps" tabindex="0"></div><div class="row"><button id="mapBack" aria-label="Previous section">←</button><span id="part"></span><button id="mapForward" aria-label="Next section">→</button></div></details>
+</section>
+<section class="card chooser"><div class="row"><div class="eyebrow" data-t="locks"></div><button class="link" id="allTime" data-t="allTime"></button></div>
+<div id="tracks"></div><p class="minor" id="linkNote"></p></section>
+</aside>
+<article>
+<section id="error" role="alert" hidden></section>
+<div id="output">
+<section class="card plot">
+<div class="row"><div class="eyebrow" data-t="preview"></div><span id="badge"></span></div>
+<div class="row"><h2 id="eventTitle"></h2><strong id="state"></strong></div>
+<canvas id="timeline" role="img"></canvas>
+<p id="caption"></p><div id="stats"></div>
+</section>
+<section class="card recheck">
+<div class="row auditTop"><div><div class="eyebrow" data-t="recheck"></div><p class="minor" data-t="recheckNote"></p></div>@RETURN@</div>
+<div class="row trialRow">
+<label for="trial" data-t="model"></label>
+<select id="trial"><option value="" data-t="noCheck"></option><option value="96">96 PPQ</option><option value="480">480 PPQ</option><option value="960">960 PPQ</option><option value="ignore" data-t="ignore"></option></select>
+<button class="link" id="clearCheck" data-t="clearCheck" hidden></button>
+</div>
+<p class="minor" id="checkError" role="alert" hidden></p>
+<section id="resultBox" hidden>
+<div class="row checkInfo"><strong id="checkFile"></strong><span id="checkMode"></span></div>
+<div id="checkSummary"></div>
+<p id="auditStatus" role="status"></p>
+<div class="row auditActions"><button id="findFlag" data-t="jumpFlag"></button><button class="link" id="onlyFlags" data-t="onlyFlags"></button><button class="checkOnly" id="checkOnly" data-t="checkOnly"></button></div><div class="reportNote"><span class="minor" data-t="zipNote"></span></div>
+</section>
+</section>
+<section class="card ledger">
+<div class="row filters"><div class="eyebrow" data-t="ledger"></div>
+<select id="trackFilter" aria-label="Track"></select><select id="kind" aria-label="Filter"><option value="content" data-t="content"></option><option value="text" data-t="cues"></option><option value="note" data-t="notes"></option><option value="moved" data-t="moved"></option><option value="all" data-t="every"></option><option id="flagOption" value="flag" data-t="flagRows" hidden disabled></option></select></div>
+<div class="scroll"><table><thead><tr><th data-t="event"></th><th data-t="lock"></th><th data-t="ticks"></th><th data-t="original"></th><th data-t="naive"></th><th data-t="result"></th><th id="returnHead" data-t="received" hidden></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="row pager"><span id="range"></span><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button><button id="worst" class="link" data-t="worst"></button></div>
+</section>
+</div>
+</article></div>
+<footer><span id="edition"></span> <span data-t="tip"></span></footer></main>
+<script>@JS@</script>
+</body></html>

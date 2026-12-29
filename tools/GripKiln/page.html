@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>GripKiln 1.1 · @edition@</title><style>@style@</style></head>
+<body>
+<div id="studio">
+<header><div class="shell nav">
+<div class="brand"><div class="logo"><i></i></div>GripKiln <b>@edition@ 1.1</b></div>
+<div class="spacer"></div><button id="lang"></button><button id="help" data-k="guide"></button><button id="demo" data-k="demo"></button>@open@
+</div></header>
+<main class="shell">
+<div class="intro"><div><h1 data-k="title"></h1><p id="subtitle"></p></div>
+<div class="actions"><button id="motionButton"></button><button id="undo" data-k="undo"></button><button id="redo" data-k="redo"></button><button id="save" class="prime" data-k="save"></button></div></div>
+<div id="panels">
+<section class="panel props">
+<div class="row"><h2 data-k="props"></h2><b id="amount" class="pill"></b></div>
+<div id="items"></div>
+<div class="row"><h3 data-k="handle"></h3><output id="localGrip"></output></div>
+<div class="propBack"><canvas id="pivot" tabindex="0" aria-label="Item handle"></canvas></div>
+<p class="small" data-k="localTip"></p>
+<label class="row"><span data-k="trim"></span><input type="number" id="trim" min="-180" max="180" step="1"></label>
+</section>
+<section class="panel viewport">
+<div class="row"><div class="kicker" id="which"></div>
+<div class="cluster"><button id="onion" data-k="onion"></button><button id="marks" data-k="guides"></button><button id="mirror" data-k="flip"></button><button id="zoom" data-k="zoom"></button></div></div>
+<div id="stage" class="squares"><canvas id="view" tabindex="0" aria-label="Edit pose"></canvas></div>
+<div class="under"><div class="cluster"><button id="prev" aria-label="Previous frame">◀</button><button id="play" data-k="play"></button><button id="next" aria-label="Next frame">▶</button></div><span class="small" id="stageHint"></span></div>
+</section>
+<section class="panel settings">
+<div class="row"><h2 data-k="pose"></h2><b class="pill" id="ready"></b></div>
+<div class="tabs" id="tools"><button data-mode="pin" data-k="pin"></button><button data-mode="cover" data-k="cover"></button><button data-mode="erase" data-k="erase"></button></div>
+<p id="tip" class="small"></p>
+<div class="pair"><label>X<input type="number" id="px"></label><label>Y<input type="number" id="py"></label></div>
+<div class="row"><label for="angle" data-k="angle"></label><input id="angle" type="number" min="-180" max="180" step="1"></div>
+<button class="plain" id="refine" data-k="refine"></button>
+<input type="range" aria-label="Rotation" id="dial" min="-180" max="179" step="1">
+<div class="row"><span data-k="order"></span><select id="depth"><option value="front" data-k="front"></option><option value="back" data-k="back"></option><option value="off" data-k="off"></option></select></div>
+<label class="row"><span data-k="hold"></span><input type="number" id="duration" min="10" max="5000"></label>
+<div class="spread"><button id="copy" data-k="copy"></button><button id="fill" data-k="fill"></button></div>
+<div class="row info"><span id="coverage"></span><button id="clear" class="plain" data-k="clear"></button></div>
+</section></div>
+<section class="panel sequence"><div class="row"><h2 data-k="timeline"></h2><div class="cluster checks"><label><input id="loop" type="checkbox"><span data-k="loop"></span></label><label><input id="both" type="checkbox"><span data-k="both"></span></label></div></div>
+<div id="strip"></div>
+<div class="row note"><div id="summary"></div><button class="plain" id="audit" data-k="audit"></button></div>
+</section>
+<footer><div><b id="tagline"></b><span id="scope"></span></div><div class="cluster"><button id="load" data-k="load"></button><button id="keep" data-k="keep"></button><input type="file" hidden id="json" accept=".json"></div></footer>
+</main></div><div id="message" role="status" hidden></div>
+<dialog id="info"><h2 id="infoTitle"></h2><div id="text"></div><form method="dialog"><button class="prime" data-k="close"></button></form></dialog>
+<dialog id="testAngle"><h2 id="altTitle"></h2><p id="altText"></p>
+<div id="alternatives" class="squares"></div>
+<p id="compareNote"></p>
+<form method="dialog"><button data-k="cancel" value="no"></button><button class="prime" value="yes" data-k="apply"></button></form></dialog>
+<dialog id="ask"><h2 data-k="replace"></h2><p id="confirm"></p><form method="dialog"><button value="no" data-k="cancel"></button><button class="prime" value="yes" data-k="continue"></button></form></dialog>
+@inputs@
+@motions@
+<script>@script@</script></body></html>

@@ -1,0 +1,87 @@
+Source checkout · Run python build.py StemSail at the repository root.
+Open tools/StemSail/release/StemSail-Pro.html or the Demo HTML. Older ZIP labels refer to the standalone distribution.
+
+StemSail 1.0    /    luojin    /    2026-12-21
+日本語
+
+編集が済んだあとに、ノイズ処理済みの WAV が一式届いた。
+長さは同じ。でも、音が 12 ms 遅れている。
+
+StemSail は REAPER のプロジェクトと新旧の WAV を照合し、差し替えたい音源だけを選んで別の RPP に書き出すオフラインツールです。1 本の素材が複数のカットに使われていても、同じ参照先をまとめて変更できます。元の RPP や録音には書き込みません。
+
+■ 無料 Demo で 12 ms のずれを確認
+4 音源、6 箇所の編集がある練習用プロジェクトです。
+① Gate を選択。新旧とも 1.6 秒ですが、新版は 576 サンプル遅れています。A と B を聴き比べてください。
+② B に Gate_fixed.wav を選び「新版を採用」を確定。
+③「一致を採用」→「残りは元のまま」→「RPP のコピーを作成」。短すぎる Heel は元のまま残ります。練習用 ZIP は空のフォルダーに展開してください。
+
+■ Pro で自分の素材を使う
+・元の RPP、元 WAV、新 WAV を選択。名前の先頭や末尾に規則を設定できます。同名が複数あるときは親フォルダー名も照合。決められない組は手動で選びます。
+・長さ、サンプルレート、チャンネル数、BWF の開始時刻を比較。波形の一部を照合して、時間差、極性反転や左右入れ替わりの疑いを表示します。
+・通常の抽出区間に加え、単純なテイクの中点付近を最大 3 箇所検査。自作の 8 秒の例では通常の 5 箇所で見つからなかった 316 サンプルのずれを検出しました。
+・採用した WAV は変換せずにコピー。RPP の対応する FILE パスを差し替え、参照一覧、検査 CSV と再照合用 JSON を出力します。非選択テイクも対象です。
+
+■ ご使用前に
+Windows の PC 版 Chrome 用。ZIP を展開し HTML を開きます。日本語・英語対応。無料 Demo は付属データ専用。Pro 版もソースからビルドできます。REAPER 本体は付属しません。
+
+UTF-8 の RPP（12 MiB まで）。トラック内の通常の WAVE と SECTION 内の WAV 参照に対応。最大 128 パス、1 万参照。新旧各 256 ファイルまで。
+RIFF WAV、PCM 16/24 bit または 32 bit float、モノラル／ステレオ、22.05・24・32・44.1・48・88.2・96 kHz、0.2 秒以上、1 本 512 MiB まで。採用する WAV の合計は 1 GiB まで。
+
+検査は一部区間です。無音、周期音、強い加工や検査外の変更は見落とす場合があります。ずれの自動修正や音声の復元は行いません。出力した RPP と SS_ フォルダーはセットで元の RPP の隣に置き、元の素材も残してください。納品前に REAPER で全体を確認してください。
+
+■ 実測と利用条件
+Windows Chrome 159 で操作確認。ブラウザー出力 12 個の ZIP を検査し、RPP 7 件を別のパーサーで読み戻しました。REAPER 本体の再生や商用案件での動作は未検証です。
+ソフトウェアのコードは MIT ライセンスです。ご自身の作品の権利はご自身に残ります。FFT.js の MIT ライセンスほか第三者の条件は引き続き適用されます。
+開発、テスト、合成テスト音の設計、画像、文章に生成 AI を使用。処理中のアップロードや外部 AI の利用はありません。REAPER 公式製品ではありません。
+
+■ Pro 操作メモ
+元のプロジェクトを保存し、バックアップを取ってから操作します。元のフォルダー構造を保って WAV を指定してください。
+名前の拡張子は規則に含めません。例として VOX_01_raw.wav から FX_VOX_01_v2.wav への変更では、外す末尾を _raw、付ける先頭を FX_、付ける末尾を _v2 にします。「再照合」で選択がリセットされます。
+同じパスの全参照が変わります。音源の選択で参照一覧を確認し、意図しないテイクは元のままにしてください。出力には新版を少なくとも 1 件採用し、全行の判断を完了する必要があります。
+編集の途中で検査表を保存できます。再開時は同じ RPP と両方の素材を同じ構成で読み込み、Selections.json を使用してください。プロジェクトとパス、サイズを確認して再検査します。音声が同一とは限らないため、採用の確認はやり直してください。
+検査範囲はおおむね前後 80 ms です。正の値は新版が遅いことを表します。タイムストレッチなど複雑な編集は中点推定の対象外です。元のテイクのエフェクトやパン、音量を再現しません。小さな音量で比較してください。
+ZIP は必ず空の場所に展開してください。既存のファイルやフォルダーを上書きしないでください。元の RPP と素材はそのまま保管してください。検査表にファイル名などが含まれます。第三者へ渡す前に確認してください。
+
+ENGLISH
+
+Extract the ZIP. Open the HTML in desktop Chrome on Windows. Keep the license and guide. Back up the original project before trying any exported copy.
+
+The cleaned files are the right length. One starts 12 ms late.
+
+StemSail helps replace WAV sources after a REAPER edit. Compare the old and revised files at the same timestamps, choose which revisions to use, then build a separate project copy. Your original project and audio stay untouched.
+
+Meet the late take in the free Demo
+
+Choose Gate and compare A and B. Both are 1.6 seconds long, but the revision is 576 samples late. Select Gate_fixed.wav, confirm Use B, then Use strong pairs and Keep the rest. Export the practice project. Five of the six references change and the shortened Heel stays out.
+
+Use Pro with your own sessions
+
+• Load one UTF-8 RPP and two sets of WAVs. Match stems with a prefix and suffix rule, check same-name files by parent directory, or choose by hand.
+
+• Compare length, channels, rate, BWF reference and timing at short probes. Check up to three additional points near simple take midpoints. In our eight-second example these revealed a 316-sample delay missed by five evenly spaced checks.
+
+• Keep original paths where needed. Write a new RPP, copies of the accepted WAVs, three CSVs and a selection JSON. All listed uses change together, including inactive takes.
+
+Unpack to an empty folder. Move the new RPP and SS_ folder together beside the original project. Kept files and all other assets still need their original locations. Check in REAPER before delivery. Timing is sampled. Silent or repetitive sources, effects, and edits outside the probes can mislead the check. No resync or file recovery.
+
+Windows desktop Chrome. English and Japanese. RPP up to 12 MiB, 128 WAV paths and 10,000 references in ordinary track item WAVE or SECTION sources. RIFF WAV, mono or stereo, PCM 16/24 or float 32. Rates in kHz · 22.05, 24, 32, 44.1, 48, 88.2, 96. At least 0.2 s, up to 512 MiB per file, 256 WAVs per bank, selected revisions up to 1 GiB.
+
+Free Demo uses synthetic practice sounds. The source for both editions is available under the MIT license. You retain rights to your work. Third-party licenses remain in force. Includes FFT.js under MIT.
+
+Tested on Windows Chrome 159. Independently checked 12 ZIPs and parsed 7 RPP copies. No playback test in REAPER or commercial session. REAPER is separate. Unofficial tool. AI assisted code, tests, synthetic fixture design, artwork and writing. Local processing without AI calls.
+
+Pro workflow
+
+1. Save your session and make a backup. Open session and select the original RPP, original WAVs and revised WAVs. For duplicate names use folders with the original layout. Check the source paths in each row.
+
+2. Name rule operates on the stem without .wav. To map VOX_01_raw.wav to FX_VOX_01_v2.wav, set Strip end to _raw, Add start to FX_ and Add end to _v2. Rematch clears choices. Recheck each pair.
+
+3. Start with the monitor low. Listen at matched source positions without track or item processing. Positive delay means B is late. The search covers about 80 ms either side. Midpoints are estimates for simple takes. Complex stretches and nested sections can fall outside these extra checks. Check phase, channel order and the actual edits in REAPER. A strong pair alone cannot establish that the content is right.
+
+4. Use B changes every listed use of that path, including inactive takes. Keep A leaves references as written. Review weak results individually. Keep blocked items or provide compatible replacements. Decide every row with at least one B selected to build a copy.
+
+5. Save report works before you finish. Reopen the same RPP with both sets in the same layout and load Selections.json to review your pairings. A project hash, names and sizes help identify them. Changed audio can have the same size. The program rechecks audio and clears approvals. Reports can contain names and paths. Review before sharing.
+
+6. Extract into an empty folder. Never merge with an existing SS_ folder or overwrite an earlier export. The new RPP and matching SS_ folder go together next to the source RPP. Keep everything the original used. Open a copy from a trusted session, confirm unresolved paths, cuts, polarity, joins and playback from start to end. To revert, open the original RPP with its original media.
+
+Read ../LICENSE for terms. No network connection, installation or account is required by StemSail.

@@ -1,0 +1,119 @@
+Source checkout · Run python build.py LoopWharf at the repository root.
+Open tools/LoopWharf/release/LoopWharf-Pro.html or the Demo HTML. Older ZIP labels refer to the standalone distribution.
+
+LoopWharf 1.1   /   Ogg Vorbis loop recovery
+日本語ガイドは後半にあります。
+
+OPEN
+Extract the ZIP into a new folder. Open LoopWharf-Demo.html or LoopWharf-Pro.html in desktop Chrome. Choose 日本語 at the top for Japanese. The tool runs in memory, without uploads, accounts, installers or an AI service. Keep your original audio. There is no autosave.
+
+THE FOUR-FILE EXERCISE
+The included files are original synthetic noise bursts and moving air, for checking a workflow without using music. Start at a low listening volume. Demo works on this set only. Pro adds your own targets, references and saved settings.
+
+1. Open Compare. Two newly exported Ogg files have the same names and durations as older references.
+2. Apply matches. Check the list before confirming. Mist uses a 44.1 kHz Ogg as a reference for its 48 kHz target. The old start at 33075 becomes 36000, both at 0.75 seconds. The end becomes 168000. Gate uses a 48 kHz WAV sampler loop and gets 44100 → 170579 at 44.1 kHz.
+3. Select Duct. Its LOOP_START and LOOP_END describe samples 6000 to 78000, with 78000 excluded. Select Normalize tags and confirm. This writes LOOPSTART=6000 and LOOPLENGTH=72000. If the author uses an inclusive end, manually add one to the end instead.
+4. Leave Pond alone. Export ZIP. Look for three copies in patched/, four entries in loop-bank.json and a row for each input in audit.csv. The test files exercise loop metadata. They are not a soundtrack.
+5. Optional exercise. On Pond, try Find gentler join. It proposes a nearby position without changing the length. Compare Original and Preview. Reset fields to keep the existing edit.
+
+RESTORE AN AUDIO PACK IN PRO
+• Open Ogg pack or drop 1–48 target .ogg files into the window together. Opening a new pack replaces the current set, references and history. Use Load references separately for the older files. Do not drop the older pack onto the window.
+• To save settings before an audio edit, open the correctly tagged Ogg set and choose Export report ZIP. Save loop-bank.json. Later, open the new pack first and load the bank as a reference. You can also load old Ogg files directly or supply WAV references with a supported smpl chunk.
+• A reference must have the same name before the extension. Matching ignores case and uses Unicode NFC. No duplicate stems within one set. Ogg, WAV and bank references require a duration difference of at most 0.5 ms. Channel count can differ. Both loop boundaries are converted separately by their time in seconds and rounded to whole target samples, half up. An end at the end of the source can follow the target end within one sample.
+• For Ogg, WAV and banks, matching checks names and durations only. It cannot detect a moved intro, a different arrangement, silence added at the start or a wrong song of equal length. Compare the files yourself. When the duration differs, enter points manually.
+• Apply matches skips staged edits and existing valid standard pairs. To replace valid pairs too, select Include already tagged tracks and review the list. This matters when old numbers remain in range after a rate change. Use points fills one matching proposal for inspection. Confirm with Apply edit.
+• Reference sets replace previous references. Invalid or ambiguous references are rejected as a set. Use one file per stem. Newly loaded references do not undo earlier staged changes. Unstage those first if needed.
+
+AUDACITY LABELS IN 1.1
+• To try the export, finish the exercise and tick Include Audacity labels in ZIP. The count is the number of approved tracks. In labels/ you get one .txt per valid standard or staged loop, including unchanged clean tracks. No audio or other labels go in these files. Only the LOOP region is written. Uncheck the option to keep the original ZIP layout.
+• Pro import. Mark one region named LOOP in your editor or add two point labels named LOOPSTART and LOOPEND. Export the labels in UTF-8 with the audio timeline starting at zero. Name the text after the corresponding full track. Pair Mist.txt with Mist.ogg. Other ordinary labels are ignored. Do not use a selection with a shifted origin.
+• Example line with two tabs
+0.750000	3.500000	LOOP
+At 48 kHz this gives start 36000, exclusive end 168000, length 132000. Time is seconds, using a decimal point and up to six fractional digits. The file needs three tab-separated columns per label, including its name. Spectral frequency continuation rows are accepted and ignored. Maximum 128 KiB, 1,024 labels and 1,200 seconds per file. Duplicate loop names, reversed or ambiguous ranges and malformed text block the import.
+• Use Load references, then Review label in Compare. Check the name, original time origin and waveform. A TXT file has no audio duration. TXT never enters Apply matches, even if overwriting is enabled. Out-of-range or collapsed proposals cannot be applied. Use Preview, then Apply edit for each track. The TXT filter helps revisit these tracks. Reopen saved labels on the corresponding full tracks in your editor. Converted points are rounded to the nearest sample, half up. The CSV shows ref-TXT for edits from labels, with rate fields blank because no source sample rate was supplied.
+• In 1.1, apply or reset an unfinished edit before using a reference or correcting a rate. Existing 1.0 loop banks still work.
+
+READ THE TAGS
+• Missing means no recognized loop entries. Invalid means incomplete, conflicting, duplicated, non-numeric or out-of-bounds entries. A file without usable points initially displays its whole range. Set points before applying.
+• Review identifies names or numbers that need normalization. It can also indicate a field whose following size byte looks like a digit in a raw byte scan. The normalizer moves the two standard fields to the end of the comments. It retains other comment bytes in order.
+• Recognized names are LOOPSTART, LOOPLENGTH and LOOPEND, including case variants and a single space, hyphen or underscore after LOOP. An Ogg LOOPEND is always interpreted as exclusive. Nonstandard loop conventions need manual review. The recommended standard pair uses uppercase names and integer sample counts.
+• Tagged means a structurally valid numeric pair. It cannot confirm that the loop sounds right. Staged means a changed copy is ready to export. Skipped lists unprocessable inputs in a mixed pack. Check Inspect tags and audit.csv for details.
+• Correct rate uses the numbers in the original file. Enter the old sample rate only if you know it. It converts the two boundaries to the current sample rate. It does not change the audio sample rate or infer an old rate.
+
+LISTEN AND ADJUST
+• The upper overview shows peaks with the loop highlighted. Click or drag to move the nearer handle. Use the number fields or arrow keys for exact edits. Start includes the first looped sample frame. End is the first sample frame left out. Length equals end minus start, per channel. A stereo file does not double this number.
+• The orange neighborhood at the bottom is immediately before the exclusive end. Green is immediately after the start, beginning on the first loop sample. The close-up displays mirrored peaks. Zoom changes the window up to the loop length.
+• Original auditions the source range when one is readable. Preview plays the end followed directly by the start. Each side contains up to 0.8 seconds. Very short ranges repeat. The playback edges have short fades, with no fade at the test join. Browser playback is approximate. If the decoded length differs, the app warns and disables the automatic join suggestion. Use an external player when the clip is too long or cannot be decoded. Export does not use the browser's decoded audio.
+• Boundary step is the largest absolute sample difference at the join across channels. Find gentler join checks equal shifts of both boundaries within ±5 ms and considers adjacent slopes. It proposes only a lower maximum step without increasing the raw step on either channel. The loop length stays fixed, but timing can move. It cannot guarantee a clean or musically correct loop. Listen and check timing. The option requires at least four loop frames and room to shift.
+• Apply edit stages the current values. Reset fields discards a preview. Unstage returns to the source. Undo and Redo cover up to 60 changes to staged points within a pack. A batch is one change.
+
+EXPORT
+• The ZIP contains changed copies only under patched/ with their original filenames. Audio pages, identification header, setup packet, vendor and unrelated comment fields are checked after writing. The Vorbis comment header and its Ogg page are rebuilt. There is no re-encoding or modification of the source.
+• audit.csv lists the original classification, reference state, basis and applied points. The last column indicates whether a copy was written. The CSV uses UTF-8 and may prefix formula-like text with an apostrophe. CSV report alone saves no audio.
+• loop-bank.json is present when at least one file has a valid standard or staged pair. It omits unresolved and skipped files. It contains settings, not audio. The report and bank contain filenames. Review before sharing.
+• Extract into a new folder. Test the intro, at least two repeats and any ending in a copy of your game. Some players ignore these tags or interpret points differently. A structural check cannot validate sound quality. The tool does not trim, crossfade, convert formats, rewrite encrypted files or edit your game.
+
+SUPPORTED INPUTS
+• Targets are single-stream Ogg Vorbis, mono or stereo, 8–96 kHz. Up to 32 MiB and 20 minutes each, 160 MiB total. Up to 48 files, 65,536 pages per file and 1,024 comments. Use short, unique, Windows-compatible filenames. Header packets must be complete on their pages. Large artwork, extra streams, split header packets, malformed metadata, Opus and encrypted game assets are unsupported. An embedded loop instruction in an unrelated comment may cause rejection.
+• The preview limit is 5 minutes and 16 million sample frames per track. Larger supported files can still be tagged by number. For unusual or offset streams, confirm timing externally. Substantial free memory is useful for large sets.
+• Load up to 48 references or bank entries, 320 MiB total. An old Ogg needs a valid, standard uppercase LOOPSTART and LOOPLENGTH pair. WAV references must be RIFF integer PCM, 8/16/24/32 bit, mono or stereo, 8–192 kHz, up to 128 MiB. Require one forward, infinite, integer smpl loop. Its last sample is inclusive, so one is added before conversion. No cue-only, extensible or floating WAV. LoopWharf bank files are limited to 128 KiB.
+• Tested in Windows desktop Chrome 159 with original synthetic fixtures. Twelve browser ZIPs and 14 label ranges were independently checked. For 27 changed Ogg copies, audio pages and FFmpeg decoded PCM matched the inputs. No live Audacity import or playback test in RPG Maker itself. Try Demo and back up your files. AI assisted development, documentation, graphics and tests. See ../LICENSE.
+
+─────────────────────────────────────────────
+日本語ガイド　/　LoopWharf 1.1
+
+起動
+ZIP を新しいフォルダに展開し、PC 版 Chrome で LoopWharf-Demo.html または LoopWharf-Pro.html を開きます。上部の「日本語」で切り替えます。端末内で処理し、外部送信、アカウント、インストール、AI サービスは不要です。自動保存はありません。元データを保管してください。
+
+4 本の練習セット
+自作の検査用ノイズと風のような音を収録しています。小さな音量から試してください。Demo は付属データ専用です。Pro はご自身の対象音源と参照元、保存した設定も開けます。
+
+1. 「照合結果」を開きます。再出力した 2 本と以前の音源で、拡張子を除く名前と長さが一致しています。
+2. 「参照元を適用」を押して一覧を確認します。Mist は旧 Ogg の 44.1 kHz から現在の 48 kHz へ換算します。開始 33075 は 36000 になり、時刻は両方 0.75 秒です。終了は 168000 です。Gate は 48 kHz の WAV の smpl を使い、44.1 kHz の 44100 → 170579 になります。
+3. Duct を選びます。LOOP_START と LOOP_END は 6000 から 78000 の直前までです。「タグを整える」を適用すると LOOPSTART=6000 と LOOPLENGTH=72000 になります。終了位置を含む方式の素材なら、手動で終了に 1 を足してください。
+4. Pond はそのままにして ZIP を保存します。patched/ に変更した 3 本、loop-bank.json に 4 本分の設定、audit.csv に対象全件の確認結果が入ります。付属音源は設定の練習用です。
+5. Pond で「境界差を減らす」を試すと、長さを変えずに近くの位置を提案します。「変更前」と「プレビュー」を聞き比べ、「入力を戻す」で元の設定に戻せます。
+
+Pro で再出力した一式に設定を戻す
+• 「Ogg を開く」またはドロップで対象の .ogg を 1〜48 本まとめて開きます。対象を開き直すと参照元と履歴も入れ替わります。以前の音源は別途「参照元を開く」で指定してください。旧ファイルを画面にドロップすると対象が置き換わります。
+• 編集前の設定を残すには、正しいタグ付き一式を開いて「レポート ZIP」を保存します。中の loop-bank.json を保管し、新しい音源を開いた後に参照元として読み込みます。旧 Ogg や smpl 付き WAV を直接使うこともできます。
+• 拡張子を除く名前を大文字小文字の区別なし、Unicode NFC で照合します。同じ組内で同名は使えません。旧 Ogg・WAV・設定 JSON は長さの差が 0.5 ms 以内、チャンネル数の相違は許容します。元の開始・終了を時間に合わせて個別に整数に四捨五入します。音源末尾の点は換算差が 1 サンプル以内なら対象の末尾に合わせます。
+• 旧 Ogg・WAV・設定 JSON で比較するのは名前と長さだけです。イントロの編集、先頭の無音、同じ長さの別テイクや別曲は判別できません。同じ編集か必ずご確認ください。長さが違うときは手動で指定します。
+• 「参照元を適用」は適用済みの変更と標準形式で有効な設定を除外します。既存の設定も上書きしたいときは「設定済みの音源も対象にする」を選んで一覧を確認します。レート変更後に古い数字が範囲内に残っている場合にも使えます。個別に試すときは「入力に反映」から「編集を適用」を押します。
+• 参照元を再度開くと前の参照元は入れ替わります。不正なファイルや同名が含まれると参照元一式の読み込みを止めます。適用済みの変更は残るため、必要なら先に解除してください。
+
+1.1 の Audacity ラベル
+・練習で編集を終えたら「ZIP に Audacity ラベルを追加」を選択します。隣の数字は有効な本数です。適用した音源と変更不要の標準タグ付き音源に対し、labels/ に 1 本ずつ TXT が入ります。内容は LOOP 区間のみで、音声や他のラベルは含みません。チェックを外すと従来どおりの ZIP になります。
+・Pro で読み込むには、繰り返したい範囲に LOOP という名前を付けます。または LOOPSTART と LOOPEND の点を 1 つずつ指定します。音源全体の先頭を 0 秒とし、ラベルを UTF-8 で書き出してください。Mist.ogg には Mist.txt のように同じ名前を使います。切り出しなどで起点が変わった音源には使えません。
+・開始秒、終了秒、名前をタブで区切ります。例は次の 1 行です。
+0.750000	3.500000	LOOP
+48 kHz なら開始 36000、終了 168000、長さ 132000 になります。終了位置は範囲に含みません。秒数は小数点にピリオドを使い、小数は 6 桁までです。周波数の続きの行は読み飛ばします。他の通常のラベルは無視します。各 128 KiB、1,024 件、1,200 秒以内。重複、不足、逆順、不正な書式がある場合は読み込みを中止します。
+・「参照元を開く」から読み込み、「照合結果」の「ラベルを確認」で対象へ移動します。TXT に音源の長さはないため、既存設定の上書きを許可しても一括適用されません。音源外の範囲や換算して長さが 0 になる範囲は適用できません。名前と時間の起点を確認し、1 本ずつプレビューして「編集を適用」を押します。絞り込みの「TXT の確認」で見直せます。再編集には元の音源全体と一緒にラベルを開きます。換算は各位置をサンプル単位で四捨五入します。元レートは不明なので、CSV の ref-TXT では参照レート欄が空になります。
+・入力中の変更は「編集を適用」または「入力を戻す」で確定してから、参照元の反映やレート補正を行ってください。1.0 の設定 JSON も引き続き読み込めます。
+
+状態と補正
+• 「未設定」は認識できるループタグがない状態です。「不正」は不足、重複、矛盾、数値や範囲の異常です。使える設定がない場合、最初は全体が表示されます。位置を設定して適用します。
+• 「要変換」は表記ゆれや別形式のほか、次の項目のサイズを数字として誤読する可能性があるケースを示します。正規化では標準の 2 項目をコメントの末尾に置き、ほかのコメントのバイトと順序を保ちます。
+• LOOPSTART、LOOPLENGTH、LOOPEND を認識し、大文字小文字の違いや LOOP 直後の空白、ハイフン、アンダースコア 1 文字にも対応します。Ogg の LOOPEND は必ず範囲外の位置として扱います。他の方式では手動で確認してください。出力は大文字の標準 2 項目で、整数のサンプル数を使います。
+• 「設定あり」は数値上の確認です。音の良し悪しは試聴してください。「適用済み」はコピーの出力対象です。「対象外」は混在した入力のうち読み込めなかったファイルです。「タグ詳細」と一覧もご確認ください。
+• 「レート補正」は元ファイルのタグを使います。計測時のレートが分かるときだけ入力してください。開始と終了の位置を換算します。音声のサンプルレートは変更しません。
+
+試聴と編集
+• 上段はピーク波形です。近い端をクリックまたはドラッグして移動します。細かい調整は数値入力か上下キーを使います。開始位置は含み、終了位置は含みません。長さは終了から開始を引いた値です。ステレオでもサンプル数を 2 倍にしません。
+• 下段の橙色は終了直前、緑色は開始からの範囲です。ピーク値を上下対称に表示します。拡大幅は最大でループの長さまでです。
+• 「変更前」で読み取った元の範囲を、「プレビュー」で入力した範囲を試聴します。末尾と先頭を最大 0.8 秒ずつつなぎます。非常に短い場合は繰り返します。再生自体の両端を短くフェードしますが、確認する継ぎ目にはフェードを加えません。ブラウザ試聴は目安です。復号時の長さが違うときは注意を表示し、位置の自動提案を止めます。試聴できない場合は別のプレーヤーで確認してください。保存にはブラウザで復号した音声を使いません。
+• 「境界差」は継ぎ目のサンプルの振幅差が最も大きいチャンネルの値です。「境界差を減らす」は前後 5 ms 内で両端を同じ量だけ動かし、周辺の傾きも考慮します。各チャンネルの差を増やさず最大差が小さくなる場合だけ提案します。長さは変わりませんが発音位置は変わるので、拍と聞こえ方を確認してください。ノイズの除去を保証する機能ではありません。4 サンプル以上の範囲と移動の余地が必要です。
+• 「編集を適用」でコピーを準備、「入力を戻す」で入力中の案を破棄、「適用を解除」で元に戻します。作業中の一式について 60 回まで設定変更を元に戻せます。一括適用は 1 回分です。
+
+保存
+• ZIP の patched/ には変更したコピーだけが元の名前で入ります。書き出し時に音声ページ、識別と設定のヘッダー、ベンダー名、対象外のコメントを照合します。コメントヘッダーとその Ogg ページを再構成し、音声は再圧縮しません。元ファイルにも書き込みません。
+• audit.csv に元の状態、照合結果、適用方法と出力位置が入ります。最終列が yes ならコピーを収録しています。UTF-8 で開いてください。式に見える文字列には先頭に引用符が付く場合があります。「CSV 一覧」単体には音声は入りません。
+• loop-bank.json は標準形式の有効な範囲または適用済みの設定が 1 件以上あるときに入ります。未解決や対象外のファイル、音声は含みません。CSV と設定にはファイル名が入るため共有前にご確認ください。
+• 別の場所に展開し、ゲームのコピーで冒頭、2 回以上の繰り返し、末尾を確認します。再生環境によってはタグを無視する場合や解釈が違う場合があります。トリミング、クロスフェード、形式変換、暗号化ファイルやゲーム本体の編集は行いません。
+
+対応範囲
+• 単一ストリームの Ogg Vorbis、モノまたはステレオ、8〜96 kHz。各 32 MiB、20 分、合計 160 MiB、48 本まで。1 本 65,536 ページ、コメント 1,024 件まで。Windows で使える短い名前を推奨します。ヘッダーパケットがページ内で完結している必要があります。巨大な画像、複数ストリーム、分割ヘッダー、不正なメタデータ、Opus、暗号化されたゲーム用ファイルは対象外です。別のコメントにループ指示が含まれている場合も対象外になることがあります。
+• 試聴は 1 本 5 分かつ 1,600 万サンプルまで。対応範囲内なら長いファイルにも数値で設定できます。先頭にオフセットのある音源などは別途タイミングを確認してください。大きな一式には空きメモリが必要です。
+• 参照元は設定の中身を含め 48 件、合計 320 MiB まで。旧 Ogg には大文字の正しい LOOPSTART と LOOPLENGTH が必要です。WAV は整数 PCM の RIFF、8/16/24/32 bit、モノまたはステレオ、8〜192 kHz、128 MiB まで。順方向・無限・整数位置の smpl ループ 1 つが必要です。WAV の終了は最後のサンプルを含むため、1 を加えて換算します。キューのみ、拡張 WAV、浮動小数点 WAV には対応しません。設定 JSON は 128 KiB までです。
+• Windows の PC 版 Chrome 159 と自作の検査用音源で確認しました。ブラウザ出力の ZIP 12 件と TXT の区間 14 件を別途検査し、変更後の Ogg 27 本で音声ページと FFmpeg で復号した PCM の一致を確認しました。Audacity 本体での読み込みと RPG ツクール本体での再生は未確認です。まず Demo を試し、元データを保管してください。開発、テスト、説明文、図版に AI を使用しました。../LICENSE もご確認ください。
+

@@ -1,0 +1,76 @@
+Source checkout · Run python build.py GripKiln at the repository root.
+Open tools/GripKiln/release/GripKiln-Pro.html or the Demo HTML. Older ZIP labels refer to the standalone distribution.
+
+GripKiln 1.1  /  luojin
+日本語の説明は後半にあります。
+
+Extract the ZIP. Open GripKiln-Demo.html or GripKiln-Pro.html in current desktop Chrome on Windows. Allow JavaScript and downloads. The tool runs locally. The language button switches between English and Japanese. There is no autosave. Check downloaded files before closing. Keep the original art.
+
+Try this before bringing your own art
+1. Pick the mallet on the left. Select frame 07 below. Turn off Guides and press Play. Switch items to see them follow the same hand. Ghost shows the preceding frame when paused. Flip only changes the preview.
+2. On frame 05, press Try nearby angles. Compare the three pairs. On these items the 53° alternative misses fewer pixels than 55°. Accept to change this frame on every item, then Undo to compare. Use the original angle if you prefer its silhouette.
+3. Choose Cover to reveal the mask. Drag over body pixels that belong above the handle. Erase removes those selections. Body zooms to the original cell for fine work. Behind places the entire item under the character. Hidden removes it for one frame.
+4. Click Export ZIP. Extract the downloaded ZIP to a new folder. Look in gripkiln/ for the four PNG sheets. Demo art and exports from the example are for evaluation.
+
+Pro workflow
+1. Open PNGs. Set the sheet columns and rows, then the number of used frames. One rectangular grid with no margins or gaps, left to right, top to bottom. Only trailing cells may be skipped. Example for 8 frames of 40 × 40 on a 160 × 80 sheet — 4 columns, 2 rows, 8 used. Select 1–8 separate equipment PNGs together. Transparent backgrounds work best. Filenames stay local. Item numbers follow the displayed order.
+2. For each item, click the handle in its left preview. The grip and angle offset are shared by all frames of that item. In Place mode, click the hand on the center stage for this frame. Positions are zero-based pixel centers. Arrow keys nudge the grip on a focused canvas. Clockwise angles use whole degrees. One hand pose per frame drives every item.
+3. Copy previous keeps the destination hold time. Fill blanks copies the angle, position and layer to unmarked frames, leaving their masks alone. Set Hold from 10 to 5000 ms. Bracket keys step through frames. The browser preview can run slowly on large inputs. Export uses the entered times.
+4. Inspect rotations lists fully covered output pixels and distinct nontransparent source pixels skipped in nearest-neighbor rotation. The angle helper checks ±1°, ±2° and ±3°. It offers a lower total missed count only when no item's missed count rises and a visible item does not become wholly invisible. It cannot judge artistic quality. Review all variants after changes. Right-angle turns avoid resampling loss. Blending uses unpremultiplied RGBA in encoded channel values, without color profile conversion.
+5. Every visible frame needs a placed hand. Export both directions mirrors the finished cells, including the body. Each export pads all its sheets to a shared cell size. Changing items can change this size on the next export. Replace coordinated sheets and metadata together.
+6. Save poses, even for work in progress. Open the same body sheet, grid, used count and equipment, then choose Open poses. GripKiln 1.1 matches the dimensions and decoded RGBA pixels of each item and restores its saved number, grip and angle offset even after reordering. Identical items use occurrence order. Filenames alone do not establish identity. To replace gear, load the original set and poses, then open the same body with your new items and enable Keep poses. Changed images get a new default grip. New items fill vacant slots, gaps close and extra items follow. Check numbers and grips after any change. poses.json contains no source art.
+
+Actions in 1.1
+1. Try it on the example. Turn on Export both directions, then Actions → Try 3 actions. Select swing for frames 03–06. It lasts 580 ms. Preview and click any step to compare poses. Apply edits and export. The original full strip plus windup, swing and return give four animations for each of eight sheets. Godot offers 32 entries including item_01__swing and item_01_flip__swing. No extra PNGs are needed for ranges.
+2. For your own action, choose Add range. Name it and set First and Last using 1-based inclusive frame numbers. Up to 24 ranges can overlap. Names are unique without regard to case, with 1–32 letters, digits, underscores, spaces or hyphens. Avoid leading hyphens and edge spaces. Select an item to preview the same range. A frame without a placed hand is shown as body only in this preview. Place the hand or hide the item before exporting.
+3. Per-action looping is separate from Loop full strip. Reverse reads the range backward. A looping ping-pong from frames 1–3 plays 1,2,3,2 and repeats. A single run plays 1,2,3,2,1. Reverse ping-pong starts at 3. Each step uses that source frame's hold. The main timeline still edits the whole strip.
+4. Godot autoplay picks the starting action of item_01. The optional folder suffix uses up to 24 lowercase ASCII letters, digits and underscores, beginning with a letter or digit. With the suffix ember, copy gripkiln_ember into the project root. Choose a different suffix for each exported set. With no suffix, the folder is gripkiln as before.
+5. Apply edits commits all changes in this dialog as one undo step. Cancel or Escape discards the draft. Store the edited poses or export a ZIP. GripKiln 1.0 settings open in 1.1. A file with ranges or a custom folder uses the new format and requires 1.1.
+6. When ranges exist, actions.csv lists the exact order of the numbered steps, source cells, positions and times for each named variant. atlas.json has the shared range definitions and zero-based indices in playback order. frames.csv continues to describe the full source sequences.
+
+Pro timing import
+Open your matching body and gear first. Choose Actions → Read Aseprite JSON. Use an exported UTF-8 JSON file up to 1 MiB with frames in array or object order, meta.size and meta.frameTags. The texture dimensions and all used frame rectangles must match this exact grid from left to right, top to bottom, without gaps, trimming, packing or rotation. Use explicit trimmed=false and rotated=false, durations 10–5000 ms, inclusive zero-based tag bounds, simple names, and directions forward, reverse, pingpong or pingpong_reverse. Omitted directions default to forward. Missing or zero repeat means looping, 1 means a single pass. Other repeat counts are unsupported. Check the preview. Matching geometry cannot prove that the art is the correct version. Apply replaces the ranges and all hold times while preserving grips, angles and masks. No .ase file or layers are read.
+
+Using the result
+Open project.godot in Godot 4.5 from a fresh export folder and run preview.tscn. For your game, back up first. Copy only the generated asset folder (gripkiln or gripkiln_suffix) to the project root if that path is unused. Do not overwrite project.godot. Keep resource paths. Instance gear.tscn or use variants.tres on an AnimatedSprite2D. The scene uses a common anchor at the bottom center of the original body cell. An odd cell width rounds the center down. Pick the animation and autoplay in Godot. You supply any game logic. PNG-only users can read atlas.json and frames.csv. These use zero-based indices and millisecond durations.
+
+Limits
+Desktop Chrome, local HTML. Static non-interlaced PNG only. 8-bit per channel or indexed 1/2/4/8-bit. Up to 4096 px per input axis and 16 MiB per file. Up to 96 used cells. Each cell and each equipment image must be 1–128 px on each axis. Trim excess transparent borders before setting a grip. At most 4096 px per output axis and 33,554,432 pixels across all sheets. Not every combination fits. If needed, reduce frame count or item count, or disable mirrored export. No automatic tracking, layer import or runtime sockets.
+
+日本語
+ZIP を解凍し、Windows の PC 版 Chrome で HTML を開きます。JavaScript とダウンロードを許可してください。画像は端末内で処理します。言語は右上で変更できます。自動保存はありません。元画像も保管してください。
+
+無料作例
+1. ハンマーと 07 コマ目を選び、目印をオフにして再生します。装備を切り替えると同じ手の位置に追従します。「前コマ」で直前の姿勢を透かせます。「反転」はプレビュー用です。
+2. 05 コマ目で「近い角度を比較」。55° と 53° を見比べます。変更はこのコマの全装備に適用されます。「元に戻す」で戻せます。
+3. 「前に出す」で指などの体の部分を塗ります。「解除」で指定を消します。「体のみ」は体のセルに拡大表示。「奥」は体全体が装備より前になり、「非表示」はこのコマの装備を隠します。
+4. 「ZIP 出力」で保存して新しいフォルダーに展開。gripkiln 内の PNG 4 枚を確認してください。付属絵と作例の出力は評価用です。
+
+Pro
+1. 「PNG を開く」で体のシートを選び、列数、行数、使用コマ数の順に指定。余白や間隔のないグリッドを左上から横順に読みます。使用しないセルは末尾だけに置きます。例として 160 × 80 px の画像に 40 × 40 px の絵が 8 枚なら、4 列、2 行、8 コマ。次に装備の透過 PNG を 1〜8 枚まとめて選択。画面の順番が装備番号になります。
+2. 各装備の持ち手を左でクリック。持ち手と角度補正はその装備の全コマで共通です。「手の位置」で中央の手をクリック。フォーカスしたキャンバスで矢印キーを使うと微調整できます。座標は 0 始まりの画素中心。手の位置と時計回りの向きは各コマで装備間共通です。
+3. 「前から複写」は表示時間を維持。「未設定を埋める」は位置・角度・前後関係を未設定のコマに適用し、マスクは維持します。表示時間は 10〜5000 ミリ秒。大きな画像はプレビューが遅れる場合があります。出力は入力した時間に従います。
+4. 「回転の確認」で、最近傍回転で未使用の元画素と体に完全に隠れた出力画素を確認できます。角度比較は前後 1、2、3 度を検討します。各装備の未使用数が増えず合計が減り、見えていた装備が完全には消えない場合のみ提案します。見た目の良さは保証できません。90 度単位の回転では元画素の取りこぼしを防げます。色管理なしの RGBA 合成です。
+5. 各コマは手の位置を指定するか非表示にします。「左右とも出力」は体ごと反転したシートを追加します。余白は同じ出力内で共通ですが、装備や角度の変更で変わるため、画像と設定を一緒に更新してください。
+6. 作業途中でも「設定を保存」。再開時は同じ体・分割・コマ数と同じ装備を開き、「設定を開く」で poses.json を指定します。1.1 では画像の寸法と復号後の RGBA を照合し、選択順が異なっても元の番号・持ち手・角度補正を復元します。同一画像の重複は出現順です。ファイル名だけでは判断しません。画像自体は設定に含まれません。
+装備の交換時は元の設定を開き、「PNG を開く」で同じ体と新しい装備を選択し、設定の引き継ぎをオンにします。変更した画像の持ち手は初期値になります。空き番号に新しい装備を入れ、残った隙間を詰めてから追加します。番号と持ち手を確認してください。
+
+1.1 のアクション
+1. 作例で「左右とも出力」をオンにし、「アクション」→「3 つの動作を試す」を選択します。swing は 03〜06 コマ、合計 580 ms です。ステップをクリックして確認し、「変更を適用」して ZIP 出力。全コマと 3 つの動作で、8 枚の PNG を共有しながら Godot で計 32 動作を使えます。例は item_01__swing と item_01_flip__swing です。
+2. 「範囲追加」で開始・終了を指定します。1 始まりで両端を含み、重複可能な 24 範囲まで。名前は文字・数字・下線・空白・ハイフンの 1〜32 字で、前後の空白や先頭のハイフンは使用できません。大文字と小文字を区別せず一意にします。未設定の手はプレビューでは体のみを表示します。出力前に手を設定するか非表示にしてください。
+3. 動作のループは「全コマをループ」と別です。1〜3 の往復はループ時に 1,2,3,2 を繰り返し、1 回再生では 1,2,3,2,1 まで戻ります。逆往復は 3 から開始。各ステップの長さは元コマの時間です。
+4. 「Godot で自動再生」で item_01 の開始動作を選びます。接尾辞は英小文字・数字・下線で 24 字以内、先頭は英小文字か数字です。ember なら出力先は gripkiln_ember、空欄なら従来の gripkiln です。キャラクターごとに別の接尾辞を指定してください。
+5. 「変更を適用」でまとめて反映し、「元に戻す」1 回で取り消せます。キャンセル・Esc では編集案を破棄します。最後に設定を保存するか ZIP を出力します。1.0 の設定も開けます。動作や接尾辞を含む設定は新形式のため 1.1 が必要です。
+6. 動作があれば actions.csv に再生順、元コマ、座標、経過時間、表示時間を出力します。atlas.json に共有する範囲と順序を記録し、frames.csv は全コマ用です。ファイルの番号は 0 始まりです。
+
+Pro の時間とタグの読込
+対象の PNG を開き「アクション」→「Aseprite JSON 読込」。UTF-8、1 MiB 以内で frames が配列またはオブジェクト、meta.size と meta.frameTags を含む JSON を使います。画像寸法・コマ数・矩形が同じグリッドで左上から横順、余白・トリミング・詰め込み・回転なし、trimmed と rotated が false、各コマ 10〜5000 ms。タグの両端は 0 始まりです。方向は forward、reverse、pingpong、pingpong_reverse に対応し、省略時は順方向。反復は省略・0 がループ、1 が 1 回再生です。その他の回数は非対応です。寸法だけでは元の絵の正しさは判断できません。適用前に再生を確認してください。適用すると動作一覧と表示時間が置き換わり、持ち手・角度・マスクは維持されます。.ase 本体やレイヤーは読み込みません。
+
+Godot
+新規フォルダーで展開した project.godot を Godot 4.5 に読み込み、preview.tscn を実行します。既存ゲームは先にバックアップ。同名のフォルダーがない場合だけ生成した素材フォルダー（gripkiln または接尾辞付きの名前）をルートにコピーします。既存の project.godot は上書きしません。ファイル名を維持し、gear.tscn を配置するか、AnimatedSprite2D に variants.tres を指定します。基準点は元の体セルの下辺中央で、幅が奇数なら左に切り捨てます。ゲームの処理は別途必要です。atlas.json と frames.csv は 0 始まりで、時間はミリ秒です。
+
+上限
+静止 PNG のみ。非インターレース、各チャンネル 8 bit または 1・2・4・8 bit のインデックス。入力は各辺 4096 px、1 枚 16 MiB まで。96 コマまで。体の各コマと装備は各辺 1〜128 px。出力は各辺 4096 px、全シート合計 33,554,432 画素まで。同時に全上限を使えない場合はコマ数・装備数を減らすか左右出力をオフにしてください。自動追跡、レイヤー読込、ゲーム中の装備切替機能は含みません。
+
+Tested on Windows with desktop Chrome and Godot 4.5.1 headless imports, scene loading and timing checks. Timing import used public metadata and synthetic samples. No Aseprite application, mobile or real game project tests. AI assisted code, original pixel art, tests and text. Independent of Godot.
+Windows の Chrome と Godot 4.5.1 ヘッドレスで読み込み・シーン・コマ時間を確認。時間読込は公開データと自作例で検証。Aseprite 本体・スマートフォン・実ゲーム未検証。コード、オリジナルのドット絵、検証、文章に生成 AI を使用。Godot 公式製品ではありません。

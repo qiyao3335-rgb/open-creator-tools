@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>BezelFold 1.1 · @edition@</title>
+<style>@css@</style>
+<header><div class="wrap bar">
+<div class="brand"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M3 7h34v26H3z" stroke="#8c95b2" stroke-width="2"/><path d="M2 15V6h9M29 6h9v9M38 25v9h-9M11 34H2v-9" stroke="#feb86c" stroke-width="4"/><path fill="#71e4cd" d="m20 10 9 10-9 10-9-10z"/></svg>BezelFold <b>@edition@</b></div>
+<div class="row"><button id="help" data-t="guide"></button><button id="lang"></button></div>
+</div></header>
+<main class="wrap">
+<section class="intro row"><div><small>GODOT 4   /   PIXEL UI</small><h1 data-t="title"></h1></div><div class="row"><button id="reset" data-t="practice"></button>@new@</div></section>
+<p id="error" role="alert" hidden></p>
+<div class="work">
+<section class="box pack">
+<div class="cap"><em>01</em><h2 data-t="family"></h2><code id="native"></code></div>
+<p id="instruction"></p>
+<div id="states"></div>
+<div class="protect"><div class="row between"><h3 data-t="guard"></h3><button id="undo" class="bare" data-t="reset"></button></div>
+<div class="cells" id="guards"></div>
+<div class="checks"><label><input id="freezeX" type="checkbox"><span data-t="freezeX"></span></label><label><input id="freezeY" type="checkbox"><span data-t="freezeY"></span></label></div>
+<p data-t="guardHint"></p></div>
+</section>
+<div class="middle">
+<section class="box stage">
+<div class="cap"><em>02</em><h2 data-t="test"></h2><code id="zoom"></code></div>
+<div class="toolbar" id="views"></div>
+<div class="screen" id="screen">
+<canvas id="render"></canvas><span id="placeholder"></span>
+<div id="stamp"></div>
+</div>
+<div class="under row between"><label class="row"><input type="checkbox" id="guides" checked><span data-t="guides"></span></label><code id="role"></code></div>
+<div class="dimensions">
+<div><label for="width" data-t="width"></label><input id="width" type="number" min="8" max="1024"><input id="sx" aria-label="Width" type="range"></div>
+<div><label for="height" data-t="height"></label><input id="height" type="number" min="8" max="512"><input id="sy" aria-label="Height" type="range"></div>
+</div>
+<div id="phase" class="row between"><span id="phaseText"></span><div class="row"><button id="original" data-t="native"></button><button id="snap" data-t="snap"></button></div></div>
+</section>
+<section class="box fitBox" id="fitBox">
+ <div class="cap"><em>03</em><h2><label for="labelMode" data-t="labelFit"></label></h2><code id="fitBadge"></code><label class="toggle"><input type="checkbox" id="labelMode"><span data-t="useFit"></span></label></div>
+ <p id="fitIntro" data-t="fitInfo"></p>
+ <div id="fitEdit" hidden>
+  <div class="readings">
+    <div><label for="metrics" data-t="readings"></label><textarea rows="4" id="metrics" placeholder="39x23&#10;83x23" autocomplete="off" spellcheck="false"></textarea></div>
+    <div><h3 data-t="labelInsets"></h3><div class="cells" id="insets"></div><div class="row ctl">@meter@<button id="fitSample" class="bare" data-t="exampleText"></button></div></div>
+  </div>
+  <p id="fitNote" data-t="measureNote"></p>
+  <div class="row between fitReport"><div><div id="measure" role="status"></div><div id="fitMsg"></div></div><div class="row fitButtons"><button id="trim" data-t="trimFit" hidden></button><button id="grow" data-t="growFit"></button></div></div>
+ </div>
+</section>
+<section class="box proof"><div class="cap"><em>04</em><h2 data-t="proof"></h2><code id="tested"></code></div>
+<p id="proofInfo"></p>
+<div class="row checksBar"><button id="showProof" data-t="viewProof"></button><button id="bad" data-t="bad"></button>@proof@</div>
+<div id="evidence" role="status"></div>
+</section></div>
+<aside class="box summary">
+<div class="cap"><em>05</em><h2 data-t="output"></h2></div>
+<div class="seed"><small data-t="compact"></small><strong id="result"></strong><span id="saving"></span></div>
+<div class="spec" id="spec"></div>
+<p id="advice"></p>
+<div class="folder"><label for="folder" data-t="folder"></label><div><span>bf_</span><input id="folder" type="text" value="arcade" maxlength="32" autocomplete="off" spellcheck="false"></div></div>
+<button id="save" class="primary"></button>
+<div id="status" role="status"></div>
+<p class="contents" data-t="contents"></p>
+</aside></div>
+<footer class="row between"><span data-t="foot"></span><span>BEZELFOLD   /   1.1   ·   LUOJIN</span></footer>
+</main>
+<dialog id="dialog"><form method="dialog"><button data-t="close"></button></form><h2 data-t="guide"></h2><pre id="body"></pre></dialog>
+<script>@script@</script></html>

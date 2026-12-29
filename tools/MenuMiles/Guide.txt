@@ -1,0 +1,91 @@
+MenuMiles 1.1   |   luojin   |   English / 日本語
+
+EXTRACT FIRST
+Open MenuMiles-Demo.html or MenuMiles-Pro.html in a current desktop Chrome browser with JavaScript and local downloads enabled. Keep the files local. No server, account, extension or internet connection is required. The 日本語 button changes the controls. Report headings and CSV columns stay in English.
+
+TRY A REGRESSION IN ONE MINUTE
+1. On Detour, start at Launch and select Hangar. Replay A follows Right, Right in BOTH snapshots. In B the second key lands on Sound. The step buttons let you rewind and find the first wrong turn.
+2. Select Shared route. Right, Down, Right, Up gets to Hangar on both menus. The nodes in between can differ. Try keys accepts the on-screen directions or arrow keys with focus outside a typing or selection field. Up to 64 manual steps.
+3. Under Try a change in B, set Load / Right / Hangar and click Preview. Two missed destinations drop to zero in this example. Preview is hypothetical. Use Undo on a change or Reset all to start over.
+4. Click Export kit. Extract the ZIP and open Walkthrough.html. Try One way for a control with no way back, then Out of scope for an exit from the recorded set.
+Demo includes the three practice pairs, the tied-route lab and exports. Pro adds your own captures, A/B swap and session reload.
+
+NEW IN 1.1    |    SAME LENGTH, DIFFERENT RESULT
+Choose + Lab · Tied routes. Starting at Launch there are two shortest ways to Pad. Right, Down still works, so the first-route counter is zero. Down, Right now ends at Sound. Select Replay example to see which key failed. Exit also loses one of its three sequences. Set Sound / Right / Pad in the preview to recover both. The impact line counts destinations with more or fewer successful shortest inputs. It also flags lost destinations and new one-way stops. Counts are net per destination. Opposite changes can cancel each other.
+
+The first replay takes one shortest A path per destination. The extra check follows EVERY shortest A direction string from the selected entry. Different directions count separately even if they move to the same control. A route that exits the B scope is counted separately and stays outside for the rest of that simulation. A hit is about final focus, even if an intermediate stop changed. A count is neither a probability nor evidence a button can be pressed. Shared route can be longer. Choose a B endpoint to replay one example. Landings.csv gives an example for each outcome at each target. Routes.csv keeps the first-route results and adds exact totals. Import count columns as text to preserve large integers. In Links.csv use the last three columns to distinguish controls whose names look like special values.
+
+Use Pin through this step to save 1–64 keys, including input tried by hand. One sequence is kept. Another pin replaces it. It remains relative to the currently selected entry, including after a start change. Replay it after a preview or clear it before swapping. The ZIP contains Probe.csv with the saved walk in A, captured B and preview B. A pinned sequence also adds MenuMilesProbe.json. History outside the pin remains temporary. Pro loads 1.0 snapshots and sessions. For correct disabled and click-focus results recapture with the 1.1 helper. Use 1.1 for new sessions. Pro's Practice folder includes three snapshots plus Pinned.mmplan from the same lab.
+
+OPTIONAL LIVE CHECK    |    PRO    |    TEST COPY ONLY
+Open a menu in your own Godot 4.5.1 debug project and run the pinned keys yourself. Use your own captures. Extract MenuMilesProbe.json from the pinned report. Put it with menu_miles_watch.gd at your test project's res:// root. After the original entry has focus, call once from a script with the same Menu child used for capture.
+
+    preload("res://menu_miles_watch.gd").watch($Menu, "preview")
+
+Use "reference" to test A, "captured" for B as recorded or "preview" for B after changing the neighbor in a test scene. The helper will not apply the edit. Match the capture root and node paths exactly. A different starting owner, invalid file or duplicate check prevents startup. Remove the call, both helpers and test JSON before distributing the game.
+
+Follow the Output panel. Tap the requested digital ui_left, ui_up, ui_right or ui_down action, release and wait for the next prompt. The helper adds a temporary internal node that observes directional input without consuming it. It checks the focus owner on the second process tick after each action. It prints status and may print relative paths on mismatch. No log file or external request is made by the helper. Godot may keep its own logs. Stop the debug run to cancel. A step times out after 90 seconds. MATCH means focus matched these samples, not that activation worked. MISMATCH flags the first different stop. OUT_OF_MODEL means the expected route leaves the scope. TOO_FAST, WRONG_KEY, AMBIGUOUS, START_CHANGED, HIDDEN or TIMEOUT require a fresh run. Inputs intercepted earlier, analog motion, scrolling, held keys and animation delays can affect the observation.
+
+Use a test copy. The watcher never sends input, but your real keys still reach the game. Tested with synthetic action, keyboard and joypad button events on headless Godot 4.5.1. No physical pad or third-party game tested.
+
+CAPTURE YOUR OWN MENU   |   PRO
+Use a test copy of your project and the regular Godot 4.5.1 debug runner. Copy menu_miles.gd to its res:// root. With the menu open, layout settled and the intended starting button focused, call this once from a script whose child Menu is your Control subtree.
+
+    preload("res://menu_miles.gd").save($Menu, "Wide")
+
+Replace $Menu with the correct Control reference. Use self from the menu root. Replace Wide with a short, distinct label. Avoid calling from _process. If the focus owner is outside your chosen scope, try a wider scope. The capture uses a timestamped JSON under user:// and prints the full path in the Godot Output panel. Repeat after your change, e.g. with label Compact. Remove the call and helper before distributing your game.
+
+Select Open files and pick both JSON files together. Your file chooser can reorder them. Read the A and B labels and use Swap before making edits. A is the reference and B is the candidate. Opening one snapshot compares it with itself. Controls are matched by exact relative node path, including case. Renaming or reparenting can look like deletion and addition. Keep a common entry path. The selected start overrides the captured focus for both sides. A warning shows different or missing captured owners.
+
+READ THE RESULTS
+Each edge comes from Control.find_valid_focus_neighbor on one of four sides at capture time. A blank neighbor means stay. A neighbor outside the included set ends the trace as OUTSIDE. The solver cannot see a later return from there. Include more of the menu and capture again if that matters.
+Replay A and Replay B use one shortest route in the indicated snapshot. Ties are broken left, up, right, down. The shared search explores pairs of positions. It finds a shortest sequence arriving at the target in both, including presses that stay in place on one side. No shared route can coexist with a valid route on each side. A different intermediate path can still reach the right destination. Misses count reference routes with a different final stop in B, including missing targets. No return means B can reach the control but has no captured path back to the chosen start. Check the entire list after every preview. A local fix can break a different path.
+
+HANDOFF
+Walkthrough.html includes the selected destination, step tables for A, B and a shared route where available, suggested edits and every destination. Routes.csv gives the keys and first divergence for each target. Links.csv lists the old, new and proposed direction targets. Inspector.csv contains only your proposed changes. Use Godot's node picker on a test copy to assign the target in the named direction. The paths identify controls relative to your capture root. Do not paste them as relative neighbor properties. Run the menu and recapture to verify.
+Session.mmplan holds both snapshots, start, destination and proposed edits. Extract it and open it alone in Pro. Export before closing. The app does not retain work across reloads. Only explicitly pinned keys are saved. Filters are temporary. CSVs prefix formula-like values with an apostrophe. Import CSV as UTF-8 text. Check captures and reports for internal node names before sharing.
+
+SCOPE
+1–160 eligible controls per capture, up to 12,000 traversed nodes per scope. Visible FOCUS_ALL controls include disabled buttons. Visible click-focus targets are included when focused or reached via a resolved link. Internal children and subviewports are omitted. Relative paths up to 180 characters, labels up to 64. Use short printable labels without directional overrides. Input limit 4 MiB per file. Maps use approximate bounding boxes and show the most recent 140 positions. Read the path list for overlaps. This is a fixed-state model. It cannot verify intercepted input, custom callbacks, tabs, analog movement, scrolling changes, dynamic focus, RTL behavior or physical controller bindings. Test those in your project. The app does not run or rewrite scenes. Verified with headless Godot 4.5.1 using synthetic directional actions, and Chrome 159 on Windows. No physical controller or other engine version tested.
+
+日本語ガイド
+
+■ まずはサンプルで
+ZIP を展開し、同梱の HTML をデスクトップ版 Chrome で開きます。JavaScript とダウンロードを有効にしてください。通信やアカウントは不要です。右上の「日本語」で表示を切り替えられます。帳票の見出しと CSV は英語です。
+「01 遠回り」で Launch から Hangar へ進みます。「A を再現」では右・右の 2 手目で B だけ Sound に着きます。「共通ルート」なら右・下・右・上で両方とも Hangar に到着します。途中の経路が違っても、最後の到着先が一致すれば共通ルートです。「手動操作」は画面の矢印や方向キーで最大 64 手まで試せます。
+「B の変更を試す」で対象を Load、方向を右、移動先を Hangar にして「試す」を押します。この例では行先のずれが 2 件から 0 件に減ります。変更は仮定です。全項目の結果を確認してから「一式を保存」で ZIP を保存してください。
+「02 一方通行」は到着後に出発点へ戻れない例、「03 範囲外」は取得した範囲から外に移動する例です。Demo はこの 3 組と追加実験で操作と出力ができます。
+
+■ 1.1 の追加例　同じ手数でも違う結果
+「＋ 実験・同じ手数」で Launch から Pad に進みます。右→下では両方とも成功するので、代表例の失敗は 0 件です。下→右だと B は Sound で止まります。「例を再現」で確認してください。Exit でも 3 通りのうち 1 通りが失敗します。B の Sound から右を Pad に戻す案で両方を直せます。「成功増」「成功減」は目的地ごとの成功数の差です。同じ数だけ別の経路を失うと増減は 0 になります。到達不可や新たな片道化も確認してください。
+
+A の最短入力列を全件集計します。同じ移動先でも押した方向が異なれば別に数えます。B で取得範囲を出たらそこで打ち切ります。途中が違っても最後に同じ項目に着けば成功です。数は利用率を表しません。決定操作ができる保証もありません。共通ルートは最短より長い場合があります。Landings.csv に到着先ごとの例、Routes.csv の後半に全件の内訳があります。大きな数値は文字列として開いてください。Links.csv の末尾で STAY などと同じ名前の項目も区別できます。
+
+「ここまで固定」で 1〜64 手を保存します。手動操作も固定できます。固定できるのは 1 組です。出発点を変えると、新しい出発点から同じ入力を再現します。入れ替える前に解除してください。Probe.csv に A・取得時の B・仮変更後の B の各ステップが入ります。固定時は MenuMilesProbe.json も追加されます。旧版の記録とセッションも開けますが、無効ボタンとクリック対象を正しく含めるには 1.1 で再取得してください。新しいセッションは 1.1 で開いてください。Pro の Practice には 3 件の取得例と Pinned.mmplan が入っています。
+
+■ 任意の実行時確認　Pro のテスト用
+自分のメニューで手順を固定し、出力 ZIP から MenuMilesProbe.json を取り出します。テスト用プロジェクトの res:// 直下にこのファイルと menu_miles_watch.gd を置き、取得時と同じ範囲・開始位置で、フォーカスが決まった後に一度だけ呼びます。
+
+    preload("res://menu_miles_watch.gd").watch($Menu, "preview")
+
+A なら "reference"、取得時の B なら "captured"、手動で変更を反映した後の B なら "preview" です。自動で変更は行いません。出力パネルに表示された方向キーを一度押して離し、次の指示を待ちます。入力を送信したり消費したりしません。実際の操作はゲームに届くので必ずテスト用のコピーを使ってください。
+
+一時的な内部ノードが該当する方向入力を観測し、入力後 2 回目の処理時点でフォーカスを照合します。MATCH は各時点の一致、MISMATCH は最初の不一致、OUT_OF_MODEL は予測が範囲外です。速すぎる入力、別のキー、複数方向、開始位置の変化、非表示、90 秒の待ち時間超過で停止します。再度テストしてください。途中でやめるにはデバッグを終了します。相対ノード名が出力パネルに表示される場合があります。Godot 自身のログにもご注意ください。
+アナログ入力や長押しには対応しません。入力の横取り、スクロールや演出の遅延は結果に影響します。Godot 4.5.1 のヘッドレス環境で疑似入力を使って確認しました。実物のパッドや第三者のゲームでは未検証です。ゲームを配布する前にテスト用の呼び出し・両スクリプト・JSON を外してください。
+
+■ Pro で自分のメニューを取得
+Godot 4.5.1 のテスト用プロジェクト直下に menu_miles.gd を置きます。デバッグ実行中にレイアウトとフォーカスが確定した状態で、次の行を一度だけ実行します。
+
+    preload("res://menu_miles.gd").save($Menu, "Wide")
+
+$Menu を対象の Control への参照に置き換えます。メニュー自身から呼ぶ場合は self を使えます。毎フレーム呼び出さないでください。user:// 内に JSON が保存され、Godot の出力欄にフルパスが表示されます。変更後も同じ範囲で、名前を Compact などに変えて取得します。ゲームを配布する前に呼び出しとスクリプトを取り除いてください。
+「ファイルを開く」で JSON を 2 件まとめて選びます。A が変更前、B が変更後です。ファイル選択の順番が変わることがあるためラベルを確認し、必要なら編集前に「A/B 交換」を使います。1 件だけ選ぶと同じ記録を両側に表示します。相対ノードパスが同じものを照合するため、改名や親の変更は削除と追加に見えます。両方にある出発点を選んでください。実際の取得時のフォーカスと違う場合は注記が出ます。
+
+■ 結果の読み方と引き継ぎ
+取得時の find_valid_focus_neighbor の結果で上下左右の移動を再現します。移動先なしはその場にとどまり、対象外への移動は OUTSIDE で打ち切ります。必要なら範囲を広げて再取得します。最短経路が複数ある場合は左・上・右・下の順で探索し、1 本を表示します。個別の経路があっても共通の操作が存在しない場合があります。B で出発点へ戻れない項目や、A の経路をたどって別の項目に着いた件数にも注意してください。
+保存した ZIP を展開します。Walkthrough.html に各手順と結果、Routes.csv に経路と最初のずれ、Links.csv に全方向の移動先、Inspector.csv に仮の変更内容が入ります。パスは取得範囲からの識別用です。そのまま貼り付けず、テスト用シーンのインスペクターで対象ノードを選び、再取得して確認します。CSV は UTF-8 の文字列として読み込んでください。数式に見える値には先頭にアポストロフィを付けます。
+Session.mmplan を Pro で単独で開くと、両方の記録、出発点、目的地、仮の変更を復元できます。固定しなかった手動操作や絞り込みは含みません。自動保存はありません。共有前に内部のノード名などを確認してください。
+
+■ 対応範囲
+対象 Control が 1〜160 個、探索対象は最大 12,000 ノード。表示中の FOCUS_ALL は無効ボタンも含みます。現在のフォーカスや直接指定で到達するクリック対象も含めます。内部子ノードと別ビューポートは除きます。相対パス 180 文字、ラベル 64 文字、入力 1 件 4 MiB まで。制御文字などは使わないでください。地図は概略で直近 140 地点を描画します。重なる場合は一覧もご確認ください。
+固定状態の比較専用です。入力の横取り、独自処理、Tab、アナログ入力、スクロールや動的な状態変化、RTL や実機のボタン割り当てはゲームで確認してください。シーンの自動修正は行いません。Windows 版 Chrome 159 と Godot 4.5.1 のヘッドレス環境で方向入力を生成して検証しました。実物のコントローラーや別バージョンのエンジンでは未検証です。

@@ -1,0 +1,4 @@
+BudouX Japanese model data, ja.json, unmodified.
+Copyright Google LLC. Licensed under the Apache License, Version 2.0.
+Source https://github.com/google/budoux/blob/main/budoux/models/ja.json
+See Apache-2.0.txt.

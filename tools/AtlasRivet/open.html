@@ -1,0 +1,21 @@
+<dialog id="files">
+<div class="row"><h2 data-ja="シートを読み込む">Open a clip set</h2><button class="close" aria-label="Close">×</button></div>
+<p data-ja="旧シートは差し替え前のバックアップを使用します。PNG と同名の .png.meta を選んでください。読み直すと現在の確認結果は消えます。">Use the old sheet from before reslicing. Pair each PNG with its matching .png.meta. Comparing replaces your current session.</p>
+<div class="group">
+<div><label data-ja="旧シート">Old sheet</label><input type="file" aria-label="Old PNG" id="ap" accept=".png"><label>Old .png.meta<input type="file" id="am" accept=".meta"></label></div>
+<div><label data-ja="新シート">New sheet</label><input type="file" aria-label="New PNG" id="bp" accept=".png"><label>New .png.meta<input type="file" id="bm" accept=".meta"></label></div>
+</div>
+<label>1–48 × .anim<input id="clips" type="file" accept=".anim" multiple></label>
+<label>Pairs.json <span data-ja="任意">optional</span><input type="file" id="plan" accept=".json"></label>
+<p data-ja="PNG は 4096 × 4096 まで。Sprite Mode は Multiple、各 256 枚まで。対象は .anim v6 / v7 の SpriteRenderer です。">PNG up to 4096 × 4096. Sprite Mode Multiple, up to 256 slices per sheet. Text .anim v6 / v7, SpriteRenderer.</p>
+<p id="invalid" role="alert"></p>
+<div class="row"><button id="clear" data-ja="選択をクリア">Clear inputs</button><button class="primary" id="compare" data-ja="ローカルで比較 →">Compare locally →</button></div>
+</dialog>
+<dialog id="check">
+<div class="row"><h2 data-ja="出力の照合">Verify copies</h2><button class="close" aria-label="Close">×</button></div>
+<p data-ja="このセッションの承認結果と照合します。展開後、または Unity で保存し直した後の .anim をすべて選択してください。元と同じファイル名が必要です。">Select every extracted .anim, or the same clips after resaving in Unity. Keep the original filenames. This checks against the accepted pairs in this session.</p>
+<label>Clips/*.anim<input id="checkFiles" type="file" multiple accept=".anim"></label>
+<p data-ja="パス、キー時刻、参照先、サンプルレート、終了時刻の比較のみです。Unity の表示や参照先の存在は別途確認が必要です。">Compares renderer paths, key times, references, sample rate and stop time. Check appearance and asset availability separately in Unity.</p>
+<p id="results" style="white-space:pre-line;overflow-wrap:anywhere" role="status"></p>
+<button id="getAudit" disabled data-ja="照合 CSV ↓">Verification CSV ↓</button>
+</dialog>

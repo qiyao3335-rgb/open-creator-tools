@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AtlasRivet · @ED</title>
+<style>@CSS</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 40 36" aria-hidden="true"><path d="M1 5h4V1h15v7H9v9H1zm19 23h11v-9h8v12h-4v4H20z" fill="#ae96ff"/><path d="M8 18h8V10h9v8h7v8h-7v-8h-9v8H8z" fill="#82fbd0"/></svg>AtlasRivet <b>@ED</b></div>
+<span class="sub" data-ja="スプライト参照の差し替え">Sprite key relinker</span>
+<nav><button id="help" class="subtle" data-ja="使い方">Guide</button><button id="lang">日本語</button><button id="sample" data-ja="サンプルに戻る">Reset sample</button>@OPEN</nav></header>
+<div id="error" role="alert" hidden></div>
+<div id="loading" role="status" data-ja="ローカルで解析中…">Comparing on this device…</div>
+<main hidden>
+<section class="summary">
+<div class="sum"><span id="kind"></span><h1 id="heading"></h1><div id="meta"></div></div>
+<div class="meter"><div><b id="ratio"></b><span id="used"></span></div><progress id="bar" value="0" max="1"></progress></div>
+<div class="exports">@AUDIT<button id="report" data-ja="レポート">Report ZIP</button><button class="primary" id="save" data-ja="コピーを出力 ↓">Export copies ↓</button></div>
+</section>
+<div id="board">
+<section class="panel list"><div class="row heading"><h2 data-ja="使用中の画像">Sprite pairs</h2><span id="remaining" class="pill"></span></div>
+<div class="filter"><input type="search" id="find" placeholder="Filter names or IDs" data-ph="名前・ID で検索" aria-label="Filter"><button id="only" aria-pressed="false" data-ja="未確認">Pending</button></div>
+<div id="pairs" class="scroll"></div>
+<div class="foot row"><button id="many"></button><button class="subtle" id="undo" data-ja="戻す">Undo</button></div></section>
+<section class="panel focus">
+<div class="row heading"><h2 data-ja="ピボット基準の比較">Pivot view</h2><div class="tools"><button id="mode" aria-pressed="false" data-ja="重ねる">Overlay</button><button id="bg" aria-pressed="false" title="Toggle background" data-ja="背景">Grid</button></div></div>
+<div class="stage" id="stage">
+<div class="pane"><label data-ja="元画像">SOURCE</label><canvas id="left"></canvas><b id="leftN"></b><code id="leftD"></code></div>
+<div class="pane"><label data-ja="候補">TARGET</label><canvas id="right"></canvas><b id="rightN"></b><code id="rightD"></code></div>
+<span class="arrow">→</span></div>
+<div id="info"></div>
+<div class="row action"><button class="subtle" id="release" data-ja="固定を解除">Release</button><button class="primary" id="approve" data-ja="承認して次へ →">Accept &amp; next →</button></div>
+</section>
+<section class="panel choose"><div class="row heading"><h2 data-ja="差し替え先">Target slices</h2><span id="nTargets" class="pill"></span></div>
+<div class="filter"><input type="search" id="seek" placeholder="Find a target" data-ph="候補を検索" aria-label="Search targets"></div>
+<div id="choices" class="scroll"></div><div class="foot small" data-ja="選択すると固定します。未固定の候補は再計算されます。">Pick to pin. Unlocked pairs will rebalance.</div></section>
+</div>
+<section class="panel transport"><div class="row controls"><button id="play"></button><select id="lane" aria-label="Clip / path"></select><code id="clock"></code><span id="byname"></span></div>
+<div id="timeline"></div><div class="row"><button class="subtle" id="prev">←</button><span class="small" id="place"></span><button class="subtle" id="next">→</button></div></section>
+<footer><span id="status" role="status"></span><span data-ja="オフライン • コピーのみ • 1.0">Offline • Copies only • 1.0</span></footer>
+</main>
+<dialog id="manual"><div class="row"><h2>AtlasRivet / @ED</h2><button class="close">×</button></div><div id="manualText"></div></dialog>
+@FORM
+<noscript>Enable JavaScript locally in Chrome or Edge.</noscript>
+<script>
+@SCRIPT
+</script>
+</body></html>

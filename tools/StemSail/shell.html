@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; media-src blob:"><title>StemSail · @ED@ 1.0</title><style>@CSS@</style></head>
+<body>
+<div id="app" inert>
+<header><div class="inner top">
+  <div class="brand"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path fill="#a7f398" d="M20 1 3 28h17z"/><path fill="#e3f7ea" d="M24 8v20h13z"/><path fill="#99a8fa" d="M1 31h38l-7 7H9z"/></svg>StemSail <span>@ED@</span></div>
+  <nav><button id="demo" data-t="practice"></button><span id="entry"></span><button id="help" data-t="guide"></button><button id="lang"></button></nav>
+</div></header>
+<main class="inner">
+ <div class="hero line">
+  <div><div class="over" id="mode" data-t="mode"></div><h1 id="title"></h1><div id="counts"></div></div>
+  <div class="row"><button id="report" data-t="report"></button><button class="primary" id="export" data-t="export"></button></div>
+ </div>
+ <section class="rule strip">
+  <span class="label" data-t="rename"></span>
+  <label><span data-t="remove"></span><input id="remove" maxlength="64" placeholder="—"></label>
+  <span class="arr">→</span>
+  <label><span data-t="prefix"></span><input id="prefix" maxlength="64" placeholder="—"></label>
+  <span class="basename">NAME</span>
+  <label><span data-t="add"></span><input id="add" maxlength="64" placeholder="—"></label><span class="basename">.wav</span>
+  <button id="rerun" data-t="rescan"></button><span id="unsaved" hidden data-t="changed"></span>
+ </section>
+ <div class="mainGrid">
+  <section class="panel queue">
+   <div class="qtitle line"><div class="label" data-t="map"></div><button id="next" class="text" data-t="next"></button></div>
+   <div id="filters" class="row"><input id="find" type="search" aria-label="Search"><select id="filter" aria-label="State"></select></div>
+   <div id="sources"></div>
+   <div class="qfoot"><button id="takeBest"></button><button id="leave" data-t="keepRest"></button></div>
+  </section>
+  <section class="panel detail" id="detail">
+   <div class="line"><div class="label" id="loc"></div><button id="lines"></button></div>
+   <div class="pair">
+    <div><label class="line" for="raw"><span class="before" data-t="raw"></span><small id="specA"></small></label><select id="raw"></select></div>
+    <div><label class="line" for="rev"><span class="after" data-t="new"></span><small id="specB"></small></label><select id="rev"></select></div>
+   </div>
+   <div class="signal"><canvas id="wave" role="img" aria-label="A and B waveform overlay"></canvas><div id="nograph" hidden></div></div>
+   <div class="transport line"><div class="row"><button id="aListen"></button><button id="bListen"></button><button id="stop" data-t="stop"></button></div><span id="playAt"></span></div>
+   <div id="probes"></div>
+   <div class="verdict"><div class="line"><strong id="result"></strong><small id="metric"></small></div><p id="explain"></p></div>
+   <div class="actions line"><button id="reset" data-t="reset"></button><div class="row"><button id="keep" data-t="keep"></button><button class="primary" id="use" data-t="use"></button></div></div>
+  </section>
+ </div>
+ <section class="status strip"><div><div id="total"></div><div class="meter"><div id="used"></div><div id="kept"></div></div></div><p id="helptext"></p></section>
+ <footer class="line"><span>StemSail 1.0 &nbsp; / &nbsp; @ED@</span><span data-t="local"></span></footer>
+</main></div>
+@PRO@
+<dialog id="message"><h2 id="head"></h2><div id="body"></div><div id="answers" class="row"></div></dialog>
+<div role="status" id="working" hidden></div>
+<script>
+@SCRIPT@
+</script></body></html>

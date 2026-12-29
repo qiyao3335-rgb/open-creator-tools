@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src blob:; connect-src 'none'; media-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RectoGauge 1.1 · @edition@</title><style>@style@</style></head><body>
+<header><div class="wrap row"><div class="brand"><svg width="39" height="39" viewBox="0 0 42 42" aria-hidden="true"><g fill="none" stroke-width="3"><path stroke="#ef6b41" d="M31 8H8v23h23z"/><circle cx="23" cy="22" r="12" stroke="#2e51e9"/><path stroke="#162844" d="M23 2v11m0 18v10M3 22h12m16 0h10"/></g></svg>RectoGauge <b>@edition@ 1.1</b></div>
+<div class="buttons"><span class="kicker" data-t="local"></span><button id="help" data-t="help"></button><button id="lang"></button></div></div></header>
+<main class="wrap">
+<div class="row hero"><div><h1 data-t="hero"></h1><p data-t="intro"></p></div>
+<label class="case"><span data-t="case"></span><select id="mode"><option value="tilt" data-t="tilt"></option><option value="pure" data-t="pure"></option><option value="feed" data-t="feed"></option><option value="live" data-t="live"></option></select></label></div>
+<section class="toolbar row"><div class="buttons">
+<label><span data-t="stock"></span><select id="paper"><option value="a4">A4</option><option value="letter">US Letter</option></select></label>
+<label><span data-t="flip"></span><select id="flip"><option value="long" data-t="long"></option><option value="short" data-t="short"></option></select></label>
+<label class="printMode"><span data-t="pagesMode"></span><select id="pages"><option value="pairs" data-t="pairs"></option><option value="odd" data-t="odd"></option><option value="backs" data-t="backs"></option></select></label>
+<button class="blue" id="raw" data-t="raw"></button></div>
+<div class="buttons">@restore@<button hidden id="fresh" data-t="fresh"></button><button id="new" data-t="new"></button><button id="report" data-t="report"></button></div></section>
+<div id="orderNote" hidden></div>
+<div class="deck">
+<section class="card measure"><h2><b>01</b><span data-t="read"></span></h2>
+<div id="tabs" class="buttons"></div>
+<div class="gridNums"><span data-t="site"></span><span data-t="x"></span><span data-t="y"></span></div>
+<div id="fields"></div>
+<div class="buttons progress"><button id="add" data-t="add"></button><button id="remove" data-t="remove"></button></div>
+<p data-t="hint"></p><div id="sourceNote"></div></section>
+<section class="card board"><div class="row"><h2><b>02</b><span data-t="map"></span></h2><button id="overview" data-t="overview"></button></div>
+<div id="surface"><canvas id="chart" tabindex="0" aria-label="Five registration targets"></canvas></div>
+<div class="key"><span><i></i><span data-t="measured"></span></span><span><i></i><span data-t="estimated"></span></span><b id="units"></b></div>
+<p id="prompt"></p></section>
+<section class="card analysis"><h2><b>03</b><span data-t="decision"></span></h2>
+<div id="decision" aria-live="polite"><b id="status"></b><p id="reason"></p></div>
+<div class="numbers"><div><small data-t="before"></small><strong id="before"></strong></div><div><small data-t="after"></small><strong id="after"></strong></div></div>
+<dl id="stats"></dl>
+<div class="options">
+<label><span data-t="method"></span><select id="fit"><option value="auto" data-t="auto"></option><option value="shift" data-t="shift"></option><option value="affine" data-t="affine"></option></select></label>
+<label><span data-t="goal"></span><input id="goal" type="number" min=".15" max="2" step="any"></label>
+<label><span data-t="inset"></span><input id="safe" type="number" min="0" max="45" step="any"></label>
+<label><span data-t="gripper"></span><input id="limit" type="number" min="0" max="20" step="any"></label>
+</div>
+<p id="marginNote"></p><div class="buttons proof"><button id="proof" class="blue" data-t="proof"></button><button id="sample" data-t="sample"></button></div>
+</section></div>
+<section id="verification" class="card row" hidden><b data-t="verifyTitle"></b><code id="proofID"></code><span id="recordLabel"></span><button id="record" data-t="record"></button></section>
+@job@
+<footer class="row"><span>RECTOGAUGE    /    1.1    /    LUOJIN</span><span>PDF-LIB    ·    <span data-t="foot"></span></span></footer>
+</main>
+<dialog id="checkDialog"><h2 data-t="verifyTitle"></h2><div id="confirmID"></div><p data-t="proofHint"></p><div class="checkrow"><span></span><b data-t="x"></b><b data-t="y"></b><b data-t="res"></b></div><div id="checks"></div><p id="outcome"></p><div class="buttons"><button id="closeCheck" data-t="stay"></button><button id="keep" class="blue" data-t="keep"></button></div></dialog>
+<dialog id="guide"><form method="dialog"><button data-t="close"></button></form><h2 data-t="help"></h2><div id="manual"></div></dialog>
+<dialog id="working"><h2 data-t="work"></h2><progress></progress><button id="abort" data-t="stay"></button></dialog>
+<dialog id="confirm"><h2 data-t="leave"></h2><p id="switchMessage"></p><form method="dialog" class="buttons"><button value="no" data-t="stay"></button><button value="yes" class="blue" data-t="replace"></button></form></dialog>
+<div id="toast" role="alert" hidden></div>
+<script>@script@</script></body></html>

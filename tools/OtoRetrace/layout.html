@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>OtoRetrace · EDITION</title>
+<style>/*STYLE*/</style>
+<header><div class="wrap top"><div class="brand"><svg viewBox="0 0 46 42" width="45" height="42" aria-hidden="true"><rect x="0" width="42" height="42" rx="13" fill="#242235"/><path stroke="#8bf4d2" stroke-width="3" stroke-linecap="round" d="M9 16v8m6-14v16m6-10v16m6-21v13m6-8v4"/></svg><strong>OtoRetrace</strong><b class="edition">EDITION</b></div><div class="actions"><button id="help" data-t="help"></button><button id="lang"></button></div></div></header>
+<main class="wrap">
+<section class="intro"><div><div class="over">UTAU &nbsp; / &nbsp; OTO.INI &nbsp; &nbsp;+&nbsp; &nbsp; PCM WAV</div><h1 data-t="headline"></h1><p data-t="lead"></p></div>
+<div class="practice"><label for="lesson" data-t="practice"></label><select id="lesson"></select></div></section>
+<!--IMPORT-->
+<div id="notice" role="alert" hidden></div>
+<section id="workspace">
+<div class="ribbon"><div><span id="origin"></span><strong id="summary"></strong></div><div class="actions"><button id="nextLoose" data-t="nextLoose" hidden></button><button id="nextHold" data-t="nextHold" hidden></button><button id="report" data-t="report"></button><button class="primary" id="save" data-t="save"></button></div></div>
+<div class="grid"><section class="rail">
+<div class="filter"><input id="query" type="search"><select id="filter"></select></div>
+<div id="list"></div>
+<div class="paging"><button id="prev" aria-label="Previous">‹</button><span id="pages"></span><button id="next" aria-label="Next">›</button></div>
+</section>
+<article>
+<div id="empty" data-t="empty" hidden></div>
+<div id="focus">
+<div class="info"><div><div class="tag" id="filepath"></div><h2 id="alias"></h2></div><div id="delta"></div></div>
+<div class="scope"><div class="legend"><span data-t="old"></span><span id="oldRange"></span></div>
+<canvas id="graph"></canvas>
+<div class="legend bottom"><span data-t="edited"></span><span id="newRange"></span></div></div>
+<div class="toolrow"><div class="actions"><button id="playOld" data-t="playOld"></button><button id="playGhost" data-t="playGhost"></button><button id="playNew" data-t="playNew"></button><button id="stop" data-t="stop"></button></div><button id="zoom"></button></div>
+<div class="metrics" id="metrics"></div>
+<div id="choice" hidden><label for="which" data-t="choose"></label><select id="which"></select><button id="preview" data-t="preview"></button><button id="confirm" data-t="confirm"></button></div>
+<div id="orderBox" hidden>
+<div class="orderHead"><b id="orderMode"></b><span id="orderInfo"></span></div>
+<p id="orderMessage" role="status"></p>
+<p id="edgeNote" data-t="edgeText" hidden></p>
+<div class="actions"><button id="related" hidden></button><button class="primary" id="showFit" data-t="showFit" hidden></button><button id="releasePick" data-t="freeChoice" hidden></button><button id="relax"></button></div>
+</div>
+<p id="explain"></p>
+</div>
+</article></div>
+<p id="notes" role="status"></p>
+</section>
+<footer><span>OtoRetrace &nbsp; 1.1 &nbsp; / &nbsp; luojin</span><span data-t="foot"></span></footer>
+</main>
+<dialog id="permission"><h2 data-t="reviewMode"></h2><b id="relaxFile"></b><p data-t="bypassNote"></p><div class="actions"><button id="cancelRelax" data-t="cancel"></button><button class="primary" id="allow" data-t="bypassYes"></button></div></dialog>
+<dialog id="guide"><form method="dialog"><button data-t="close"></button></form><h2 data-t="help"></h2><div id="manual"></div></dialog>
+<script>/*SCRIPT*/</script>
+</html>

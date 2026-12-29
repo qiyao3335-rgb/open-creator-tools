@@ -1,0 +1,106 @@
+Source checkout · Run python build.py RowKeeper at the repository root.
+Open tools/RowKeeper/release/RowKeeper-Pro.html or the Demo HTML. Older ZIP labels refer to the standalone distribution.
+
+RowKeeper MZ 1.0   /   English & 日本語
+Offline Show Text reflow for RPG Maker MZ
+
+START WITH THE LIGHTHOUSE
+
+Extract the ZIP. Open RowKeeper-Demo.html or RowKeeper-Pro.html in current desktop Chrome on Windows. No installer, account or plugin. Use the language button in the toolbar. To switch the example text too, reload the example after switching languages.
+
+The first dialogue leads to a choice. Check the red edge, then compare the proposed breaks. The two rows are still two 401 commands. Move a break with the arrows, check the literal text below it and press Stage this change. Export ZIP. The number of 101 commands, 401 commands and the index of the following choice stay the same. This practice fixture is only a data fragment. Never put it in a game.
+
+The next example contains an icon and text color. The third tests a long name. The fourth needs another row on our test PC, so it offers a text suggestion only. Font fallback can change these results. Demo has no file or font import. You can still try width settings, example values, breaks, selection and ZIP export.
+
+WORKING WITH YOUR GAME IN PRO
+
+1. Back up your project and close the MZ editor. Use a disposable project copy. Pick one or more Map001.json through Map999.json, CommonEvents.json and Troops.json files together in Open MZ files. Each import replaces the analysis. Use just one project and locale at a time. Choose only the necessary data files. Loading is local. Save your ZIP before switching projects, reloading or closing. There is no autosave.
+
+2. Optionally include System.json for UI width, main font size and currency, and Actors.json for default names. Settings refer to the UI box, not screen resolution. For your own font choose + Font and a trusted TTF, OTF, WOFF or WOFF2 file up to 20 MiB. The file is never packed into output. Missing glyphs use browser fallback. Sans, Serif and Mono are rough substitutes. Keep the source settings if they match your build, or adjust manually. Recalculating or loading a font/profile clears staging, manual breaks and undo after confirmation.
+
+3. Enter substitutions one per line, without a leading slash. The examples below use a vertical bar between alternatives.
+
+N[1]=Ada|Charlotte
+V[3]=7|9999
+P[1]=Finn|Alexandria
+G=gold
+
+For each code we use the widest supplied candidate, even if they will not all occur together. User entries override database defaults. Unknown substitutions stay in Check. Set your own real worst cases for renameable actors, sex-specific text and variables. Enter plain text only, up to 80 UTF-16 units per entry value and 8,192 for the panel. Reuse the exported profile.json with + Profile after opening a new batch. For Local, first load the same font. The app checks the filename only. Profiles save settings and typed examples, not the database defaults, project text, font data or your staged decisions.
+
+4. Use the search box or click a status count to filter. Left and right at the foot of the list walk the results, including additional groups after 50 items. The path shows event ID, 1-based page and 0-based index of the 101 in the command list. A following 102, 103 or 104 means a linked choice, number or item input. The choice text itself is not checked.
+
+   Same rows    Review the suggestion. Arrows move one break to a feasible neighbor. Rebalance restores the original suggestion. Stage it to include it in the patched file. Unstage to adjust again.
+   More rows    Only a manual idea, up to four lines. Use Save TXT or manual-only.txt. Check the result in the MZ editor yourself. Adding commands by hand can change event indices.
+   Check        Inspect a long word, forced spacing, unsupported code, uncertain substitution, oversized block or narrow window in MZ. A blank width means not measured.
+   Fits         Within this width estimate. Review font, timing, height and special effects in your actual game.
+
+Stage fixed rows includes all matching same-row messages in the active filter, including results beyond the current list. It excludes name, variable, party and currency substitutions. Check the Staged filter before export. Undo reverts the latest staging operation, including a batch, up to 100 operations. It does not undo a file saved to disk. If an arrow is disabled, unstage first or try another break.
+
+5. Report ZIP works without staging. Export ZIP includes all staged changes even when hidden by filters. Extract into a new folder. Nothing is written back to your project automatically.
+
+   report.csv         UTF-8 inventory for all messages. Command texts are JSON arrays. Formula-like labels are prefixed for spreadsheets. Import as plain text.
+   profile.json       Width settings and typed example values.
+   manual-only.txt    Only present for extra-line suggestions.
+   patched/           Changed files only. Replacement covers whole files, not a merge.
+   original/          Matching exact files at load time.
+   READ-ME.txt        Short reminder for handoff.
+
+Reports and data contain your project's text and may contain private values. Keep them private. Check your data has not changed since the scan. Copy only the intended patched files to data/ in a separate test project while MZ is closed. Reopen MZ and play through the messages, including linked choices, waits, colors and long names. To revert, close MZ and restore the matching originals only if no later edits would be lost. Otherwise use your own backup or merge the edits manually.
+
+WHAT IS ESTIMATED
+
+Text budget = UI width − 36 px − safety margin − face inset (if a face is present). Defaults of 816, 12 and 160 give 768 or 608 px. The 36 px is a working allowance for margins and padding. Set a larger reserve if your build clips earlier. UI range 300–3840, font 12–32, safety 0–240, face 0–960, icon 16–96 px. We use browser Canvas widths, estimate icon advance as icon width + 4 and compare individual glyph advances with run measurements. This is a horizontal estimate only. A guide line represents your budget. Large windows may be scaled down and long previews clipped. See 401 source for the raw breaks.
+
+Recognized codes include \C[n], \I[n], \N[n], \P[n], \V[n], \G, \\, \., \|, \!, \^ and \$. Colors are schematic. Portraits in your files are represented by a reserved area. The sample keeper and icons are original illustrations. Timing effects, face files, game plugins and scripts are never run. Custom windows, runtime word wrap, \FS, font size steps, positioning, line speed codes, bidirectional text and plugin control sequences are outside the model. Some unsupported input is flagged, others may go unrecognized. Do not apply patches to plugin-driven text.
+
+Original breaks are soft. We join with one ASCII space, or no space when directly next to a Japanese character. We can trade a single space for a line break or vice versa. Intentional breaks, pauses, hyphenation and spacing in mixed scripts need review. We favor Japanese phrase boundaries with the included BudouX feature data and avoid some opening and closing punctuation. No guarantee of grammatical, typographic or dramatic correctness. The tool does not translate or rewrite dialogue. It never splits one message into new 101 blocks.
+
+Only standard UTF-8 MZ event JSON with five fields in 101 is accepted. Not MV, encrypted deployments, scrolling text, database descriptions, plugin dictionaries, choices or name-box fitting. Max 64 files, 6 MiB each, 16 MiB combined, 4,000 messages and 300,000 UTF-16 text units per batch. More than four rows or 600 units in one message go to Check. A structurally invalid import is rejected together. Resolve the reported file or omit it. A zero-message selection is rejected.
+
+Tested in desktop Chrome on Windows with authored MZ-format fixtures, independent ZIP/JSON reads and a reopened export. Not tested in the commercial RPG Maker MZ editor or a shipped game. Use your own playtest as the final check.
+
+
+日本語   /   RowKeeper MZ 1.0
+
+■ 灯台の作例を試す
+
+ZIP を展開し、Windows 版の新しい Chrome で RowKeeper-Demo.html または RowKeeper-Pro.html を開きます。インストールやプラグインは不要です。日本語に切り替えたあと「作例を開く」で日本語の台詞になります。
+
+先頭の「文章の表示」には選択肢が続きます。赤い境界と改行後の 2 行を見比べ、矢印で改行を動かします。下の「401 原文と改行案」で確認して「この案を選択」→「ZIP 書き出し」。文章の行数と後続の選択肢の位置は変わりません。作例は練習専用の一部データです。実際の作品には入れないでください。
+
+次の作例はアイコンと文字色、3 件目は長い名前、4 件目は行追加が必要な例です。環境により数値と分類は変わります。無料 Demo では作例の試算・調整・選択・書き出しを試せます。外部ファイルの読み込みは Pro 専用です。
+
+■ 自作ゲームでの手順
+
+1. プロジェクトをバックアップし、MZ を閉じます。検証用のコピーを用意します。「＋ MZ データ」で同一作品、同一言語の data フォルダから Map001.json～Map999.json、CommonEvents.json、Troops.json のうち必要なものをまとめて選択してください。毎回読み込み内容は入れ替わります。自動保存はありません。再読み込みや終了の前に ZIP を保存してください。
+
+2. System.json を一緒に選ぶと UI 幅、文字サイズ、通貨単位、Actors.json からは初期名を参照します。UI 幅は画面解像度と区別してください。「＋ 書体」で手元の信頼できる TTF / OTF / WOFF / WOFF2 を 1 ファイル読み込めます。上限は 20 MiB。フォント本体は出力されません。収録されていない文字は代替書体になります。再計算、書体・設定の読み込みでは確認後に選択と手動調整、取り消し履歴がリセットされます。
+
+3. 置換の試算は 1 行に 1 種類。N[1]=ミナ|シャルロット のように縦棒で候補を区切ります。V[3]=9999、P[1]=ユウ、G=ゴールド も同様です。入力値を初期値より優先し、コードごとに最も幅の広い候補で試算。名前変更や変数の実際の最大値は自分で確認してください。値は制御文字を含まない文字列で、各行の値が最大 80、欄全体で 8,192 UTF-16 単位です。別のデータを開いた後「＋ 設定」で前の ZIP の profile.json を読み込めます。ローカル書体は先に同じファイルを読み込んでください。照合はファイル名のみ。初期名、フォント本体、文章の選択状態は設定には含まれません。
+
+4. 一覧や検索で文章を選びます。一覧下の矢印で 50 件ごとの区切りを超えて移動できます。ページは 1 始まり、101 の位置はリストの先頭を 0 とします。102 は選択肢、103 は数値入力、104 はアイテム選択が直後にあることを示します。選択肢自体の幅は判定しません。
+
+「同じ行数」では矢印で改行位置を微調整できます。「自動案に戻す」で調整を解除します。選択すると変更できなくなるため、再調整時は先に選択を解除してください。
+「行追加案」は最大 4 行の転記案です。「TXT 保存」または manual-only.txt で確認してください。JSON には反映しません。エディタで手動追加する場合は後続コマンドの位置が変わることがあります。
+「要確認」は長い単語、特殊な空白や制御文字、未指定の変数、行数超過などです。幅が空欄の場合は計測していません。
+「幅内」でも実機で文字の高さや表示タイミングを確認してください。
+
+「同じ行数を一括選択」は検索・絞り込みに一致した全件が対象で、名前・変数・通貨を含む案は除外されます。「選択済み」で内容を確認してください。「元に戻す」は選択操作を最大 100 回分戻します。保存済みファイルは元に戻りません。
+
+5. 未選択でもレポート ZIP を保存できます。選択した文章は絞り込みで見えない分も対象です。必ず新しいフォルダへ展開してください。元のファイルに直接書き込む機能はありません。
+
+report.csv は全文、幅、判定、改行案を含む一覧です。表計算ソフトでは文字列として取り込んでください。profile.json は幅と手入力した試算値、manual-only.txt は行を増やす必要がある案だけです。patched は修正したファイル全体、original は読み込み時の原本です。作業中の文章や試算値が含まれるため公開しないでください。
+
+読み込み後に編集が進んでいないことを確認し、MZ を閉じて検証用プロジェクトの data に必要な patched ファイルだけをコピーします。選択肢、間、文字色、長い名前の実際の表示を確認してください。戻す場合は、後続の変更が失われないことを確認した上で原本かバックアップを使用してください。
+
+■ 計算の範囲
+
+UI 幅から余白の目安 36 px、予備幅、顔ありの場合は顔の追加幅を引きます。初期設定は顔なし 768 px、顔あり 608 px です。UI 300～3840、文字 12～32、予備幅 0～240、顔 0～960、アイコン 16～96 px。アイコンは設定値に 4 px を加算。ブラウザの Canvas で文字単位と文字列の幅を試算します。判定は横幅のみです。顔と文字色は模式表示。長い行の全文は原文欄で確認してください。
+
+\C[n]、\I[n]、\N[n]、\P[n]、\V[n]、\G、\\、\.、\|、\!、\^、\$ を考慮します。顔画像、スクリプト、プラグイン、ウェイトの再生は行いません。特殊ウィンドウ、自動改行プラグイン、\FS、文字サイズ変更、座標指定、行速度、右から左の文字などは対象外です。全ての非対応記法を検出できるわけではありません。
+
+元の改行は原則として半角空白 1 個に置き換え、日本語の文字に直接接する場合は詰めて再計算します。手動改行の意図、混在文の空白、間を確認してください。日本語は BudouX のデータと一部の禁則を参考に候補を選びます。自然な文節を常に保証するものではありません。文章の翻訳や 101 の追加は行いません。
+
+標準の MZ 用 UTF-8 JSON が対象で、101 のパラメータは 5 個必要です。MV、暗号化データ、スクロール文章、データベース説明、選択肢や名前欄そのものは対象外。最大 64 ファイル、各 6 MiB、合計 16 MiB、4,000 文章、本文 30 万 UTF-16 単位。1 文章 4 行または 600 単位を超える場合は要確認です。読み込みに失敗した場合は該当ファイルを確認してください。
+
+Windows 版 Chrome、自作テストデータ、ZIP・JSON の独立照合と再読み込みで検証。市販の RPG ツクール MZ エディタと実作品では未検証です。必ずコピーでテストプレイしてください。

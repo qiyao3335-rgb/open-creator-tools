@@ -1,0 +1,44 @@
+Source checkout · Run python build.py ClashRaster at the repository root.
+Open tools/ClashRaster/release/ClashRaster-Pro.html or the Demo HTML. Older ZIP labels refer to the standalone distribution.
+
+ClashRaster   /   v1.0   /   luojin
+日本語は下にあります。
+
+GET STARTED
+Extract the ZIP first. Open the HTML file in a current desktop Chrome browser. No installation, network connection, account, engine or extension is required for the editor. If you see source text, open the file with Chrome. Keep your original PNGs and make backups of saved sessions. Closing the tab does not save automatically.
+
+Try the included exchange
+1. Leave Gap at 72 and B start at 0. The current move trades at tick 8. Select Show reference to see B connect alone. The map and lower editing area always use the current pair.
+2. Switch back and open Inspect tick. Two rows reveal exactly where each attack touches a hurt box. A [4] means A’s fourth animation frame, not the fourth tick. Select A [4] Attack 1. Set W to 8 and leave the field. The map matches the reference. Undo to restore width 14.
+3. Turn on Changes. The colored regions show the new result in cells that switched outcome. Purple marks an earlier or later first contact with the same outcome. Use Next Δ to cycle through both kinds of change or focus the map and press arrow keys. At large ranges, use numbers for exact spacing. A distance is measured between anchors, not between the outermost visible pixels.
+4. Export kit gives the reports and a separate Godot replay. Unzip before opening. See the file notes below.
+
+Your own sprites in Pro
+• Pick A in Move editor and choose Load PNG. Repeat for B. Both sheets must face right. The viewer flips B for you. Use static non-interlaced PNG with 8-bit channels or 1/2/4/8-bit indexed color. Each sheet must be within 12 MiB, 4096 px per side and 4,194,304 total pixels. Pixel values are exported as RGBA without metadata or color profile conversion.
+• Use a regular grid with no gutters or outer margins, up to 128 columns and rows. Frame sides must be 4–512 px. Set the 1-based start cell and select 1–32 consecutive cells in reading order. The preview shows up to six. A replacement clears the reference and undo history. Keep transfers the current edits only when frame dimensions and count match. Load both sheets before storing a reference.
+• Set a consistent foot origin. Origin X and Y are source-frame coordinates. Move the origin left to push a right-facing character forward relative to its anchor. Hold each frame for 1–30 ticks. Use the two Apply controls for shared timing or origin.
+• Drag with + Hurt to mark where this character can be hit. Draw + Attack only on active frames. Add up to four of each per frame. In Adjust, drag the bottom-right handle, edit numbers, use arrow keys or Delete. The shaded outer area lets boxes reach beyond the art. Fit hurt to art includes every nonzero alpha pixel, even trails or weapons. Correct that approximation by hand.
+• Copy previous replaces both lists in the current frame. Copy to next appends just the selected box and advances a frame. Ctrl+Z and Ctrl+Y work outside text fields. Undo stores up to 64 edits. A side without hurt boxes throughout cannot be hit. Without any attacks neither side can connect.
+• Store reference before tuning. Save session downloads a separate JSON with the current pair, both full sheets, spacing, delay, range and optional reference. Open session reloads that JSON, up to 52 MiB. Undo history and the playback cursor are transient. Check downloads before closing. Neither a kit ZIP nor its match.json is a complete editor session.
+
+TEST BOUNDARIES
+Verified with desktop Chrome on Windows and with Godot 4.5.1 headless import, startup, keys and numerical checks. Other browsers, mobile, the Godot graphical editor and your game’s collision rules have not been verified. The map is an integer rectangle model. Test in your game before shipping.
+
+日本語   /   はじめに
+ZIP を展開し、PC 版 Chrome で HTML を開きます。エディターはネット接続や Godot がなくても動きます。元画像は残してください。自動保存はありません。
+
+練習例
+1. 間合いを 72、B 開始を 0 にします。現在は 8 tick で相打ちです。「比較元を表示」で B だけが先に当たる場面を確認します。比較元に切り替わるのは再生部分のみです。
+2. 「現在に戻る」から「接触内訳」を開き、A [4] 攻撃 1 を選びます。[4] は4コマ目を意味します。W を 8 に変更して入力欄の外を押すと、比較元との違いがなくなります。「元に戻す」で幅 14 に戻してください。
+3. 「差分」では色が調整後の結果を示します。紫は初接触の時刻だけが変わった場所です。「次の差分」で順に移動できます。マップの矢印キーや数値入力で正確に指定できます。間合いは 2 体の基準点の水平距離です。
+4. 「一式を出力」で結果と Godot 再生用プロジェクトを保存します。展開してから開いてください。
+
+自作 PNG を使う場合   /   Pro
+・動作編集で A、B を選び、それぞれ「PNG を読込」から右向きの画像を指定します。B は再生時に自動で反転します。非インターレース静止 PNG の 8 bit または 1/2/4/8 bit パレット形式。1 枚 12 MiB、各辺 4096 px、計 4,194,304 画素以内。色管理情報やメタデータは引き継ぎません。
+・外周やコマ間に余白のない等間隔の格子を使います。縦横各 128 まで。1 コマの各辺は 4～512 px。開始番号は左上の 1 から横方向に数え、連続 1～32 コマを選びます。プレビューは最大 6 コマです。画像の差し替えで比較元と操作履歴が消えます。同じコマ寸法・枚数なら現在の枠、基準点、時間を維持できます。
+・両足の位置を目安に基準点をそろえます。基準点を左に寄せると右向きの絵は前に出ます。長さは 1～30 tick。全コマに長さや基準点をまとめて設定できます。
+・「＋ やられ」で攻撃を受ける場所、「＋ 攻撃」で攻撃が出ている場所をドラッグします。各種 4 枠まで。「調節」で右下をドラッグしてサイズ変更、矢印で微調整、Delete で削除できます。「絵からやられ枠」は半透明のエフェクトや武器も囲むため、手で見直してください。
+・「前コマを複製」は両方の枠一覧を置換します。「次へ複製」は選択中の枠だけを次のコマに加えます。入力欄の外で Ctrl+Z と Ctrl+Y が使えます。履歴は最大 64 件です。やられ枠がない側には攻撃が当たりません。
+・両方の画像を読み込んでから「比較元を記録」を押します。「作業を保存」で両画像、動作、表示範囲、間合い、開始差、比較元を JSON に保存できます。「作業を開く」で読み込めるのはその JSON です。上限は 52 MiB。操作履歴と再生位置は含みません。結果 ZIP や match.json では再編集できません。終了前に保存先をご確認ください。
+
+Windows の Chrome と Godot 4.5.1 の画面なし実行で出力、起動、キー操作、数値を検証しました。他のブラウザー、モバイル、Godot の画面表示、個別ゲームの判定は未確認です。実際のゲームでも動作を確認してください。
