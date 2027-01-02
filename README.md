@@ -1,5 +1,7 @@
 # Open Creator Tools
 
+项目署名 · Project credits　[**luojin × GPT**](CREDITS.json)
+
 **29 offline tools for artists, audio editors and game developers.** Search by file type or task, build just one tool, then open its HTML locally. The full version is included. No account, server or package installation is needed once Node.js 24 and Python 3.12 are available.
 
 **要让 AI 修改画面和声音的时间关系？** 先看独立引擎 [CueGraph Engine](https://github.com/qiyao3335-rgb/cuegraph-engine)。Give an agent a timeline change and check the resulting frame and sample offsets.

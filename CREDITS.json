@@ -1,0 +1,16 @@
+{
+  "credit": "luojin × GPT",
+  "contributors": [
+    {
+      "name": "luojin",
+      "role": "Project direction and creative decisions",
+      "type": "human"
+    },
+    {
+      "name": "GPT",
+      "role": "AI assistance with design, implementation and testing",
+      "type": "AI"
+    }
+  ],
+  "scope": "Project credits only. Copyright and license notices remain with their respective holders."
+}
